@@ -1,0 +1,418 @@
+{
+  "checkedAt": "2026-11-28T16:08:44.878Z",
+  "kind": "multicategory_research_link_verification",
+  "scope": "固定版本源码可访问性、行号范围、本地文件链接、代码块与JSON示例；不代表框架或商品采集运行验证",
+  "sourceFileCount": 16,
+  "failures": 0,
+  "localFailures": [],
+  "sources": [
+    {
+      "repo": "eclipsesource/jsonforms",
+      "sha": "fe789f416c47c7e6685fcec93cea333ba9b7725e",
+      "path": "packages/core/src/models/uischema.ts",
+      "url": "https://raw.githubusercontent.com/eclipsesource/jsonforms/fe789f416c47c7e6685fcec93cea333ba9b7725e/packages/core/src/models/uischema.ts",
+      "references": [
+        {
+          "document": "multicategory-ui-research.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 346,
+      "invalidAnchors": []
+    },
+    {
+      "repo": "medusajs/medusa",
+      "sha": "01f39c444b980bde087fdaeda1d7b54ba51a9f97",
+      "path": "packages/modules/product/src/models/product-category.ts",
+      "url": "https://raw.githubusercontent.com/medusajs/medusa/01f39c444b980bde087fdaeda1d7b54ba51a9f97/packages/modules/product/src/models/product-category.ts",
+      "references": [
+        {
+          "document": "research-multicategory-commerce-models.md",
+          "start": 4,
+          "end": 30
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 47,
+      "invalidAnchors": []
+    },
+    {
+      "repo": "medusajs/medusa",
+      "sha": "01f39c444b980bde087fdaeda1d7b54ba51a9f97",
+      "path": "packages/modules/product/src/models/product-option-value.ts",
+      "url": "https://raw.githubusercontent.com/medusajs/medusa/01f39c444b980bde087fdaeda1d7b54ba51a9f97/packages/modules/product/src/models/product-option-value.ts",
+      "references": [
+        {
+          "document": "research-multicategory-commerce-models.md",
+          "start": 7,
+          "end": 39
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 42,
+      "invalidAnchors": []
+    },
+    {
+      "repo": "medusajs/medusa",
+      "sha": "01f39c444b980bde087fdaeda1d7b54ba51a9f97",
+      "path": "packages/modules/product/src/models/product-option.ts",
+      "url": "https://raw.githubusercontent.com/medusajs/medusa/01f39c444b980bde087fdaeda1d7b54ba51a9f97/packages/modules/product/src/models/product-option.ts",
+      "references": [
+        {
+          "document": "multicategory-ui-research.md",
+          "start": 5,
+          "end": 48
+        },
+        {
+          "document": "research-multicategory-commerce-models.md",
+          "start": 5,
+          "end": 48
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 51,
+      "invalidAnchors": []
+    },
+    {
+      "repo": "medusajs/medusa",
+      "sha": "01f39c444b980bde087fdaeda1d7b54ba51a9f97",
+      "path": "packages/modules/product/src/models/product-product-option.ts",
+      "url": "https://raw.githubusercontent.com/medusajs/medusa/01f39c444b980bde087fdaeda1d7b54ba51a9f97/packages/modules/product/src/models/product-product-option.ts",
+      "references": [
+        {
+          "document": "research-multicategory-commerce-models.md",
+          "start": 7,
+          "end": 23
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 24,
+      "invalidAnchors": []
+    },
+    {
+      "repo": "medusajs/medusa",
+      "sha": "01f39c444b980bde087fdaeda1d7b54ba51a9f97",
+      "path": "packages/modules/product/src/models/product-type.ts",
+      "url": "https://raw.githubusercontent.com/medusajs/medusa/01f39c444b980bde087fdaeda1d7b54ba51a9f97/packages/modules/product/src/models/product-type.ts",
+      "references": [
+        {
+          "document": "research-multicategory-commerce-models.md",
+          "start": 4,
+          "end": 23
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 24,
+      "invalidAnchors": []
+    },
+    {
+      "repo": "medusajs/medusa",
+      "sha": "01f39c444b980bde087fdaeda1d7b54ba51a9f97",
+      "path": "packages/modules/product/src/models/product-variant.ts",
+      "url": "https://raw.githubusercontent.com/medusajs/medusa/01f39c444b980bde087fdaeda1d7b54ba51a9f97/packages/modules/product/src/models/product-variant.ts",
+      "references": [
+        {
+          "document": "multicategory-ui-research.md",
+          "start": 5,
+          "end": 47
+        },
+        {
+          "document": "research-multicategory-commerce-models.md",
+          "start": 5,
+          "end": 47
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 87,
+      "invalidAnchors": []
+    },
+    {
+      "repo": "medusajs/medusa",
+      "sha": "01f39c444b980bde087fdaeda1d7b54ba51a9f97",
+      "path": "packages/modules/product/src/models/product.ts",
+      "url": "https://raw.githubusercontent.com/medusajs/medusa/01f39c444b980bde087fdaeda1d7b54ba51a9f97/packages/modules/product/src/models/product.ts",
+      "references": [
+        {
+          "document": "research-multicategory-commerce-models.md",
+          "start": 15,
+          "end": 149
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 178,
+      "invalidAnchors": []
+    },
+    {
+      "repo": "saleor/saleor",
+      "sha": "e1ccf4d580025b06c2ff01441a1e798dc4635f24",
+      "path": "saleor/attribute/__init__.py",
+      "url": "https://raw.githubusercontent.com/saleor/saleor/e1ccf4d580025b06c2ff01441a1e798dc4635f24/saleor/attribute/__init__.py",
+      "references": [
+        {
+          "document": "research-multicategory-commerce-models.md",
+          "start": 1,
+          "end": 51
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 92,
+      "invalidAnchors": []
+    },
+    {
+      "repo": "saleor/saleor",
+      "sha": "e1ccf4d580025b06c2ff01441a1e798dc4635f24",
+      "path": "saleor/attribute/models/base.py",
+      "url": "https://raw.githubusercontent.com/saleor/saleor/e1ccf4d580025b06c2ff01441a1e798dc4635f24/saleor/attribute/models/base.py",
+      "references": [
+        {
+          "document": "multicategory-ui-research.md",
+          "start": 135,
+          "end": 205
+        },
+        {
+          "document": "research-multicategory-commerce-models.md",
+          "start": 135,
+          "end": 205
+        },
+        {
+          "document": "research-multicategory-commerce-models.md",
+          "start": 386,
+          "end": 447
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 578,
+      "invalidAnchors": []
+    },
+    {
+      "repo": "saleor/saleor",
+      "sha": "e1ccf4d580025b06c2ff01441a1e798dc4635f24",
+      "path": "saleor/attribute/models/product_variant.py",
+      "url": "https://raw.githubusercontent.com/saleor/saleor/e1ccf4d580025b06c2ff01441a1e798dc4635f24/saleor/attribute/models/product_variant.py",
+      "references": [
+        {
+          "document": "research-multicategory-commerce-models.md",
+          "start": 8,
+          "end": 78
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 79,
+      "invalidAnchors": []
+    },
+    {
+      "repo": "saleor/saleor",
+      "sha": "e1ccf4d580025b06c2ff01441a1e798dc4635f24",
+      "path": "saleor/attribute/models/product.py",
+      "url": "https://raw.githubusercontent.com/saleor/saleor/e1ccf4d580025b06c2ff01441a1e798dc4635f24/saleor/attribute/models/product.py",
+      "references": [
+        {
+          "document": "research-multicategory-commerce-models.md",
+          "start": 9,
+          "end": 50
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 51,
+      "invalidAnchors": []
+    },
+    {
+      "repo": "saleor/saleor",
+      "sha": "e1ccf4d580025b06c2ff01441a1e798dc4635f24",
+      "path": "saleor/core/models.py",
+      "url": "https://raw.githubusercontent.com/saleor/saleor/e1ccf4d580025b06c2ff01441a1e798dc4635f24/saleor/core/models.py",
+      "references": [
+        {
+          "document": "research-multicategory-commerce-models.md",
+          "start": 86,
+          "end": 99
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 248,
+      "invalidAnchors": []
+    },
+    {
+      "repo": "saleor/saleor",
+      "sha": "e1ccf4d580025b06c2ff01441a1e798dc4635f24",
+      "path": "saleor/product/models.py",
+      "url": "https://raw.githubusercontent.com/saleor/saleor/e1ccf4d580025b06c2ff01441a1e798dc4635f24/saleor/product/models.py",
+      "references": [
+        {
+          "document": "multicategory-ui-research.md",
+          "start": 57,
+          "end": 216
+        },
+        {
+          "document": "research-multicategory-commerce-models.md",
+          "start": 57,
+          "end": 216
+        },
+        {
+          "document": "research-multicategory-commerce-models.md",
+          "start": 362,
+          "end": 387
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 786,
+      "invalidAnchors": []
+    },
+    {
+      "repo": "schemaorg/schemaorg",
+      "sha": "b997b3eafe57ecf1ffafee06ab64287732668dcf",
+      "path": "data/releases/30.1/schemaorg-current-https.ttl",
+      "url": "https://raw.githubusercontent.com/schemaorg/schemaorg/b997b3eafe57ecf1ffafee06ab64287732668dcf/data/releases/30.1/schemaorg-current-https.ttl",
+      "references": [
+        {
+          "document": "multicategory-ui-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 8818,
+          "end": 8828
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 4228,
+          "end": 4233
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 16578,
+          "end": 16588
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 19043,
+          "end": 19057
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 18864,
+          "end": 18884
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 4300,
+          "end": 4304
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 19095,
+          "end": 19109
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 14742,
+          "end": 14756
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 20367,
+          "end": 20394
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 14915,
+          "end": 14925
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 14670,
+          "end": 14680
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 4159,
+          "end": 4167
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 19137,
+          "end": 19146
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 20187,
+          "end": 20194
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 20294,
+          "end": 20307
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 16450,
+          "end": 16456
+        },
+        {
+          "document": "research-multicategory-product-standards.md",
+          "start": 13305,
+          "end": 13312
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 21325,
+      "invalidAnchors": []
+    },
+    {
+      "repo": "TanStack/table",
+      "sha": "6d48b56fa6391526b9e38214e13b46e90d5e9501",
+      "path": "docs/guide/column-defs.md",
+      "url": "https://raw.githubusercontent.com/TanStack/table/6d48b56fa6391526b9e38214e13b46e90d5e9501/docs/guide/column-defs.md",
+      "references": [
+        {
+          "document": "multicategory-ui-research.md",
+          "start": 252,
+          "end": 277
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 335,
+      "invalidAnchors": []
+    }
+  ],
+  "interactionVerification": {
+    "kind": "虚构测试资料的交互示意检查，不是购物应用或商品采集验证",
+    "categories": [
+      "mouse",
+      "laptop",
+      "clothing",
+      "fridge",
+      "book",
+      "other"
+    ],
+    "purposesPerCategory": 2,
+    "checksPassed": 12,
+    "bookExcludesMouseFields": true,
+    "mobileOuterViewportWidth": 390,
+    "mobileFrameWidth": 358,
+    "mobileScrollWidth": 358,
+    "pageErrors": [],
+    "screenshotsInspected": [
+      "desktop",
+      "mobile"
+    ]
+  },
+  "updatedDocumentLinkCheck": {
+    "documents": [
+      "README.md",
+      "docs/multicategory-ui-research.md",
+      "docs/frontend-ui-research.md",
+      "output/imagegen/design-handoff.md",
+      "docs/agent-workflow-delivery-research.md"
+    ],
+    "failures": []
+  }
+}

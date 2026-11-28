@@ -1,0 +1,1208 @@
+{
+  "checkedAt": "2026-11-28T15:34:03.427Z",
+  "kind": "github_source_link_verification",
+  "scope": "固定提交原始源码可访问性、行号范围、报告内本地链接与代码块检查；不代表运行验证",
+  "documentCount": 4,
+  "sourceFileCount": 62,
+  "failures": 0,
+  "localFailures": [],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/aws-solutions-library-samples/guidance-for-generative-ai-shopping-assistant-using-agents-for-amazon-bedrock/390bc7ade16965ed3c0ca2b91c839663b3e70372/deployment/bedrock_agent/shopping_agent/action_groups/create_order_actions/lambda/index.py",
+      "repo": "aws-solutions-library-samples/guidance-for-generative-ai-shopping-assistant-using-agents-for-amazon-bedrock",
+      "sha": "390bc7ade16965ed3c0ca2b91c839663b3e70372",
+      "path": "deployment/bedrock_agent/shopping_agent/action_groups/create_order_actions/lambda/index.py",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": 114,
+          "end": 181
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 182,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/aws-solutions-library-samples/guidance-for-generative-ai-shopping-assistant-using-agents-for-amazon-bedrock/390bc7ade16965ed3c0ca2b91c839663b3e70372/deployment/bedrock_agent/shopping_agent/shopping_agent_instructions.txt",
+      "repo": "aws-solutions-library-samples/guidance-for-generative-ai-shopping-assistant-using-agents-for-amazon-bedrock",
+      "sha": "390bc7ade16965ed3c0ca2b91c839663b3e70372",
+      "path": "deployment/bedrock_agent/shopping_agent/shopping_agent_instructions.txt",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 48,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/aws-solutions-library-samples/guidance-for-generative-ai-shopping-assistant-using-agents-for-amazon-bedrock/390bc7ade16965ed3c0ca2b91c839663b3e70372/deployment/lib/bedrock_shopping_agent_stack.py",
+      "repo": "aws-solutions-library-samples/guidance-for-generative-ai-shopping-assistant-using-agents-for-amazon-bedrock",
+      "sha": "390bc7ade16965ed3c0ca2b91c839663b3e70372",
+      "path": "deployment/lib/bedrock_shopping_agent_stack.py",
+      "references": [
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": 115,
+          "end": 178
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 227,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/aws-solutions-library-samples/guidance-for-generative-ai-shopping-assistant-using-agents-for-amazon-bedrock/390bc7ade16965ed3c0ca2b91c839663b3e70372/source/retail_ai_assistant_app/pages/1_Shopping_Agent.py",
+      "repo": "aws-solutions-library-samples/guidance-for-generative-ai-shopping-assistant-using-agents-for-amazon-bedrock",
+      "sha": "390bc7ade16965ed3c0ca2b91c839663b3e70372",
+      "path": "source/retail_ai_assistant_app/pages/1_Shopping_Agent.py",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": 33,
+          "end": 203
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 840,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/aws-solutions-library-samples/guidance-for-generative-ai-shopping-assistant-using-agents-for-amazon-bedrock/390bc7ade16965ed3c0ca2b91c839663b3e70372/source/retail_ai_assistant_app/utils/bedrock.py",
+      "repo": "aws-solutions-library-samples/guidance-for-generative-ai-shopping-assistant-using-agents-for-amazon-bedrock",
+      "sha": "390bc7ade16965ed3c0ca2b91c839663b3e70372",
+      "path": "source/retail_ai_assistant_app/utils/bedrock.py",
+      "references": [
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": 66,
+          "end": 116
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 119,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browser-use/browser-use/456ff150afb8fd09fc32db1a0d4d64bd85c505cd/browser_use/agent/loop.py",
+      "repo": "browser-use/browser-use",
+      "sha": "456ff150afb8fd09fc32db1a0d4d64bd85c505cd",
+      "path": "browser_use/agent/loop.py",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 128,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 977,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 426,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 426,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 253,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 1392,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browser-use/browser-use/456ff150afb8fd09fc32db1a0d4d64bd85c505cd/browser_use/agent/prompt.py",
+      "repo": "browser-use/browser-use",
+      "sha": "456ff150afb8fd09fc32db1a0d4d64bd85c505cd",
+      "path": "browser_use/agent/prompt.py",
+      "references": [
+        {
+          "document": "research-github-browser-agents.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 85,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browser-use/browser-use/456ff150afb8fd09fc32db1a0d4d64bd85c505cd/browser_use/agent/service.py",
+      "repo": "browser-use/browser-use",
+      "sha": "456ff150afb8fd09fc32db1a0d4d64bd85c505cd",
+      "path": "browser_use/agent/service.py",
+      "references": [
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 452,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 367,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 452,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 452,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 632,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 221,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 1053,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browser-use/browser-use/456ff150afb8fd09fc32db1a0d4d64bd85c505cd/browser_use/agent/views.py",
+      "repo": "browser-use/browser-use",
+      "sha": "456ff150afb8fd09fc32db1a0d4d64bd85c505cd",
+      "path": "browser_use/agent/views.py",
+      "references": [
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 84,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 179,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browser-use/browser-use/456ff150afb8fd09fc32db1a0d4d64bd85c505cd/MIGRATING.md",
+      "repo": "browser-use/browser-use",
+      "sha": "456ff150afb8fd09fc32db1a0d4d64bd85c505cd",
+      "path": "MIGRATING.md",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 405,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browser-use/browser-use/456ff150afb8fd09fc32db1a0d4d64bd85c505cd/pyproject.toml",
+      "repo": "browser-use/browser-use",
+      "sha": "456ff150afb8fd09fc32db1a0d4d64bd85c505cd",
+      "path": "pyproject.toml",
+      "references": [
+        {
+          "document": "research-github-browser-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 139,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browser-use/browser-use/456ff150afb8fd09fc32db1a0d4d64bd85c505cd/tests/ci/test_agent.py",
+      "repo": "browser-use/browser-use",
+      "sha": "456ff150afb8fd09fc32db1a0d4d64bd85c505cd",
+      "path": "tests/ci/test_agent.py",
+      "references": [
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 25,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 1206,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browserbase/stagehand/2290e72aeecea208ca9fe11c941c74b4480326f4/packages/evals/docs/verifier-gates.md",
+      "repo": "browserbase/stagehand",
+      "sha": "2290e72aeecea208ca9fe11c941c74b4480326f4",
+      "path": "packages/evals/docs/verifier-gates.md",
+      "references": [
+        {
+          "document": "research-github-browser-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 30,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browserbase/stagehand/2290e72aeecea208ca9fe11c941c74b4480326f4/packages/extension/services/actService.ts",
+      "repo": "browserbase/stagehand",
+      "sha": "2290e72aeecea208ca9fe11c941c74b4480326f4",
+      "path": "packages/extension/services/actService.ts",
+      "references": [
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 148,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 322,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 570,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browserbase/stagehand/2290e72aeecea208ca9fe11c941c74b4480326f4/packages/extension/services/extractService.ts",
+      "repo": "browserbase/stagehand",
+      "sha": "2290e72aeecea208ca9fe11c941c74b4480326f4",
+      "path": "packages/extension/services/extractService.ts",
+      "references": [
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 94,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 211,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browserbase/stagehand/2290e72aeecea208ca9fe11c941c74b4480326f4/packages/integrations/core/src/facade/contract.ts",
+      "repo": "browserbase/stagehand",
+      "sha": "2290e72aeecea208ca9fe11c941c74b4480326f4",
+      "path": "packages/integrations/core/src/facade/contract.ts",
+      "references": [
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 199,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 160,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 363,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browserbase/stagehand/2290e72aeecea208ca9fe11c941c74b4480326f4/packages/integrations/core/src/facade/tools.ts",
+      "repo": "browserbase/stagehand",
+      "sha": "2290e72aeecea208ca9fe11c941c74b4480326f4",
+      "path": "packages/integrations/core/src/facade/tools.ts",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 257,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 553,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": 124,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 700,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browserbase/stagehand/2290e72aeecea208ca9fe11c941c74b4480326f4/packages/integrations/core/tests/facade-stdio-session-age.test.ts",
+      "repo": "browserbase/stagehand",
+      "sha": "2290e72aeecea208ca9fe11c941c74b4480326f4",
+      "path": "packages/integrations/core/tests/facade-stdio-session-age.test.ts",
+      "references": [
+        {
+          "document": "research-github-browser-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 133,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browserbase/stagehand/2290e72aeecea208ca9fe11c941c74b4480326f4/packages/integrations/vercel-ai/README.md",
+      "repo": "browserbase/stagehand",
+      "sha": "2290e72aeecea208ca9fe11c941c74b4480326f4",
+      "path": "packages/integrations/vercel-ai/README.md",
+      "references": [
+        {
+          "document": "research-github-browser-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 49,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browserbase/stagehand/2290e72aeecea208ca9fe11c941c74b4480326f4/packages/integrations/vercel-ai/src/agent.ts",
+      "repo": "browserbase/stagehand",
+      "sha": "2290e72aeecea208ca9fe11c941c74b4480326f4",
+      "path": "packages/integrations/vercel-ai/src/agent.ts",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-browser-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 40,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browserbase/stagehand/2290e72aeecea208ca9fe11c941c74b4480326f4/packages/sdk-ts/package.json",
+      "repo": "browserbase/stagehand",
+      "sha": "2290e72aeecea208ca9fe11c941c74b4480326f4",
+      "path": "packages/sdk-ts/package.json",
+      "references": [
+        {
+          "document": "research-github-browser-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 72,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browserbase/stagehand/2290e72aeecea208ca9fe11c941c74b4480326f4/packages/sdk-ts/src/stagehand.ts",
+      "repo": "browserbase/stagehand",
+      "sha": "2290e72aeecea208ca9fe11c941c74b4480326f4",
+      "path": "packages/sdk-ts/src/stagehand.ts",
+      "references": [
+        {
+          "document": "research-github-browser-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 435,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/browserbase/stagehand/2290e72aeecea208ca9fe11c941c74b4480326f4/README.md",
+      "repo": "browserbase/stagehand",
+      "sha": "2290e72aeecea208ca9fe11c941c74b4480326f4",
+      "path": "README.md",
+      "references": [
+        {
+          "document": "research-github-browser-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 541,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/langgraphjs/59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba/docs/docs/concepts/human_in_the_loop.md",
+      "repo": "langchain-ai/langgraphjs",
+      "sha": "59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba",
+      "path": "docs/docs/concepts/human_in_the_loop.md",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 21,
+          "end": 56
+        },
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 490,
+          "end": 560
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 828,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/langgraphjs/59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba/docs/docs/concepts/low_level.md",
+      "repo": "langchain-ai/langgraphjs",
+      "sha": "59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba",
+      "path": "docs/docs/concepts/low_level.md",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 3,
+          "end": 43
+        },
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 347,
+          "end": 386
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 783,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/langgraphjs/59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba/docs/docs/concepts/persistence.md",
+      "repo": "langchain-ai/langgraphjs",
+      "sha": "59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba",
+      "path": "docs/docs/concepts/persistence.md",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 1,
+          "end": 65
+        },
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 409,
+          "end": 450
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 451,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/langgraphjs/59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba/libs/checkpoint-postgres/README.md",
+      "repo": "langchain-ai/langgraphjs",
+      "sha": "59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba",
+      "path": "libs/checkpoint-postgres/README.md",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 1,
+          "end": 35
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 137,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/langgraphjs/59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba/libs/checkpoint-sqlite/package.json",
+      "repo": "langchain-ai/langgraphjs",
+      "sha": "59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba",
+      "path": "libs/checkpoint-sqlite/package.json",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 72,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/langgraphjs/59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba/libs/checkpoint/package.json",
+      "repo": "langchain-ai/langgraphjs",
+      "sha": "59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba",
+      "path": "libs/checkpoint/package.json",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 65,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/langgraphjs/59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba/libs/langgraph-core/package.json",
+      "repo": "langchain-ai/langgraphjs",
+      "sha": "59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba",
+      "path": "libs/langgraph-core/package.json",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 188,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/langgraphjs/59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba/libs/langgraph-core/src/graph/state.ts",
+      "repo": "langchain-ai/langgraphjs",
+      "sha": "59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba",
+      "path": "libs/langgraph-core/src/graph/state.ts",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 310,
+          "end": 397
+        },
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 1400,
+          "end": 1457
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 2201,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/langgraphjs/59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba/libs/langgraph-core/src/interrupt.ts",
+      "repo": "langchain-ai/langgraphjs",
+      "sha": "59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba",
+      "path": "libs/langgraph-core/src/interrupt.ts",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 46,
+          "end": 163
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 208,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/langgraphjs/59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba/libs/langgraph-core/src/pregel/index.ts",
+      "repo": "langchain-ai/langgraphjs",
+      "sha": "59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba",
+      "path": "libs/langgraph-core/src/pregel/index.ts",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 2908,
+          "end": 2921
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 3028,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/langgraphjs/59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba/libs/langgraph-core/src/pregel/loop.ts",
+      "repo": "langchain-ai/langgraphjs",
+      "sha": "59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba",
+      "path": "libs/langgraph-core/src/pregel/loop.ts",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 918,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 2444,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/langgraphjs/59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba/package.json",
+      "repo": "langchain-ai/langgraphjs",
+      "sha": "59bf023ee8aa2098e3c6c1a3d0e7a73fc0fcaeba",
+      "path": "package.json",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 145,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/open_deep_research/1b7d2e80db9faa586165c60e09096dbbfd483a64/src/open_deep_research/configuration.py",
+      "repo": "langchain-ai/open_deep_research",
+      "sha": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+      "path": "src/open_deep_research/configuration.py",
+      "references": [
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": 38,
+          "end": 118
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 252,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/open_deep_research/1b7d2e80db9faa586165c60e09096dbbfd483a64/src/open_deep_research/deep_researcher.py",
+      "repo": "langchain-ai/open_deep_research",
+      "sha": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+      "path": "src/open_deep_research/deep_researcher.py",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": 60,
+          "end": 176
+        },
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": 225,
+          "end": 347
+        },
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": 435,
+          "end": 719
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 719,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/open_deep_research/1b7d2e80db9faa586165c60e09096dbbfd483a64/src/open_deep_research/prompts.py",
+      "repo": "langchain-ai/open_deep_research",
+      "sha": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+      "path": "src/open_deep_research/prompts.py",
+      "references": [
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": 284,
+          "end": 307
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 368,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/open_deep_research/1b7d2e80db9faa586165c60e09096dbbfd483a64/src/open_deep_research/state.py",
+      "repo": "langchain-ai/open_deep_research",
+      "sha": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+      "path": "src/open_deep_research/state.py",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 96,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/open_deep_research/1b7d2e80db9faa586165c60e09096dbbfd483a64/tests/evaluators.py",
+      "repo": "langchain-ai/open_deep_research",
+      "sha": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+      "path": "tests/evaluators.py",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 174,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langchain-ai/open_deep_research/1b7d2e80db9faa586165c60e09096dbbfd483a64/tests/run_evaluate.py",
+      "repo": "langchain-ai/open_deep_research",
+      "sha": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+      "path": "tests/run_evaluate.py",
+      "references": [
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 90,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/docs/src/content/docs/guides/human-in-the-loop.mdx",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "docs/src/content/docs/guides/human-in-the-loop.mdx",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 23,
+          "end": 44
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 153,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/docs/src/content/docs/guides/multi-agent.md",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "docs/src/content/docs/guides/multi-agent.md",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 6,
+          "end": 59
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 68,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/docs/src/content/docs/guides/running-agents.mdx",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "docs/src/content/docs/guides/running-agents.mdx",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 52,
+          "end": 84
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 317,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/docs/src/content/docs/guides/sessions.mdx",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "docs/src/content/docs/guides/sessions.mdx",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 17,
+          "end": 109
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 226,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/docs/src/content/docs/guides/testing.mdx",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "docs/src/content/docs/guides/testing.mdx",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 17,
+          "end": 86
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 417,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/docs/src/content/docs/guides/tracing.mdx",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "docs/src/content/docs/guides/tracing.mdx",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 10,
+          "end": 104
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 133,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/packages/agents-core/package.json",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "packages/agents-core/package.json",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 195,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/packages/agents-core/src/agent.ts",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "packages/agents-core/src/agent.ts",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 1250,
+          "end": 1263
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 1301,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/packages/agents-core/src/memory/session.ts",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "packages/agents-core/src/memory/session.ts",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 25,
+          "end": 95
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 304,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/packages/agents-core/src/run.ts",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "packages/agents-core/src/run.ts",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 693,
+          "end": 724
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 3883,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/packages/agents-core/src/runner/constants.ts",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "packages/agents-core/src/runner/constants.ts",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 1,
+          "end": 2
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 3,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/packages/agents-core/src/runner/runConfig.ts",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "packages/agents-core/src/runner/runConfig.ts",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 5,
+          "end": 16
+        },
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 46,
+          "end": 67
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 69,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/packages/agents-core/src/runState.ts",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "packages/agents-core/src/runState.ts",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 3820,
+          "end": 3856
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 7971,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/packages/agents-core/src/tool.ts",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "packages/agents-core/src/tool.ts",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 2317,
+          "end": 2345
+        },
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 2440,
+          "end": 2478
+        },
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 2505,
+          "end": 2524
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 2801,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/packages/agents/package.json",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "packages/agents/package.json",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 108,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-js/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/README.md",
+      "repo": "openai/openai-agents-js",
+      "sha": "ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8",
+      "path": "README.md",
+      "references": [
+        {
+          "document": "research-github-agent-orchestration.md",
+          "start": 23,
+          "end": 30
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 127,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-python/6afdd47b4fab14d61e0e6f7c002e6ec9b36fcd71/examples/research_bot/agents/planner_agent.py",
+      "repo": "openai/openai-agents-python",
+      "sha": "6afdd47b4fab14d61e0e6f7c002e6ec9b36fcd71",
+      "path": "examples/research_bot/agents/planner_agent.py",
+      "references": [
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 32,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-python/6afdd47b4fab14d61e0e6f7c002e6ec9b36fcd71/examples/research_bot/agents/writer_agent.py",
+      "repo": "openai/openai-agents-python",
+      "sha": "6afdd47b4fab14d61e0e6f7c002e6ec9b36fcd71",
+      "path": "examples/research_bot/agents/writer_agent.py",
+      "references": [
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 36,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-python/6afdd47b4fab14d61e0e6f7c002e6ec9b36fcd71/examples/research_bot/manager.py",
+      "repo": "openai/openai-agents-python",
+      "sha": "6afdd47b4fab14d61e0e6f7c002e6ec9b36fcd71",
+      "path": "examples/research_bot/manager.py",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 132,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-python/6afdd47b4fab14d61e0e6f7c002e6ec9b36fcd71/examples/research_bot/README.md",
+      "repo": "openai/openai-agents-python",
+      "sha": "6afdd47b4fab14d61e0e6f7c002e6ec9b36fcd71",
+      "path": "examples/research_bot/README.md",
+      "references": [
+        {
+          "document": "agent-workflow-delivery-research.md",
+          "start": null,
+          "end": null
+        },
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 26,
+      "invalidAnchors": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-python/6afdd47b4fab14d61e0e6f7c002e6ec9b36fcd71/examples/research_bot/sample_outputs/product_recs.md",
+      "repo": "openai/openai-agents-python",
+      "sha": "6afdd47b4fab14d61e0e6f7c002e6ec9b36fcd71",
+      "path": "examples/research_bot/sample_outputs/product_recs.md",
+      "references": [
+        {
+          "document": "research-github-shopping-agents.md",
+          "start": null,
+          "end": null
+        }
+      ],
+      "httpStatus": 200,
+      "lineCount": 181,
+      "invalidAnchors": []
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 2,
+  "kind": "product_detail",
+  "platform": "suning",
+  "productId": "12439901869",
+  "title": "美的(Midea)电热水壶316不锈钢电水壶1.7升烧水壶热水壶食品级双层防烫大容量大功率开水壶SH17M301-PRO",
+  "productUrl": "https://product.suning.com/0000000000/12439901869.html",
+  "collectedAt": "2026-11-28T16:09:18.130Z",
+  "sourceRole": "retailer_product",
+  "price": {
+    "displayText": "¥99.00",
+    "amount": 99,
+    "currency": "CNY",
+    "kind": "exact",
+    "min": null,
+    "max": null
+  },
+  "shopName": "美的小家电苏宁自营旗舰店",
+  "specifications": [
+    {
+      "name": "品牌",
+      "value": "美的(Midea)"
+    },
+    {
+      "name": "水壶类型",
+      "value": "电水壶"
+    },
+    {
+      "name": "型号",
+      "value": "MK-SH17M301-PRO"
+    },
+    {
+      "name": "CCC认证编号",
+      "value": "2013010717659467"
+    },
+    {
+      "name": "产地",
+      "value": "中国广东佛山市"
+    },
+    {
+      "name": "颜色",
+      "value": "白色"
+    },
+    {
+      "name": "水壶材质",
+      "value": "不锈钢+ABS工程塑料"
+    },
+    {
+      "name": "上市时间（月）",
+      "value": "2023-01"
+    },
+    {
+      "name": "适用人数",
+      "value": "2-4人"
+    },
+    {
+      "name": "生产者（制造商）名称",
+      "value": "广东美的生活电器制造有限公司"
+    },
+    {
+      "name": "特色功能",
+      "value": "杯体防烫,过热保护,自动断电,360°底座,防干烧功能"
+    },
+    {
+      "name": "温控器类型",
+      "value": "国产温控器"
+    },
+    {
+      "name": "加热方式",
+      "value": "底盘加热"
+    },
+    {
+      "name": "触水设计",
+      "value": "部分不锈钢"
+    },
+    {
+      "name": "刻度标示",
+      "value": "内壁标示"
+    },
+    {
+      "name": "壶口有无防尘盖",
+      "value": "无"
+    },
+    {
+      "name": "壶体层数",
+      "value": "双层"
+    },
+    {
+      "name": "容量值",
+      "value": "1.7L"
+    },
+    {
+      "name": "电源线长度",
+      "value": "1米"
+    },
+    {
+      "name": "额定功率",
+      "value": "1500瓦特"
+    },
+    {
+      "name": "额定电压",
+      "value": "220伏特"
+    },
+    {
+      "name": "产品尺寸",
+      "value": "210*155*264毫米"
+    },
+    {
+      "name": "净重",
+      "value": "0.96千克"
+    }
+  ],
+  "options": [
+    {
+      "name": "款式",
+      "values": [
+        {
+          "text": "爆款1.7升-一体无缝内胆",
+          "selected": false
+        },
+        {
+          "text": "1.7升-双层防烫-316不锈钢",
+          "selected": true
+        },
+        {
+          "text": "1.5升-四段温控-316不锈钢",
+          "selected": false
+        },
+        {
+          "text": "1.5升-一键保温-双层防烫",
+          "selected": false
+        },
+        {
+          "text": "1.5升-5段温控选择-双模式煮水",
+          "selected": false
+        },
+        {
+          "text": "1.7升-双层防烫-304不锈钢",
+          "selected": false
+        },
+        {
+          "text": "1.7升-316不锈钢-多段温控",
+          "selected": false
+        },
+        {
+          "text": "1.7升-1800W-智能防干烧",
+          "selected": false
+        },
+        {
+          "text": "1.2升保温保冷",
+          "selected": false
+        },
+        {
+          "text": "0.6升-便携折叠-无缝内胆",
+          "selected": false
+        },
+        {
+          "text": "1.7升-316L不锈钢-一体无缝",
+          "selected": false
+        },
+        {
+          "text": "1.7升-316不锈钢-提壶记忆",
+          "selected": false
+        },
+        {
+          "text": "1.5升-一键烧水-304不锈钢",
+          "selected": false
+        },
+        {
+          "text": "2升-316不锈钢内胆-保温",
+          "selected": false
+        },
+        {
+          "text": "1.7L 双层防烫",
+          "selected": false
+        }
+      ]
+    }
+  ],
+  "images": [
+    "https://uimgproxy.suning.cn/uimg1/sop/commodity/Mni7SLhN0DbfOr0DP9tzWQ.jpg_800w_800h_4e",
+    "https://imgservice.suning.cn/uimg1/b2c/image/P2-T7dlUHGYM16YCYE_61g.jpg_800w_800h_4e",
+    "https://imgservice.suning.cn/uimg1/b2c/image/CPH-zz7KPfFej4m-5lFlfg.jpg_800w_800h_4e",
+    "https://imgservice.suning.cn/uimg1/b2c/image/YkbRFVAwwAdDCQW5aaRWJg.jpg_800w_800h_4e",
+    "https://imgservice.suning.cn/uimg1/b2c/image/tI7HNfL-xaqjH9F6q6qwOw.jpg_800w_800h_4e",
+    "https://imgservice.suning.cn/uimg1/b2c/image/kRWO6JA3s8yH0JCsKBooRQ.jpg_800w_800h_4e",
+    "https://imgservice.suning.cn/uimg1/b2c/image/XZF_V-i0WJOu-brbb719eQ.jpg_800w_800h_4e",
+    "https://imgservice.suning.cn/uimg1/b2c/image/RQvCAUEwtL895xAsvMv_6w.jpg_800w_800h_4e"
+  ],
+  "description": {
+    "text": "var vedioUrl = $(\"#pro_detail_vedio\").attr(\"data\"); var playUrl = \"\"; var playCode = \"\"; if(vedioUrl!=\"\" && vedioUrl.indexOf(\".swf\") > 0){ vedioUrl=vedioUrl.substring(0,vedioUrl.indexOf(\".swf\")); vedioUrl=vedioUrl.substring(vedioUrl.lastIndexOf(\"/\")+1); playCode = vedioUrl; }else{ playUrl = vedioUrl; } lazyelem.listen('#pro_detail_vedio', 'dom', function(obj) { iFourth.loadVideo('pro_detail_vedio',playCode,playUrl,\"30\") }); runCustomExpoData(\"item_\"+sn.ninePartNumber+\"_vedio_vediopic-expose-more\");",
+    "images": [
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/RMdsumIpvbY1vKiYM0huQw.png",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/wNkP_iQdV3A9hXGWTowImg.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/91p4xQX-IU7FCAK1PIiqoQ.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/0DHfGsZ5rfscCjglWcB79w.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/X1I77sf6UJvHhPGWMIFc0g.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/tOCGMo_tGt6WXCv7tuxB_Q.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/IUO-_vNosP_N7tzMYGVtVg.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/QSWC2EZLwk2H4NR9lVmdkA.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/Ih4k40dZhWXJpQ6jsIaAMA.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/LXrIrWtqSv2l0yR5cy9Ryw.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/LFe_v-N53ik7-7V4362BMQ.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/VYfQuC7v4ydGzThaJITj7A.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/rJLhjRKGTj5x2NZmDG3-1w.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/zPhQVIU8xpum2-E-TTMpcA.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/hDdE4VXSGKD-l20m1MpZFw.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/EuUSjUNMIWjmrHoa9yZGlQ.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/OFH_7sZNFVqTMT9OWrvmoQ.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/90OUWt4CSWw95Vh5tf78kg.jpg",
+      "https://uimgproxy.suning.cn/uimg1/sop/commodity/vH65MAUfy_nGxeYyc6Uk6g.png"
+    ]
+  },
+  "reviews": {
+    "countText": "评价（5.9万+）",
+    "tags": [],
+    "items": []
+  },
+  "fieldSources": {
+    "title": "#itemDisplayName .line",
+    "priceText": "#mainPrice .mainprice",
+    "shopName": ".header-shop-name",
+    "specifications": "#itemParameter tr td.name / td.val（包装及参数标签）",
+    "options": "dl.proattr-radio dt / li[title] / li.selected",
+    "images": "#imageThumb img[src-large], #imgZoom img",
+    "descriptionText": "#productDetail",
+    "descriptionImages": "#productDetail img[src2]",
+    "reviewSummary": "#productCommTitle",
+    "reviews": "当前适配器未接入评论正文，只读评价数量，不补造评论"
+  },
+  "missingFields": [
+    "reviews"
+  ],
+  "warnings": [
+    "仅读取页面列出的规格，未逐项选择验证价格、库存及地区销售条件。",
+    "本次未取得评论正文，评价数量不能代替用户评价内容。"
+  ],
+  "selection": {
+    "priceScope": "current_product_page",
+    "selectedOptions": [
+      {
+        "name": "款式",
+        "value": "1.7升-双层防烫-316不锈钢"
+      }
+    ],
+    "stockStatus": "not_read"
+  },
+  "qualityIssues": []
+}

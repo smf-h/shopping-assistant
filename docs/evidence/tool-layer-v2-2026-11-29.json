@@ -1,0 +1,1539 @@
+{
+  "status": "verified",
+  "startedAt": "2026-11-28T16:08:59.356Z",
+  "protocol": "MCP stdio",
+  "apiVersion": 2,
+  "note": "真实浏览器验收；不是产品Agent流程，也未调用大模型。",
+  "calls": [
+    {
+      "tool": "list_sources",
+      "arguments": {},
+      "status": "sources"
+    },
+    {
+      "tool": "search_products",
+      "arguments": {
+        "query": "无线鼠标",
+        "page": 1,
+        "limit": 30,
+        "excludeProductUrls": [],
+        "cacheMode": "refresh"
+      },
+      "status": "ok",
+      "cache": {
+        "mode": "refresh",
+        "enabled": true,
+        "hit": false,
+        "stale": false,
+        "storedAt": "2026-11-28T16:09:03.993Z",
+        "expiresAt": "2026-11-28T16:14:03.993Z",
+        "ageMs": 15
+      },
+      "runtime": {
+        "browserUsed": true,
+        "browserReused": false,
+        "elapsedMs": 3977
+      },
+      "savedPath": "data/products/suning-page-1-2026-11-28T16-09-03-969Z-8298f291.json",
+      "query": "无线鼠标",
+      "filters": {
+        "sort": "relevance",
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "pagination": {
+        "page": 1,
+        "totalPages": 4,
+        "totalResults": null,
+        "hasNextPage": true,
+        "nextPage": 2,
+        "cardsOnPage": 30,
+        "returnedCount": 30,
+        "omittedOnPage": 0,
+        "requestedLimit": 30
+      },
+      "deduplication": {
+        "duplicateCards": 0,
+        "excludedPreviouslySeen": 0
+      },
+      "warnings": [
+        "cardsOnPage是本次已加载的卡片数，不是固定页大小；同页还可能继续懒加载。"
+      ],
+      "products": [
+        {
+          "title": "雷柏(Rapoo) 1620无线鼠标 无线USB光学鼠标笔记本电脑商务办公台式机家用雷柏大鼠标 黑色",
+          "price": 45,
+          "priceText": "¥45.00",
+          "productUrl": "https://product.suning.com/0000000000/10809171724.html"
+        },
+        {
+          "title": "极度未知极度未知旋火2 蓝牙无线电竞游戏鼠标笔记本电脑办公人体工学高端外设 轻量化鼠标无线 旋火2无线[100小时续航]",
+          "price": 399,
+          "priceText": "¥399.00",
+          "productUrl": "https://product.suning.com/0000000000/12447605485.html"
+        },
+        {
+          "title": "罗技(Logitech)M220无线鼠标光电USB家用商务办公台式机笔记本电脑 黑色",
+          "price": 79,
+          "priceText": "¥79.00",
+          "productUrl": "https://product.suning.com/0000000000/12411608457.html"
+        },
+        {
+          "title": "联想(Lenovo)小新无线蓝牙充电鼠标M3 暮霭灰 蓝牙三通道人体工学设计商务办公轻音便携 笔记本平板通用",
+          "price": 69,
+          "priceText": "¥69.00",
+          "productUrl": "https://product.suning.com/0000000000/12450118473.html"
+        },
+        {
+          "title": "小米无线鼠标 Lite3 笔记本电脑办公光电便携男女生家用游戏滑鼠",
+          "price": 38,
+          "priceText": "¥38.00",
+          "productUrl": "https://product.suning.com/0070977076/12447823264.html"
+        },
+        {
+          "title": "联想原装双模蓝牙无线鼠标 商务办公家用笔记本电脑多彩可爱蓝牙鼠标 [M220]无线鼠标/黑",
+          "price": 146.74,
+          "priceText": "¥146.74",
+          "productUrl": "https://product.suning.com/0000000000/12453565821.html"
+        },
+        {
+          "title": "罗技(Logitech)M196 无线蓝牙鼠标 办公鼠标 笔记本商务办公家用 小巧便携 对称手型 珍珠白",
+          "price": 79,
+          "priceText": "¥79.00",
+          "productUrl": "https://product.suning.com/0000000000/12447483222.html"
+        },
+        {
+          "title": "雷柏M10 PLUS无线鼠标",
+          "price": 31.3,
+          "priceText": "¥31.30",
+          "productUrl": "https://product.suning.com/0000000000/11423586706.html"
+        },
+        {
+          "title": "罗技(Logitech)GPW3代无线游戏鼠标-白色",
+          "price": 899,
+          "priceText": "¥899.00",
+          "productUrl": "https://product.suning.com/0000000000/12439111113.html"
+        },
+        {
+          "title": "罗技(Logitech)G304电竞游戏无线鼠标USB接收台式机笔记本电脑通用正品原装便携绝地求生神器吃鸡宏APEX白色",
+          "price": 209,
+          "priceText": "¥209.00",
+          "productUrl": "https://product.suning.com/0000000000/12438879589.html"
+        },
+        {
+          "title": "罗技(Logitech)M170无线鼠标 笔记本台式电脑商务办公鼠标对称带2.4G接收器 灰色",
+          "price": 49,
+          "priceText": "¥49.00",
+          "productUrl": "https://product.suning.com/0000000000/12439075534.html"
+        },
+        {
+          "title": "罗技(Logitech)M187P无线鼠标",
+          "price": 49.9,
+          "priceText": "¥49.90",
+          "productUrl": "https://product.suning.com/0000000000/12444782211.html"
+        },
+        {
+          "title": "罗技(Logitech)M235无线鼠标 光电鼠标 办公鼠标 USB黑色 黑色(910-002692)",
+          "price": 79.9,
+          "priceText": "¥79.90",
+          "productUrl": "https://product.suning.com/0000000000/169450456.html"
+        },
+        {
+          "title": "罗技(Logitech)G304电竞游戏无线鼠标USB接收台式机笔记本电脑通用正品原装便携绝地求生神器吃鸡宏APEX黑色",
+          "price": 179,
+          "priceText": "¥179.00",
+          "productUrl": "https://product.suning.com/0000000000/12411510901.html"
+        },
+        {
+          "title": "罗技(Logitech)G304电竞游戏无线鼠标USB接收台式机笔记本电脑通用正品原装便携绝地求生神器吃鸡宏APEX绿色",
+          "price": 179,
+          "priceText": "¥179.00",
+          "productUrl": "https://product.suning.com/0000000000/12411526006.html"
+        },
+        {
+          "title": "科大讯飞无线蓝牙鼠标M110 办公鼠标 无线外设 轻薄便携 多彩小巧 轻音按键 智能语音输入打字翻译 皎月白",
+          "price": 109,
+          "priceText": "¥109.00",
+          "productUrl": "https://product.suning.com/0000000000/12451527275.html"
+        },
+        {
+          "title": "罗技(Logitech)B175无线鼠标 办公鼠标 USB无线鼠标电池 笔记本电脑鼠标左右手通用 企业采购 商用版 黑色",
+          "price": 69,
+          "priceText": "¥69.00",
+          "productUrl": "https://product.suning.com/0000000000/12451527259.html"
+        },
+        {
+          "title": "罗技(Logitech)M330 无线鼠标 光电USB微型接收器 办公家用笔记本便携台式机电脑鼠标 黑色",
+          "price": 109,
+          "priceText": "¥109.00",
+          "productUrl": "https://product.suning.com/0000000000/12411611206.html"
+        },
+        {
+          "title": "罗技(Logitech)M330 无线鼠标 光电USB微型接收器 办公家用笔记本便携台式机电脑鼠标 蓝色",
+          "price": 109,
+          "priceText": "¥109.00",
+          "productUrl": "https://product.suning.com/0000000000/12411611209.html"
+        },
+        {
+          "title": "罗技(Logitech)B330 企业版轻音无线鼠标办公电脑商用人体工程学超长续航 黑色",
+          "price": 119,
+          "priceText": "¥119.00",
+          "productUrl": "https://product.suning.com/0000000000/12439055919.html"
+        },
+        {
+          "title": "罗技(Logitech) G304LOL联名款无线鼠标-卡莎-白色",
+          "price": 219,
+          "priceText": "¥219.00",
+          "productUrl": "https://product.suning.com/0000000000/12411637588.html"
+        },
+        {
+          "title": "罗技(Logitech)M187P无线鼠标",
+          "price": 49,
+          "priceText": "¥49.00",
+          "productUrl": "https://product.suning.com/0000000000/12439747713.html"
+        },
+        {
+          "title": "罗技(Logitech)M187P无线鼠标",
+          "price": 49,
+          "priceText": "¥49.00",
+          "productUrl": "https://product.suning.com/0000000000/12411069689.html"
+        },
+        {
+          "title": "罗技(Logitech) LOGITECH PEBBLE无线鼠标-石墨黑",
+          "price": 109,
+          "priceText": "¥109.00",
+          "productUrl": "https://product.suning.com/0000000000/12411585372.html"
+        },
+        {
+          "title": "罗技(Logitech) LOGITECH PEBBLE无线鼠标-米白色",
+          "price": 109,
+          "priceText": "¥109.00",
+          "productUrl": "https://product.suning.com/0000000000/12411585374.html"
+        },
+        {
+          "title": "罗技(Logitech) G304LOL联名款无线鼠标-卢锡安-黑色",
+          "price": 219,
+          "priceText": "¥219.00",
+          "productUrl": "https://product.suning.com/0000000000/12411637586.html"
+        },
+        {
+          "title": "爱国者aigo 游龙轻量化三模无线鼠标GM80黑色 黑色",
+          "price": 69,
+          "priceText": "¥69.00",
+          "productUrl": "https://product.suning.com/0000000000/12439748017.html"
+        },
+        {
+          "title": "罗技(Logitech) G Pro系列GPW二代无线鼠标金刚版 红色",
+          "price": 801.7,
+          "priceText": "¥801.70",
+          "productUrl": "https://product.suning.com/0000000000/12444741466.html"
+        },
+        {
+          "title": "罗技(Logitech)G304电竞游戏无线鼠标USB接收台式机笔记本电脑通用正品原装便携绝地求生神器吃鸡宏APEX蓝色",
+          "price": 179,
+          "priceText": "¥179.00",
+          "productUrl": "https://product.suning.com/0000000000/12411526005.html"
+        },
+        {
+          "title": "罗技(Logitech) LOGITECH PEBBLE无线鼠标-星暮紫",
+          "price": 109,
+          "priceText": "¥109.00",
+          "productUrl": "https://product.suning.com/0000000000/12411585378.html"
+        }
+      ]
+    },
+    {
+      "tool": "search_products",
+      "arguments": {
+        "query": "无线鼠标",
+        "page": 2,
+        "limit": 30,
+        "excludeProductUrls": [
+          "https://product.suning.com/0000000000/10809171724.html",
+          "https://product.suning.com/0000000000/12447605485.html",
+          "https://product.suning.com/0000000000/12411608457.html",
+          "https://product.suning.com/0000000000/12450118473.html",
+          "https://product.suning.com/0070977076/12447823264.html",
+          "https://product.suning.com/0000000000/12453565821.html",
+          "https://product.suning.com/0000000000/12447483222.html",
+          "https://product.suning.com/0000000000/11423586706.html",
+          "https://product.suning.com/0000000000/12439111113.html",
+          "https://product.suning.com/0000000000/12438879589.html",
+          "https://product.suning.com/0000000000/12439075534.html",
+          "https://product.suning.com/0000000000/12444782211.html",
+          "https://product.suning.com/0000000000/169450456.html",
+          "https://product.suning.com/0000000000/12411510901.html",
+          "https://product.suning.com/0000000000/12411526006.html",
+          "https://product.suning.com/0000000000/12451527275.html",
+          "https://product.suning.com/0000000000/12451527259.html",
+          "https://product.suning.com/0000000000/12411611206.html",
+          "https://product.suning.com/0000000000/12411611209.html",
+          "https://product.suning.com/0000000000/12439055919.html",
+          "https://product.suning.com/0000000000/12411637588.html",
+          "https://product.suning.com/0000000000/12439747713.html",
+          "https://product.suning.com/0000000000/12411069689.html",
+          "https://product.suning.com/0000000000/12411585372.html",
+          "https://product.suning.com/0000000000/12411585374.html",
+          "https://product.suning.com/0000000000/12411637586.html",
+          "https://product.suning.com/0000000000/12439748017.html",
+          "https://product.suning.com/0000000000/12444741466.html",
+          "https://product.suning.com/0000000000/12411526005.html",
+          "https://product.suning.com/0000000000/12411585378.html"
+        ],
+        "cacheMode": "refresh"
+      },
+      "status": "ok",
+      "cache": {
+        "mode": "refresh",
+        "enabled": true,
+        "hit": false,
+        "stale": false,
+        "storedAt": "2026-11-28T16:09:06.038Z",
+        "expiresAt": "2026-11-28T16:14:06.038Z",
+        "ageMs": 9
+      },
+      "runtime": {
+        "browserUsed": true,
+        "browserReused": true,
+        "elapsedMs": 1996
+      },
+      "savedPath": "data/products/suning-page-2-2026-11-28T16-09-06-027Z-21dc8adf.json",
+      "query": "无线鼠标",
+      "filters": {
+        "sort": "relevance",
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "pagination": {
+        "page": 2,
+        "totalPages": 4,
+        "totalResults": null,
+        "hasNextPage": true,
+        "nextPage": 3,
+        "cardsOnPage": 30,
+        "returnedCount": 30,
+        "omittedOnPage": 0,
+        "requestedLimit": 30
+      },
+      "deduplication": {
+        "duplicateCards": 0,
+        "excludedPreviouslySeen": 0
+      },
+      "warnings": [
+        "cardsOnPage是本次已加载的卡片数，不是固定页大小；同页还可能继续懒加载。"
+      ],
+      "products": [
+        {
+          "title": "联想(Lenovo)拯救者M6XS无线电竞游戏鼠标蓝牙有线2.4G三模鼠标人体工学设计适配联想斗战者/Y7000P 黑色",
+          "price": 109,
+          "priceText": "¥109.00",
+          "productUrl": "https://product.suning.com/0000000000/12450095351.html"
+        },
+        {
+          "title": "爱国者 M20无线光学鼠标 高效节能智能休眠时尚简约磨砂材质",
+          "price": 19.9,
+          "priceText": "¥19.90",
+          "productUrl": "https://product.suning.com/0000000000/12433661657.html"
+        },
+        {
+          "title": "罗技(Logitech)罗技M240轻音蓝牙鼠标商用版办公家用ipad电脑便携M221升级 黑色",
+          "price": 129,
+          "priceText": "¥129.00",
+          "productUrl": "https://product.suning.com/0000000000/12439103003.html"
+        },
+        {
+          "title": "罗技(Logitech)M650鼠标 蓝牙无线鼠标双模连接办公商务笔记本家用办公室可自定义侧按键 -黑色",
+          "price": 209,
+          "priceText": "¥209.00",
+          "productUrl": "https://product.suning.com/0000000000/12411619864.html"
+        },
+        {
+          "title": "可充电无线蓝牙双模鼠标笔记本台式男女生游戏办公光电鼠标",
+          "price": 99,
+          "priceText": "¥99.00",
+          "productUrl": "https://product.suning.com/0070083840/11826045768.html"
+        },
+        {
+          "title": "罗技(Logitech)罗技PRO 2 LIGHTSPEED朱雀无线电竞游戏鼠标狗屁王四代 粉色",
+          "price": 799,
+          "priceText": "¥799.00",
+          "productUrl": "https://product.suning.com/0000000000/12439066561.html"
+        },
+        {
+          "title": "金顺意 英菲克系列F1二代蓝牙无线鼠标可充电式静音游戏家用笔记本台式电脑",
+          "price": 99,
+          "priceText": "¥99.00",
+          "productUrl": "https://product.suning.com/0070083840/12445848175.html"
+        },
+        {
+          "title": "罗技(Logitech)罗技PRO 2 LIGHTSPEED朱雀无线电竞游戏鼠标狗屁王四代 白色",
+          "price": 899,
+          "priceText": "¥899.00",
+          "productUrl": "https://product.suning.com/0000000000/12439747838.html"
+        },
+        {
+          "title": "华为星跃鼠标CD28专业版 白",
+          "price": 299,
+          "priceText": "¥299.00",
+          "productUrl": "https://product.suning.com/0010365731/12453588487.html"
+        },
+        {
+          "title": "罗技(G)GPW四代小狗无线电竞游戏鼠标8KFPS职业电竞配置小手型鼠标打瓦三角洲无畏契约 粉色",
+          "price": 639,
+          "priceText": "¥639.00",
+          "productUrl": "https://product.suning.com/0070134261/12454174418.html"
+        },
+        {
+          "title": "罗技(G)GPW四代小狗无线电竞游戏鼠标8KFPS职业电竞配置小手型鼠标打瓦三角洲无畏契约 黑色",
+          "price": 639,
+          "priceText": "¥639.00",
+          "productUrl": "https://product.suning.com/0070134261/12454174419.html"
+        },
+        {
+          "title": "罗技(G)GPW3狗屁王三代GPW无线电竞游戏鼠标专业电竞手型GPW2金刚升级款打瓦三角洲无畏契约 粉色",
+          "price": 659,
+          "priceText": "¥659.00",
+          "productUrl": "https://product.suning.com/0070134261/12454174437.html"
+        },
+        {
+          "title": "罗技(G)GPW5 Ultra无线电竞游戏鼠标HITS电磁微动轻量化职业电竞配置三角洲无畏契约 粉色",
+          "price": 1499,
+          "priceText": "¥1499.00",
+          "productUrl": "https://product.suning.com/0070134261/12454174439.html"
+        },
+        {
+          "title": "罗技(G)GPW5雪豹狗5无线电竞游戏鼠标HITS电磁微动 轻量化设计职业电竞配置打瓦三角洲无畏契约",
+          "price": 989,
+          "priceText": "¥989.00",
+          "productUrl": "https://product.suning.com/0070134261/12454174441.html"
+        },
+        {
+          "title": "罗技(G)GPW四代鹰眼无线电竞游戏鼠标轻量化设计右手型鼠标FPS打瓦 三角洲无畏契约 粉色",
+          "price": 659,
+          "priceText": "¥659.00",
+          "productUrl": "https://product.suning.com/0070134261/12454174443.html"
+        },
+        {
+          "title": "罗技(G)GPW四代鹰眼无线电竞游戏鼠标轻量化设计右手型鼠标FPS打瓦 三角洲无畏契约 黑色",
+          "price": 659,
+          "priceText": "¥659.00",
+          "productUrl": "https://product.suning.com/0070134261/12454174444.html"
+        },
+        {
+          "title": "罗技Pebble鹅卵石安静轻音无线蓝牙鼠标笔记本女生可爱超薄款 黑色",
+          "price": 89,
+          "priceText": "¥89.00",
+          "productUrl": "https://product.suning.com/0070134261/12454301191.html"
+        },
+        {
+          "title": "罗技GPW3代无线电竞鼠标+GPRO X2电竞游戏耳机 鼠标耳机套装FPS 黑色",
+          "price": 2199,
+          "priceText": "¥2199.00",
+          "productUrl": "https://product.suning.com/0070134261/12454379459.html"
+        },
+        {
+          "title": "华硕a豆无线鼠标+鼠标垫套装 智能DPI按键 磁吸上盖设计 瑰蜜粉金",
+          "price": 49,
+          "priceText": "¥49.00",
+          "productUrl": "https://product.suning.com/0010361548/12451479300.html"
+        },
+        {
+          "title": "华硕a豆无线鼠标二代 云朵白",
+          "price": 49,
+          "priceText": "¥49.00",
+          "productUrl": "https://product.suning.com/0010361548/12453174037.html"
+        },
+        {
+          "title": "杰储(GCHUL) S100 可适配电脑手机平板多功能无线 鼠标 (计价单位:个) 黑色",
+          "price": 396,
+          "priceText": "¥396.00",
+          "productUrl": "https://product.suning.com/0071579313/12420856310.html"
+        },
+        {
+          "title": "杰储(GCHUL) S160 三挡DPI调节多功能无线 鼠标 (计价单位:个) 黑色",
+          "price": 172.5,
+          "priceText": "¥172.50",
+          "productUrl": "https://product.suning.com/0071579313/12420856534.html"
+        },
+        {
+          "title": "杰储(GCHUL) S100 可适配电脑手机平板多功能无线 鼠标 (计价单位:个) 黑色",
+          "price": 268.57,
+          "priceText": "¥268.57",
+          "productUrl": "https://product.suning.com/0071579313/12447490302.html"
+        },
+        {
+          "title": "华硕a豆无线鼠标+鼠标垫套装 智能DPI按键 磁吸上盖设计 太空灰",
+          "price": 49,
+          "priceText": "¥49.00",
+          "productUrl": "https://product.suning.com/0010361548/12451479298.html"
+        },
+        {
+          "title": "华硕a豆无线鼠标+鼠标垫套装 智能DPI按键 磁吸上盖设计 太空灰",
+          "price": 49,
+          "priceText": "¥49.00",
+          "productUrl": "https://product.suning.com/0010361548/12451479301.html"
+        },
+        {
+          "title": "华硕a豆无线鼠标+鼠标垫套装 智能DPI按键 磁吸上盖设计 鼠尾草青",
+          "price": 49,
+          "priceText": "¥49.00",
+          "productUrl": "https://product.suning.com/0010361548/12451479303.html"
+        },
+        {
+          "title": "杰储 JYS110 无线鼠标 1个 白色",
+          "price": 109,
+          "priceText": "¥109.00",
+          "productUrl": "https://product.suning.com/0071579313/12451806645.html"
+        },
+        {
+          "title": "华硕a豆无线鼠标二代 云朵白",
+          "price": 49,
+          "priceText": "¥49.00",
+          "productUrl": "https://product.suning.com/0010361548/12452415592.html"
+        },
+        {
+          "title": "联想马卡龙无线蓝牙双模鼠标M23-白色",
+          "price": 179,
+          "priceText": "¥179.00",
+          "productUrl": "https://product.suning.com/0070064555/11765534561.html"
+        },
+        {
+          "title": "联想(Lenovo) 小新蓝牙无线鼠标Plus 商务办公轻音便携 笔记本台式机电脑鼠标 天青蓝",
+          "price": 69,
+          "priceText": "¥69.00",
+          "productUrl": "https://product.suning.com/0070175526/12424654571.html"
+        }
+      ]
+    },
+    {
+      "tool": "search_products",
+      "arguments": {
+        "query": "无线鼠标",
+        "page": 3,
+        "limit": 30,
+        "excludeProductUrls": [
+          "https://product.suning.com/0000000000/10809171724.html",
+          "https://product.suning.com/0000000000/12447605485.html",
+          "https://product.suning.com/0000000000/12411608457.html",
+          "https://product.suning.com/0000000000/12450118473.html",
+          "https://product.suning.com/0070977076/12447823264.html",
+          "https://product.suning.com/0000000000/12453565821.html",
+          "https://product.suning.com/0000000000/12447483222.html",
+          "https://product.suning.com/0000000000/11423586706.html",
+          "https://product.suning.com/0000000000/12439111113.html",
+          "https://product.suning.com/0000000000/12438879589.html",
+          "https://product.suning.com/0000000000/12439075534.html",
+          "https://product.suning.com/0000000000/12444782211.html",
+          "https://product.suning.com/0000000000/169450456.html",
+          "https://product.suning.com/0000000000/12411510901.html",
+          "https://product.suning.com/0000000000/12411526006.html",
+          "https://product.suning.com/0000000000/12451527275.html",
+          "https://product.suning.com/0000000000/12451527259.html",
+          "https://product.suning.com/0000000000/12411611206.html",
+          "https://product.suning.com/0000000000/12411611209.html",
+          "https://product.suning.com/0000000000/12439055919.html",
+          "https://product.suning.com/0000000000/12411637588.html",
+          "https://product.suning.com/0000000000/12439747713.html",
+          "https://product.suning.com/0000000000/12411069689.html",
+          "https://product.suning.com/0000000000/12411585372.html",
+          "https://product.suning.com/0000000000/12411585374.html",
+          "https://product.suning.com/0000000000/12411637586.html",
+          "https://product.suning.com/0000000000/12439748017.html",
+          "https://product.suning.com/0000000000/12444741466.html",
+          "https://product.suning.com/0000000000/12411526005.html",
+          "https://product.suning.com/0000000000/12411585378.html",
+          "https://product.suning.com/0000000000/12450095351.html",
+          "https://product.suning.com/0000000000/12433661657.html",
+          "https://product.suning.com/0000000000/12439103003.html",
+          "https://product.suning.com/0000000000/12411619864.html",
+          "https://product.suning.com/0070083840/11826045768.html",
+          "https://product.suning.com/0000000000/12439066561.html",
+          "https://product.suning.com/0070083840/12445848175.html",
+          "https://product.suning.com/0000000000/12439747838.html",
+          "https://product.suning.com/0010365731/12453588487.html",
+          "https://product.suning.com/0070134261/12454174418.html",
+          "https://product.suning.com/0070134261/12454174419.html",
+          "https://product.suning.com/0070134261/12454174437.html",
+          "https://product.suning.com/0070134261/12454174439.html",
+          "https://product.suning.com/0070134261/12454174441.html",
+          "https://product.suning.com/0070134261/12454174443.html",
+          "https://product.suning.com/0070134261/12454174444.html",
+          "https://product.suning.com/0070134261/12454301191.html",
+          "https://product.suning.com/0070134261/12454379459.html",
+          "https://product.suning.com/0010361548/12451479300.html",
+          "https://product.suning.com/0010361548/12453174037.html",
+          "https://product.suning.com/0071579313/12420856310.html",
+          "https://product.suning.com/0071579313/12420856534.html",
+          "https://product.suning.com/0071579313/12447490302.html",
+          "https://product.suning.com/0010361548/12451479298.html",
+          "https://product.suning.com/0010361548/12451479301.html",
+          "https://product.suning.com/0010361548/12451479303.html",
+          "https://product.suning.com/0071579313/12451806645.html",
+          "https://product.suning.com/0010361548/12452415592.html",
+          "https://product.suning.com/0070064555/11765534561.html",
+          "https://product.suning.com/0070175526/12424654571.html"
+        ],
+        "cacheMode": "refresh"
+      },
+      "status": "ok",
+      "cache": {
+        "mode": "refresh",
+        "enabled": true,
+        "hit": false,
+        "stale": false,
+        "storedAt": "2026-11-28T16:09:07.753Z",
+        "expiresAt": "2026-11-28T16:14:07.753Z",
+        "ageMs": 12
+      },
+      "runtime": {
+        "browserUsed": true,
+        "browserReused": true,
+        "elapsedMs": 1711
+      },
+      "savedPath": "data/products/suning-page-3-2026-11-28T16-09-07-742Z-8267f6ed.json",
+      "query": "无线鼠标",
+      "filters": {
+        "sort": "relevance",
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "pagination": {
+        "page": 3,
+        "totalPages": 4,
+        "totalResults": null,
+        "hasNextPage": true,
+        "nextPage": 4,
+        "cardsOnPage": 30,
+        "returnedCount": 30,
+        "omittedOnPage": 0,
+        "requestedLimit": 30
+      },
+      "deduplication": {
+        "duplicateCards": 0,
+        "excludedPreviouslySeen": 0
+      },
+      "warnings": [
+        "cardsOnPage是本次已加载的卡片数，不是固定页大小；同页还可能继续懒加载。"
+      ],
+      "products": [
+        {
+          "title": "罗技M705无线激光鼠标家用办公商务省电便携人体工程学双模滚轮",
+          "price": 209,
+          "priceText": "¥209.00",
+          "productUrl": "https://product.suning.com/0070134261/12454174427.html"
+        },
+        {
+          "title": "罗技(Logitech)大师系列 MX Master 4 高性能无线蓝牙鼠标办公鼠标轻音鼠标升级款带无线 浅灰色",
+          "price": 699,
+          "priceText": "¥699.00",
+          "productUrl": "https://product.suning.com/0070134261/12454174445.html"
+        },
+        {
+          "title": "罗技(Logitech)大师系列 MX Master 4 高性能无线蓝牙鼠标办公鼠标轻音鼠标升级款带无线 石墨黑",
+          "price": 699,
+          "priceText": "¥699.00",
+          "productUrl": "https://product.suning.com/0070134261/12454174446.html"
+        },
+        {
+          "title": "罗技 PEBBLE 2代无线蓝牙鼠标联名轻音办公轻薄便携女生平板 伴读小狗",
+          "price": 119,
+          "priceText": "¥119.00",
+          "productUrl": "https://product.suning.com/0070134261/12454194367.html"
+        },
+        {
+          "title": "罗技(Logitech)B330无线轻音鼠标办公电池款笔记本电脑滑鼠 黑色",
+          "price": 69,
+          "priceText": "¥69.00",
+          "productUrl": "https://product.suning.com/0070134261/12454194670.html"
+        },
+        {
+          "title": "罗技G703无线游戏鼠标高性能宏RGB炫光电竞FPS专用",
+          "price": 309,
+          "priceText": "¥309.00",
+          "productUrl": "https://product.suning.com/0070134261/12454195252.html"
+        },
+        {
+          "title": "罗技(G)GPW5雪豹+PROX3无线游戏鼠标耳机粉套组电磁微动石墨烯职业电竞配置打瓦三角洲无畏契约BLG 白色",
+          "price": 2399,
+          "priceText": "¥2399.00",
+          "productUrl": "https://product.suning.com/0070134261/12454379573.html"
+        },
+        {
+          "title": "罗技(G)GPW5雪豹+PROX3无线游戏鼠标耳机粉套组电磁微动石墨烯职业电竞配置打瓦三角洲无畏契约BLG 粉色",
+          "price": 2399,
+          "priceText": "¥2399.00",
+          "productUrl": "https://product.suning.com/0070134261/12454379574.html"
+        },
+        {
+          "title": "罗技(G)GPW5雪豹+PROX3无线游戏鼠标耳机粉套组电磁微动石墨烯职业电竞配置打瓦三角洲无畏契约BLG 黑色",
+          "price": 2399,
+          "priceText": "¥2399.00",
+          "productUrl": "https://product.suning.com/0070134261/12454379575.html"
+        },
+        {
+          "title": "科大讯飞AI智能鼠标AM30无线蓝牙鼠标鼠标办公鼠标(默认黑色)",
+          "price": 387.4,
+          "priceText": "¥387.40",
+          "productUrl": "https://product.suning.com/0000000000/12454436294.html"
+        },
+        {
+          "title": "罗技(Logitech)M750 L无线蓝牙办公鼠标双模轻音粉色女生笔记本--黑色",
+          "price": 289,
+          "priceText": "¥289.00",
+          "productUrl": "https://product.suning.com/0000000000/12430659548.html"
+        },
+        {
+          "title": "忆捷(Eaget) YS21无线蓝牙三模鼠标 商务办公经典 USB接口即插即用 TYPE-C快速充电",
+          "price": 219,
+          "priceText": "¥219.00",
+          "productUrl": "https://product.suning.com/0000000000/12419506831.html"
+        },
+        {
+          "title": "罗技(Logitech)M750无线蓝牙办公鼠标双模轻音粉色女生笔记本-白色",
+          "price": 289,
+          "priceText": "¥289.00",
+          "productUrl": "https://product.suning.com/0000000000/12430659550.html"
+        },
+        {
+          "title": "罗技(Logitech)M750无线蓝牙办公鼠标双模轻音粉色女生笔记本-粉色",
+          "price": 289,
+          "priceText": "¥289.00",
+          "productUrl": "https://product.suning.com/0000000000/12430659551.html"
+        },
+        {
+          "title": "罗技 M750 无线蓝牙双模鼠标办公电脑平板ipad笔记本苹果女生",
+          "price": 195,
+          "priceText": "¥195.00",
+          "productUrl": "https://product.suning.com/0070134261/12454133004.html"
+        },
+        {
+          "title": "罗技 M750 无线蓝牙双模鼠标办公电脑平板ipad笔记本苹果女生黑色",
+          "price": 195,
+          "priceText": "¥195.00",
+          "productUrl": "https://product.suning.com/0070134261/12454133005.html"
+        },
+        {
+          "title": "小米鼠标X1 有线无线2.4G 轻化游戏鼠标定义设置TTC 电竞微动开关按键 黑墨色",
+          "price": 219,
+          "priceText": "¥219.00",
+          "productUrl": "https://product.suning.com/0070977076/12439746492.html"
+        },
+        {
+          "title": "小米鼠标X1 有线无线2.4G 轻化游戏鼠标定义设置TTC 电竞微动开关按键 白雾色",
+          "price": 219,
+          "priceText": "¥219.00",
+          "productUrl": "https://product.suning.com/0070977076/12439746493.html"
+        },
+        {
+          "title": "罗技(Logitech)M750 L无线蓝牙办公鼠标双模轻音粉色女生笔记本-黑色",
+          "price": 289,
+          "priceText": "¥289.00",
+          "productUrl": "https://product.suning.com/0000000000/12439747766.html"
+        },
+        {
+          "title": "罗技(Logitech)M750无线蓝牙办公鼠标双模轻音粉色女生笔记本-黑色",
+          "price": 289,
+          "priceText": "¥289.00",
+          "productUrl": "https://product.suning.com/0000000000/12439747767.html"
+        },
+        {
+          "title": "罗技(Logitech)M750无线蓝牙办公鼠标双模轻音粉色女生笔记本-粉色",
+          "price": 289,
+          "priceText": "¥289.00",
+          "productUrl": "https://product.suning.com/0000000000/12439747769.html"
+        },
+        {
+          "title": "罗技(Logitech)M650 B2B无线蓝牙轻音鼠标适用大手商务办公笔记本电脑-黑色",
+          "price": 219,
+          "priceText": "¥219.00",
+          "productUrl": "https://product.suning.com/0000000000/12439747812.html"
+        },
+        {
+          "title": "罗技 M750 无线蓝牙双模鼠标办公电脑平板ipad笔记本苹果女生白色",
+          "price": 195,
+          "priceText": "¥195.00",
+          "productUrl": "https://product.suning.com/0070134261/12454133002.html"
+        },
+        {
+          "title": "罗技 M750L无线蓝牙双模鼠标办公电脑平板ipad笔记本苹果女生黑色",
+          "price": 195,
+          "priceText": "¥195.00",
+          "productUrl": "https://product.suning.com/0070134261/12454133006.html"
+        },
+        {
+          "title": "罗技 MX Anywhere 3S轻音无线蓝牙双模鼠标商务办便携接收器另购 太空银",
+          "price": 329,
+          "priceText": "¥329.00",
+          "productUrl": "https://product.suning.com/0070134261/12454151815.html"
+        },
+        {
+          "title": "罗技 MX Anywhere 3S轻音无线蓝牙双模鼠标商务办便携接收器另购 石墨黑",
+          "price": 329,
+          "priceText": "¥329.00",
+          "productUrl": "https://product.suning.com/0070134261/12454151816.html"
+        },
+        {
+          "title": "罗技 MX Anywhere 3S轻音无线蓝牙双模鼠标商务办便携接收器另购 茱萸粉",
+          "price": 329,
+          "priceText": "¥329.00",
+          "productUrl": "https://product.suning.com/0070134261/12454151819.html"
+        },
+        {
+          "title": "罗技MX Vertical无线蓝牙跨屏垂直鼠标优联双模人体工学电脑",
+          "price": 529,
+          "priceText": "¥529.00",
+          "productUrl": "https://product.suning.com/0000000000/12439747753.html"
+        },
+        {
+          "title": "雷柏 多模式无线便携MAC笔记本办公家用蓝牙无线鼠标4.0",
+          "price": 47,
+          "priceText": "¥47.00",
+          "productUrl": "https://product.suning.com/0000000000/10809171505.html"
+        },
+        {
+          "title": "罗技(Logitech)罗技GPRO X SUPERLIGHT 2 DEX鹰眼无线双模电竞游戏鼠标狗屁王四代 黑色",
+          "price": 1099,
+          "priceText": "¥1099.00",
+          "productUrl": "https://product.suning.com/0000000000/12439066178.html"
+        }
+      ]
+    },
+    {
+      "tool": "search_products",
+      "arguments": {
+        "query": "无线鼠标",
+        "page": 1,
+        "limit": 12,
+        "sort": "price_asc",
+        "minPrice": 40,
+        "maxPrice": 100,
+        "cacheMode": "refresh"
+      },
+      "status": "ok",
+      "cache": {
+        "mode": "refresh",
+        "enabled": true,
+        "hit": false,
+        "stale": false,
+        "storedAt": "2026-11-28T16:09:08.769Z",
+        "expiresAt": "2026-11-28T16:14:08.769Z",
+        "ageMs": 8
+      },
+      "runtime": {
+        "browserUsed": true,
+        "browserReused": true,
+        "elapsedMs": 1003
+      },
+      "savedPath": "data/products/suning-page-1-2026-11-28T16-09-08-758Z-0eb0510b.json",
+      "query": "无线鼠标",
+      "filters": {
+        "sort": "price_asc",
+        "minPrice": 40,
+        "maxPrice": 100
+      },
+      "pagination": {
+        "page": 1,
+        "totalPages": 2,
+        "totalResults": null,
+        "hasNextPage": true,
+        "nextPage": 2,
+        "cardsOnPage": 30,
+        "returnedCount": 12,
+        "omittedOnPage": 18,
+        "requestedLimit": 12
+      },
+      "deduplication": {
+        "duplicateCards": 0,
+        "excludedPreviouslySeen": 0
+      },
+      "warnings": [
+        "cardsOnPage是本次已加载的卡片数，不是固定页大小；同页还可能继续懒加载。",
+        "本页还有已加载但未返回的候选；可提高limit（最多30）或传入已见链接分批读取。",
+        "价格区间采用平台搜索筛选规则，券后价、起价或其他规格可能不同，仍须检查价格原文。"
+      ],
+      "products": [
+        {
+          "title": "罗技(Logitech) M185 鼠标无线鼠标办公鼠标对称鼠标带无线2.4G接收器黑色红边",
+          "price": 42,
+          "priceText": "¥42.00",
+          "productUrl": "https://product.suning.com/0070134261/12454130622.html"
+        },
+        {
+          "title": "罗技(Logitech) M185 鼠标无线鼠标办公鼠标对称鼠标带无线2.4G接收器黑色蓝边",
+          "price": 42,
+          "priceText": "¥42.00",
+          "productUrl": "https://product.suning.com/0070134261/12454130624.html"
+        },
+        {
+          "title": "罗技(Logitech)M185 鼠标 无线鼠标 办公鼠标 对称鼠标 带无线2.4G接收器黑色灰边",
+          "price": 42,
+          "priceText": "¥42.00",
+          "productUrl": "https://product.suning.com/0070134261/12454130626.html"
+        },
+        {
+          "title": "罗技M186无线鼠标笔记本台式电脑办公家用USB光电便携游戏鼠标 黑色灰边",
+          "price": 42,
+          "priceText": "¥42.00",
+          "productUrl": "https://product.suning.com/0070134261/12454301181.html"
+        },
+        {
+          "title": "罗技M186无线鼠标笔记本台式电脑办公家用USB光电便携游戏鼠标 黑色红边",
+          "price": 42,
+          "priceText": "¥42.00",
+          "productUrl": "https://product.suning.com/0070134261/12454301183.html"
+        },
+        {
+          "title": "罗技M186无线鼠标笔记本台式电脑办公家用USB光电便携游戏鼠标 黑色蓝边",
+          "price": 42,
+          "priceText": "¥42.00",
+          "productUrl": "https://product.suning.com/0070134261/12454301185.html"
+        },
+        {
+          "title": "[补贴10%]无线可充电式鼠标笔记本台式电脑游戏专用男女生办公滑鼠",
+          "price": null,
+          "priceText": "¥39.60到手价",
+          "productUrl": "https://product.suning.com/0071589639/12430635889.html"
+        },
+        {
+          "title": "雷柏(Rapoo) 1620无线鼠标 无线USB光学鼠标笔记本电脑商务办公台式机家用雷柏大鼠标 黑色",
+          "price": 45,
+          "priceText": "¥45.00",
+          "productUrl": "https://product.suning.com/0000000000/10809171724.html"
+        },
+        {
+          "title": "小米无线鼠标舒适版2.4G白色轻音办公便携家用滑鼠男女笔记本电脑鼠标",
+          "price": 46.9,
+          "priceText": "¥46.90",
+          "productUrl": "https://product.suning.com/0010328335/12448074920.html"
+        },
+        {
+          "title": "小米无线鼠标舒适版2.4G深空黑轻音办公便携家用滑鼠男女笔记本电脑鼠标",
+          "price": 46.9,
+          "priceText": "¥46.90",
+          "productUrl": "https://product.suning.com/0010328335/12448074926.html"
+        },
+        {
+          "title": "雷柏 多模式无线便携MAC笔记本办公家用蓝牙无线鼠标4.0",
+          "price": 47,
+          "priceText": "¥47.00",
+          "productUrl": "https://product.suning.com/0000000000/10809171505.html"
+        },
+        {
+          "title": "小米无线鼠标舒适版2.4G深空黑轻音办公便携家用滑鼠男女笔记本电脑鼠标",
+          "price": 48,
+          "priceText": "¥48.00",
+          "productUrl": "https://product.suning.com/0070977076/12448074926.html"
+        }
+      ]
+    },
+    {
+      "tool": "search_products",
+      "arguments": {
+        "query": "无线鼠标",
+        "page": 2,
+        "limit": 12,
+        "sort": "price_asc",
+        "minPrice": 40,
+        "maxPrice": 100,
+        "cacheMode": "refresh"
+      },
+      "status": "ok",
+      "cache": {
+        "mode": "refresh",
+        "enabled": true,
+        "hit": false,
+        "stale": false,
+        "storedAt": "2026-11-28T16:09:12.259Z",
+        "expiresAt": "2026-11-28T16:14:12.259Z",
+        "ageMs": 10
+      },
+      "runtime": {
+        "browserUsed": true,
+        "browserReused": true,
+        "elapsedMs": 3487
+      },
+      "savedPath": "data/products/suning-page-2-2026-11-28T16-09-12-249Z-38858322.json",
+      "query": "无线鼠标",
+      "filters": {
+        "sort": "price_asc",
+        "minPrice": 40,
+        "maxPrice": 100
+      },
+      "pagination": {
+        "page": 2,
+        "totalPages": 2,
+        "totalResults": null,
+        "hasNextPage": false,
+        "nextPage": null,
+        "cardsOnPage": 5,
+        "returnedCount": 5,
+        "omittedOnPage": 0,
+        "requestedLimit": 12
+      },
+      "deduplication": {
+        "duplicateCards": 0,
+        "excludedPreviouslySeen": 0
+      },
+      "warnings": [
+        "cardsOnPage是本次已加载的卡片数，不是固定页大小；同页还可能继续懒加载。",
+        "价格区间采用平台搜索筛选规则，券后价、起价或其他规格可能不同，仍须检查价格原文。"
+      ],
+      "products": [
+        {
+          "title": "罗技(Logitech)PEBBLE 2.0无线蓝牙鼠标轻音鼠标办公鹅卵石便携升级Pebble2代 白色",
+          "price": 99,
+          "priceText": "¥99.00",
+          "productUrl": "https://product.suning.com/0070134261/12454151976.html"
+        },
+        {
+          "title": "罗技(Logitech)PEBBLE 2.0无线蓝牙鼠标轻音鼠标办公鹅卵石便携升级Pebble2代 粉色",
+          "price": 99,
+          "priceText": "¥99.00",
+          "productUrl": "https://product.suning.com/0070134261/12454151977.html"
+        },
+        {
+          "title": "罗技(Logitech)PEBBLE 2.0无线蓝牙鼠标轻音鼠标办公鹅卵石便携升级Pebble2代 蓝色",
+          "price": 99,
+          "priceText": "¥99.00",
+          "productUrl": "https://product.suning.com/0070134261/12454152046.html"
+        },
+        {
+          "title": "罗技(Logitech)PEBBLE 2.0无线蓝牙鼠标轻音鼠标办公鹅卵石便携升级Pebble2代 黑色",
+          "price": 99,
+          "priceText": "¥99.00",
+          "productUrl": "https://product.suning.com/0070134261/12454152047.html"
+        },
+        {
+          "title": "联想 无线 键盘鼠标套装 全尺寸键盘 经典Think红点 键盘套装 商务 电脑键盘 笔记本键盘 KM210",
+          "price": 99.87,
+          "priceText": "¥99.87",
+          "productUrl": "https://product.suning.com/0000000000/12453565915.html"
+        }
+      ]
+    },
+    {
+      "tool": "search_products",
+      "arguments": {
+        "query": "无线鼠标",
+        "limit": 12,
+        "sort": "price_desc",
+        "cacheMode": "refresh"
+      },
+      "status": "ok",
+      "cache": {
+        "mode": "refresh",
+        "enabled": true,
+        "hit": false,
+        "stale": false,
+        "storedAt": "2026-11-28T16:09:13.272Z",
+        "expiresAt": "2026-11-28T16:14:13.272Z",
+        "ageMs": 11
+      },
+      "runtime": {
+        "browserUsed": true,
+        "browserReused": true,
+        "elapsedMs": 1009
+      },
+      "savedPath": "data/products/suning-page-1-2026-11-28T16-09-13-261Z-0b0043dd.json",
+      "query": "无线鼠标",
+      "filters": {
+        "sort": "price_desc",
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "pagination": {
+        "page": 1,
+        "totalPages": 4,
+        "totalResults": null,
+        "hasNextPage": true,
+        "nextPage": 2,
+        "cardsOnPage": 30,
+        "returnedCount": 12,
+        "omittedOnPage": 18,
+        "requestedLimit": 12
+      },
+      "deduplication": {
+        "duplicateCards": 0,
+        "excludedPreviouslySeen": 0
+      },
+      "warnings": [
+        "cardsOnPage是本次已加载的卡片数，不是固定页大小；同页还可能继续懒加载。",
+        "本页还有已加载但未返回的候选；可提高limit（最多30）或传入已见链接分批读取。"
+      ],
+      "products": [
+        {
+          "title": "罗技GPW3代无线电竞鼠标+GPRO X电竞有线游戏耳机鼠标耳机套装FPS",
+          "price": 2699,
+          "priceText": "¥2699.00",
+          "productUrl": "https://product.suning.com/0070134261/12454381156.html"
+        },
+        {
+          "title": "罗技GPW4代鹰眼无线鼠标+GPRO X电竞有线游戏耳机鼠标耳机套装FPS 黑色",
+          "price": 2599,
+          "priceText": "¥2599.00",
+          "productUrl": "https://product.suning.com/0070134261/12454393664.html"
+        },
+        {
+          "title": "罗技(G)GPW5雪豹+PROX3无线游戏鼠标耳机粉套组电磁微动石墨烯职业电竞配置打瓦三角洲无畏契约BLG 白色",
+          "price": 2399,
+          "priceText": "¥2399.00",
+          "productUrl": "https://product.suning.com/0070134261/12454379573.html"
+        },
+        {
+          "title": "罗技(G)GPW5雪豹+PROX3无线游戏鼠标耳机粉套组电磁微动石墨烯职业电竞配置打瓦三角洲无畏契约BLG 粉色",
+          "price": 2399,
+          "priceText": "¥2399.00",
+          "productUrl": "https://product.suning.com/0070134261/12454379574.html"
+        },
+        {
+          "title": "罗技(G)GPW5雪豹+PROX3无线游戏鼠标耳机粉套组电磁微动石墨烯职业电竞配置打瓦三角洲无畏契约BLG 黑色",
+          "price": 2399,
+          "priceText": "¥2399.00",
+          "productUrl": "https://product.suning.com/0070134261/12454379575.html"
+        },
+        {
+          "title": "罗技GPW3代无线电竞鼠标+GPRO X2电竞游戏耳机 鼠标耳机套装FPS 黑色",
+          "price": 2199,
+          "priceText": "¥2199.00",
+          "productUrl": "https://product.suning.com/0070134261/12454379459.html"
+        },
+        {
+          "title": "罗技GPW3代无线电竞鼠标+GPRO X2电竞游戏耳机 鼠标耳机套装FPS 白色",
+          "price": 2199,
+          "priceText": "¥2199.00",
+          "productUrl": "https://product.suning.com/0070134261/12454381154.html"
+        },
+        {
+          "title": "罗技GPW3代无线电竞鼠标+GPRO X2电竞游戏耳机 鼠标耳机套装FPS 粉色",
+          "price": 2199,
+          "priceText": "¥2199.00",
+          "productUrl": "https://product.suning.com/0070134261/12454381155.html"
+        },
+        {
+          "title": "罗技(G)[键盘鼠标套装]GPW3无线游戏鼠标+ PROXTKLRAPID RT快银磁轴电竞键盘打瓦 白色",
+          "price": 1599,
+          "priceText": "¥1599.00",
+          "productUrl": "https://product.suning.com/0070134261/12454352162.html"
+        },
+        {
+          "title": "罗技(G)[键盘鼠标套装]GPW3无线游戏鼠标+ PROXTKLRAPID RT快银磁轴电竞键盘打瓦 粉色",
+          "price": 1599,
+          "priceText": "¥1599.00",
+          "productUrl": "https://product.suning.com/0070134261/12454352164.html"
+        },
+        {
+          "title": "罗技(G)[键盘鼠标套装]GPW3无线游戏鼠标+ PROXTKLRAPID RT快银磁轴电竞键盘打瓦 黑色",
+          "price": 1599,
+          "priceText": "¥1599.00",
+          "productUrl": "https://product.suning.com/0070134261/12454352166.html"
+        },
+        {
+          "title": "罗技(G)GPW5 Ultra无线电竞游戏鼠标HITS电磁微动轻量化职业电竞配置三角洲无畏契约 粉色",
+          "price": 1499,
+          "priceText": "¥1499.00",
+          "productUrl": "https://product.suning.com/0070134261/12454174439.html"
+        }
+      ]
+    },
+    {
+      "tool": "search_products",
+      "arguments": {
+        "query": "无线鼠标",
+        "page": 1,
+        "limit": 30,
+        "cacheMode": "prefer_cache"
+      },
+      "status": "ok",
+      "cache": {
+        "mode": "prefer_cache",
+        "enabled": true,
+        "hit": true,
+        "stale": false,
+        "storedAt": "2026-11-28T16:09:03.993Z",
+        "expiresAt": "2026-11-28T16:14:03.993Z",
+        "ageMs": 9303
+      },
+      "runtime": {
+        "browserUsed": false,
+        "browserReused": false,
+        "elapsedMs": 9
+      },
+      "savedPath": null,
+      "query": "无线鼠标",
+      "filters": {
+        "sort": "relevance",
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "pagination": {
+        "page": 1,
+        "totalPages": 4,
+        "totalResults": null,
+        "hasNextPage": true,
+        "nextPage": 2,
+        "cardsOnPage": 30,
+        "returnedCount": 30,
+        "omittedOnPage": 0,
+        "requestedLimit": 30
+      },
+      "deduplication": {
+        "duplicateCards": 0,
+        "excludedPreviouslySeen": 0
+      },
+      "warnings": [
+        "cardsOnPage是本次已加载的卡片数，不是固定页大小；同页还可能继续懒加载。"
+      ],
+      "products": [
+        {
+          "title": "雷柏(Rapoo) 1620无线鼠标 无线USB光学鼠标笔记本电脑商务办公台式机家用雷柏大鼠标 黑色",
+          "price": 45,
+          "priceText": "¥45.00",
+          "productUrl": "https://product.suning.com/0000000000/10809171724.html"
+        },
+        {
+          "title": "极度未知极度未知旋火2 蓝牙无线电竞游戏鼠标笔记本电脑办公人体工学高端外设 轻量化鼠标无线 旋火2无线[100小时续航]",
+          "price": 399,
+          "priceText": "¥399.00",
+          "productUrl": "https://product.suning.com/0000000000/12447605485.html"
+        },
+        {
+          "title": "罗技(Logitech)M220无线鼠标光电USB家用商务办公台式机笔记本电脑 黑色",
+          "price": 79,
+          "priceText": "¥79.00",
+          "productUrl": "https://product.suning.com/0000000000/12411608457.html"
+        },
+        {
+          "title": "联想(Lenovo)小新无线蓝牙充电鼠标M3 暮霭灰 蓝牙三通道人体工学设计商务办公轻音便携 笔记本平板通用",
+          "price": 69,
+          "priceText": "¥69.00",
+          "productUrl": "https://product.suning.com/0000000000/12450118473.html"
+        },
+        {
+          "title": "小米无线鼠标 Lite3 笔记本电脑办公光电便携男女生家用游戏滑鼠",
+          "price": 38,
+          "priceText": "¥38.00",
+          "productUrl": "https://product.suning.com/0070977076/12447823264.html"
+        },
+        {
+          "title": "联想原装双模蓝牙无线鼠标 商务办公家用笔记本电脑多彩可爱蓝牙鼠标 [M220]无线鼠标/黑",
+          "price": 146.74,
+          "priceText": "¥146.74",
+          "productUrl": "https://product.suning.com/0000000000/12453565821.html"
+        },
+        {
+          "title": "罗技(Logitech)M196 无线蓝牙鼠标 办公鼠标 笔记本商务办公家用 小巧便携 对称手型 珍珠白",
+          "price": 79,
+          "priceText": "¥79.00",
+          "productUrl": "https://product.suning.com/0000000000/12447483222.html"
+        },
+        {
+          "title": "雷柏M10 PLUS无线鼠标",
+          "price": 31.3,
+          "priceText": "¥31.30",
+          "productUrl": "https://product.suning.com/0000000000/11423586706.html"
+        },
+        {
+          "title": "罗技(Logitech)GPW3代无线游戏鼠标-白色",
+          "price": 899,
+          "priceText": "¥899.00",
+          "productUrl": "https://product.suning.com/0000000000/12439111113.html"
+        },
+        {
+          "title": "罗技(Logitech)G304电竞游戏无线鼠标USB接收台式机笔记本电脑通用正品原装便携绝地求生神器吃鸡宏APEX白色",
+          "price": 209,
+          "priceText": "¥209.00",
+          "productUrl": "https://product.suning.com/0000000000/12438879589.html"
+        },
+        {
+          "title": "罗技(Logitech)M170无线鼠标 笔记本台式电脑商务办公鼠标对称带2.4G接收器 灰色",
+          "price": 49,
+          "priceText": "¥49.00",
+          "productUrl": "https://product.suning.com/0000000000/12439075534.html"
+        },
+        {
+          "title": "罗技(Logitech)M187P无线鼠标",
+          "price": 49.9,
+          "priceText": "¥49.90",
+          "productUrl": "https://product.suning.com/0000000000/12444782211.html"
+        },
+        {
+          "title": "罗技(Logitech)M235无线鼠标 光电鼠标 办公鼠标 USB黑色 黑色(910-002692)",
+          "price": 79.9,
+          "priceText": "¥79.90",
+          "productUrl": "https://product.suning.com/0000000000/169450456.html"
+        },
+        {
+          "title": "罗技(Logitech)G304电竞游戏无线鼠标USB接收台式机笔记本电脑通用正品原装便携绝地求生神器吃鸡宏APEX黑色",
+          "price": 179,
+          "priceText": "¥179.00",
+          "productUrl": "https://product.suning.com/0000000000/12411510901.html"
+        },
+        {
+          "title": "罗技(Logitech)G304电竞游戏无线鼠标USB接收台式机笔记本电脑通用正品原装便携绝地求生神器吃鸡宏APEX绿色",
+          "price": 179,
+          "priceText": "¥179.00",
+          "productUrl": "https://product.suning.com/0000000000/12411526006.html"
+        },
+        {
+          "title": "科大讯飞无线蓝牙鼠标M110 办公鼠标 无线外设 轻薄便携 多彩小巧 轻音按键 智能语音输入打字翻译 皎月白",
+          "price": 109,
+          "priceText": "¥109.00",
+          "productUrl": "https://product.suning.com/0000000000/12451527275.html"
+        },
+        {
+          "title": "罗技(Logitech)B175无线鼠标 办公鼠标 USB无线鼠标电池 笔记本电脑鼠标左右手通用 企业采购 商用版 黑色",
+          "price": 69,
+          "priceText": "¥69.00",
+          "productUrl": "https://product.suning.com/0000000000/12451527259.html"
+        },
+        {
+          "title": "罗技(Logitech)M330 无线鼠标 光电USB微型接收器 办公家用笔记本便携台式机电脑鼠标 黑色",
+          "price": 109,
+          "priceText": "¥109.00",
+          "productUrl": "https://product.suning.com/0000000000/12411611206.html"
+        },
+        {
+          "title": "罗技(Logitech)M330 无线鼠标 光电USB微型接收器 办公家用笔记本便携台式机电脑鼠标 蓝色",
+          "price": 109,
+          "priceText": "¥109.00",
+          "productUrl": "https://product.suning.com/0000000000/12411611209.html"
+        },
+        {
+          "title": "罗技(Logitech)B330 企业版轻音无线鼠标办公电脑商用人体工程学超长续航 黑色",
+          "price": 119,
+          "priceText": "¥119.00",
+          "productUrl": "https://product.suning.com/0000000000/12439055919.html"
+        },
+        {
+          "title": "罗技(Logitech) G304LOL联名款无线鼠标-卡莎-白色",
+          "price": 219,
+          "priceText": "¥219.00",
+          "productUrl": "https://product.suning.com/0000000000/12411637588.html"
+        },
+        {
+          "title": "罗技(Logitech)M187P无线鼠标",
+          "price": 49,
+          "priceText": "¥49.00",
+          "productUrl": "https://product.suning.com/0000000000/12439747713.html"
+        },
+        {
+          "title": "罗技(Logitech)M187P无线鼠标",
+          "price": 49,
+          "priceText": "¥49.00",
+          "productUrl": "https://product.suning.com/0000000000/12411069689.html"
+        },
+        {
+          "title": "罗技(Logitech) LOGITECH PEBBLE无线鼠标-石墨黑",
+          "price": 109,
+          "priceText": "¥109.00",
+          "productUrl": "https://product.suning.com/0000000000/12411585372.html"
+        },
+        {
+          "title": "罗技(Logitech) LOGITECH PEBBLE无线鼠标-米白色",
+          "price": 109,
+          "priceText": "¥109.00",
+          "productUrl": "https://product.suning.com/0000000000/12411585374.html"
+        },
+        {
+          "title": "罗技(Logitech) G304LOL联名款无线鼠标-卢锡安-黑色",
+          "price": 219,
+          "priceText": "¥219.00",
+          "productUrl": "https://product.suning.com/0000000000/12411637586.html"
+        },
+        {
+          "title": "爱国者aigo 游龙轻量化三模无线鼠标GM80黑色 黑色",
+          "price": 69,
+          "priceText": "¥69.00",
+          "productUrl": "https://product.suning.com/0000000000/12439748017.html"
+        },
+        {
+          "title": "罗技(Logitech) G Pro系列GPW二代无线鼠标金刚版 红色",
+          "price": 801.7,
+          "priceText": "¥801.70",
+          "productUrl": "https://product.suning.com/0000000000/12444741466.html"
+        },
+        {
+          "title": "罗技(Logitech)G304电竞游戏无线鼠标USB接收台式机笔记本电脑通用正品原装便携绝地求生神器吃鸡宏APEX蓝色",
+          "price": 179,
+          "priceText": "¥179.00",
+          "productUrl": "https://product.suning.com/0000000000/12411526005.html"
+        },
+        {
+          "title": "罗技(Logitech) LOGITECH PEBBLE无线鼠标-星暮紫",
+          "price": 109,
+          "priceText": "¥109.00",
+          "productUrl": "https://product.suning.com/0000000000/12411585378.html"
+        }
+      ]
+    },
+    {
+      "tool": "get_product_detail",
+      "arguments": {
+        "url": "https://product.suning.com/0000000000/10809171724.html",
+        "cacheMode": "refresh"
+      },
+      "status": "partial",
+      "cache": {
+        "mode": "refresh",
+        "enabled": true,
+        "hit": false,
+        "stale": false,
+        "storedAt": "2026-11-28T16:09:14.697Z",
+        "expiresAt": "2026-11-28T16:14:14.697Z",
+        "ageMs": 10
+      },
+      "runtime": {
+        "browserUsed": true,
+        "browserReused": true,
+        "elapsedMs": 1401
+      },
+      "savedPath": "data/details/suning-10809171724-2026-11-28T16-09-14-675Z-472f8aa4.json",
+      "title": "雷柏(Rapoo) 1620无线鼠标 无线USB光学鼠标笔记本电脑商务办公台式机家用雷柏大鼠标 黑色",
+      "productUrl": "https://product.suning.com/0000000000/10809171724.html",
+      "parameterCount": 15,
+      "selection": {
+        "priceScope": "current_product_page",
+        "selectedOptions": [
+          {
+            "name": "型号",
+            "value": "1620 黑色"
+          }
+        ],
+        "stockStatus": "not_read"
+      },
+      "qualityIssues": [],
+      "missingFields": [
+        "reviews"
+      ],
+      "collectedAt": "2026-11-28T16:09:14.675Z"
+    },
+    {
+      "tool": "search_products",
+      "arguments": {
+        "query": "电热水壶",
+        "limit": 1,
+        "cacheMode": "refresh"
+      },
+      "status": "ok",
+      "cache": {
+        "mode": "refresh",
+        "enabled": true,
+        "hit": false,
+        "stale": false,
+        "storedAt": "2026-11-28T16:09:16.659Z",
+        "expiresAt": "2026-11-28T16:14:16.659Z",
+        "ageMs": 20
+      },
+      "runtime": {
+        "browserUsed": true,
+        "browserReused": true,
+        "elapsedMs": 1944
+      },
+      "savedPath": "data/products/suning-page-1-2026-11-28T16-09-16-640Z-6033ba04.json",
+      "query": "电热水壶",
+      "filters": {
+        "sort": "relevance",
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "pagination": {
+        "page": 1,
+        "totalPages": 8,
+        "totalResults": null,
+        "hasNextPage": true,
+        "nextPage": 2,
+        "cardsOnPage": 31,
+        "returnedCount": 1,
+        "omittedOnPage": 29,
+        "requestedLimit": 1
+      },
+      "deduplication": {
+        "duplicateCards": 0,
+        "excludedPreviouslySeen": 0
+      },
+      "warnings": [
+        "cardsOnPage是本次已加载的卡片数，不是固定页大小；同页还可能继续懒加载。",
+        "本页还有已加载但未返回的候选；可提高limit（最多30）或传入已见链接分批读取。"
+      ],
+      "products": [
+        {
+          "title": "美的(Midea)电热水壶316不锈钢电水壶1.7升烧水壶热水壶食品级双层防烫大容量大功率开水壶SH17M301-PRO",
+          "price": null,
+          "priceText": "¥89.00到手价",
+          "productUrl": "https://product.suning.com/0000000000/12439901869.html"
+        }
+      ]
+    },
+    {
+      "tool": "get_product_detail",
+      "arguments": {
+        "url": "https://product.suning.com/0000000000/12439901869.html",
+        "cacheMode": "refresh"
+      },
+      "status": "partial",
+      "cache": {
+        "mode": "refresh",
+        "enabled": true,
+        "hit": false,
+        "stale": false,
+        "storedAt": "2026-11-28T16:09:18.140Z",
+        "expiresAt": "2026-11-28T16:14:18.140Z",
+        "ageMs": 10
+      },
+      "runtime": {
+        "browserUsed": true,
+        "browserReused": true,
+        "elapsedMs": 1446
+      },
+      "savedPath": "data/details/suning-12439901869-2026-11-28T16-09-18-130Z-72a02272.json",
+      "title": "美的(Midea)电热水壶316不锈钢电水壶1.7升烧水壶热水壶食品级双层防烫大容量大功率开水壶SH17M301-PRO",
+      "productUrl": "https://product.suning.com/0000000000/12439901869.html",
+      "parameterCount": 23,
+      "selection": {
+        "priceScope": "current_product_page",
+        "selectedOptions": [
+          {
+            "name": "款式",
+            "value": "1.7升-双层防烫-316不锈钢"
+          }
+        ],
+        "stockStatus": "not_read"
+      },
+      "qualityIssues": [],
+      "missingFields": [
+        "reviews"
+      ],
+      "collectedAt": "2026-11-28T16:09:18.130Z"
+    }
+  ],
+  "ascending": {
+    "checkedCount": 11,
+    "sorted": true
+  },
+  "priceRange": {
+    "minPrice": 40,
+    "maxPrice": 100,
+    "outsideDisplayedRange": 0,
+    "unknownPrices": 1
+  },
+  "descending": {
+    "checkedCount": 12,
+    "sorted": true
+  },
+  "summary": {
+    "uniqueCandidatesFromThreePages": 90,
+    "toolCount": 5,
+    "liveBrowserCalls": 9,
+    "newBrowserCount": 1,
+    "cachedCalls": 1,
+    "detailParameters": [
+      15,
+      23
+    ]
+  },
+  "finishedAt": "2026-11-28T16:09:18.732Z",
+  "documentationCopy": {
+    "copiedFrom": "data/verification/tool-layer-v2-2026-11-28T16-08-59-356Z.json",
+    "changes": "仅将savedPath改为仓库相对路径；保留真实请求、商品链接、采集时间、缓存年龄及浏览器复用依据。原始data记录不随Git分发，已另附3份代表性正式样例。"
+  }
+}

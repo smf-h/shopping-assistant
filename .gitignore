@@ -1,0 +1,8 @@
+node_modules/
+.playwright/
+data/
+tmp-pdfs/
+tmp/
+.env
+.env.*
+!.env.example

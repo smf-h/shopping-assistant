@@ -1,0 +1,102 @@
+{
+  "verifiedAt": "2026-11-28T12:43:26.783Z",
+  "protocol": "MCP stdio",
+  "tools": [
+    "list_sources",
+    "search_products",
+    "get_product_detail",
+    "resume_product_detail",
+    "close_browser_session"
+  ],
+  "searchResult": null,
+  "detailResult": "data/details/apple-apple-vision-pro-2026-11-28T12-43-25-851Z.json",
+  "summary": {
+    "title": "Apple Vision Pro 技术规格",
+    "price": {
+      "displayText": null,
+      "amount": null,
+      "currency": "CNY",
+      "kind": "unknown",
+      "min": null,
+      "max": null
+    },
+    "specifications": [
+      {
+        "name": "容量",
+        "value": "256GB 512GB 1TB"
+      },
+      {
+        "name": "显示屏",
+        "value": "2300 万像素 3D 显示系统 micro‑OLED 7.5 微米像素间距 92% DCI‑P3 支持刷新率：90Hz、96Hz、100Hz、120Hz 支持以 24 fps 和 30 fps 的倍数播放无抖动视频 镜像我的视野 通过隔空播放将 Apple Vision Pro 中的画面镜像到支持此功能的任何设备， 包括 iPhone、iPad、Mac 或支持此功能的智能电视，最高可达 1080p 高品质录制 以 4K 分辨率录制未经注视点渲染的视野画面，最长可达三分钟；录制期间可同时进行 4K 镜像输出"
+      },
+      {
+        "name": "芯片",
+        "value": "Apple M5 芯片 10 核中央处理器，具有 4 个超级核心和 6 个能效核心 10 核图形处理器 神经网络加速器 硬件加速光线追踪 16 核神经网络引擎 153GB/s 内存带宽 16GB 统一内存 Apple R1 芯片 12 毫秒内光子到光子延迟 256GB/s 内存带宽"
+      },
+      {
+        "name": "摄像头",
+        "value": "立体 3D 主摄系统 空间照片和空间视频拍摄 18 毫米焦距，ƒ/2.00 光圈 左右各 650 万像素"
+      },
+      {
+        "name": "感应器",
+        "value": "两个高分辨率主摄 六个面向外界的追踪摄像头 四个眼动追踪摄像头 原深感摄像头 激光雷达扫描仪 四个惯性测量单元 (IMU) 防闪烁传感器 环境光传感器"
+      },
+      {
+        "name": "视控 ID",
+        "value": "基于虹膜的生物识别验证 视控 ID 数据经过加密，仅可由安全隔区处理器调用 保护 app 中个人数据的安全 在 App Store 中进行支付"
+      },
+      {
+        "name": "音频技术",
+        "value": "支持动态头部追踪的空间音频 个性化空间音频和音频射线追踪 六麦克风阵列，支持定向波束成形 支持 H2 至 H2 超低延迟连接 AirPods Pro 2 (USB-C)、AirPods Pro 3 和 AirPods 4 音频播放 支持的格式包括 AAC、MP3、Apple 保真压缩、FLAC、 杜比数字、杜比数字+、杜比全景声 视频播放 支持的格式包括 HEVC、MV-HEVC、H.264、AV1、杜比视界 HDR、HDR10 和 HLG"
+      },
+      {
+        "name": "电池",
+        "value": "常规使用最长可达 2.5 小时 视频播放最长可达 3 小时 Apple Vision Pro 可在充电时使用"
+      },
+      {
+        "name": "无线连接",
+        "value": "无线局域网 (802.11ax) 蓝牙 5.3"
+      },
+      {
+        "name": "操作系统",
+        "value": "visionOS"
+      },
+      {
+        "name": "输入方式",
+        "value": "手 眼 语音 支持的输入配件 键盘 各种触控板和鼠标 游戏控制器 支持的空间配件 Logitech Muse PlayStation VR2 Sense 控制器"
+      },
+      {
+        "name": "瞳距 (IPD)",
+        "value": "51-75 毫米"
+      },
+      {
+        "name": "设备重量",
+        "value": "750–800 克 (26.4–28.2 盎司) 重量包含遮光罩和平衡配重的双圈编织头带，并可能因配置不同而有所差异。单独的电池重量为 353 克。"
+      },
+      {
+        "name": "无障碍功能",
+        "value": "众多无障碍功能可帮助残障人士充分发掘新 Apple Vision Pro 的精彩。有了针对视力、听力、肢体活动以及学习等方面的内置支持，你可以尽情创造，尽情挥洒。 进一步了解 各项功能包括 旁白 缩放 色彩滤镜 助听设备支持 隐藏式字幕 语音控制 切换控制 停留控制 指针控制 支持 Made for iPhone 助听设备 支持 Made for iPhone 切换控制器"
+      },
+      {
+        "name": "内置 App",
+        "value": "App Store 邂逅恐龙 文件 无边记 Keynote 讲演 邮件 信息 正念 音乐 备忘录 密码 照片 Safari 浏览器 设置 提示 小组件 图书 日历 时钟 家庭 地图 播客 提醒事项 快捷指令 股市 语音备忘录"
+      },
+      {
+        "name": "电气性能和 环境要求",
+        "value": "工作环境温度： 0ºC 至 30ºC (32°F 至 86°F) 存放温度： –20°C 至 45°C (–4°F 至 113°F) 相对湿度： 0% 至 95%"
+      }
+    ],
+    "options": [],
+    "missingFields": [
+      "price",
+      "shopName",
+      "options",
+      "reviewSummary",
+      "reviews"
+    ]
+  },
+  "documentationCopy": {
+    "copiedFrom": "data/verification/agent-2026-11-28T12-43-26-783Z.json",
+    "changes": "仅将本机绝对路径改为仓库相对路径；保留实际协议工具名称、验证时间与商品摘要。data/原始文件不随Git分发，此副本可独立阅读。"
+  }
+}

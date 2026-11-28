@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 2,
+  "kind": "product_detail",
+  "platform": "suning",
+  "productId": "10809171724",
+  "title": "雷柏(Rapoo) 1620无线鼠标 无线USB光学鼠标笔记本电脑商务办公台式机家用雷柏大鼠标 黑色",
+  "productUrl": "https://product.suning.com/0000000000/10809171724.html",
+  "collectedAt": "2026-11-28T16:09:14.675Z",
+  "sourceRole": "retailer_product",
+  "price": {
+    "displayText": "¥45.00",
+    "amount": 45,
+    "currency": "CNY",
+    "kind": "exact",
+    "min": null,
+    "max": null
+  },
+  "shopName": "雷柏苏宁自营旗舰店",
+  "specifications": [
+    {
+      "name": "品牌",
+      "value": "雷柏(RAPOO)"
+    },
+    {
+      "name": "鼠标产品类型",
+      "value": "光电鼠标,办公鼠标,人体工学鼠标"
+    },
+    {
+      "name": "产品型号",
+      "value": "1620"
+    },
+    {
+      "name": "颜色",
+      "value": "黑色"
+    },
+    {
+      "name": "适用类型",
+      "value": "办公,竞技游戏,笔记本便携"
+    },
+    {
+      "name": "供电模式",
+      "value": "五号电池"
+    },
+    {
+      "name": "鼠标接口",
+      "value": "USB"
+    },
+    {
+      "name": "工作方式",
+      "value": "光电"
+    },
+    {
+      "name": "人体工学",
+      "value": "是"
+    },
+    {
+      "name": "按键数",
+      "value": "3"
+    },
+    {
+      "name": "鼠标连接方式",
+      "value": "无线"
+    },
+    {
+      "name": "无线鼠标",
+      "value": "是"
+    },
+    {
+      "name": "适用系统",
+      "value": "Windows 7,Windows 8,Windows Vista,Windows XP"
+    },
+    {
+      "name": "鼠标产品尺寸",
+      "value": "100mm-120mm"
+    },
+    {
+      "name": "净重量",
+      "value": "64克"
+    }
+  ],
+  "options": [
+    {
+      "name": "型号",
+      "values": [
+        {
+          "text": "M10 PLUS 黑色",
+          "selected": false
+        },
+        {
+          "text": "M20 PLUS 黑色",
+          "selected": false
+        },
+        {
+          "text": "M216 白色",
+          "selected": false
+        },
+        {
+          "text": "M216 黑色",
+          "selected": false
+        },
+        {
+          "text": "N19 白色",
+          "selected": false
+        },
+        {
+          "text": "N19 黑色",
+          "selected": false
+        },
+        {
+          "text": "N1600 黑色",
+          "selected": false
+        },
+        {
+          "text": "1620 黑色",
+          "selected": true
+        }
+      ]
+    }
+  ],
+  "images": [
+    "https://imgservice.suning.cn/uimg1/b2c/image/eAsPMIitcKoWlDtJjIkf0Q.jpg_800w_800h_4e",
+    "https://imgservice.suning.cn/uimg1/b2c/image/ALOAy2kFhuKwGxeEO-7rTQ.jpg_800w_800h_4e",
+    "https://imgservice.suning.cn/uimg1/b2c/image/DMD-R3SBQ6aRyzfAt9tKBg.jpg_800w_800h_4e",
+    "https://imgservice.suning.cn/uimg1/b2c/image/SUwH-dCC31_WEg4QdZXI9w.jpg_800w_800h_4e",
+    "https://imgservice.suning.cn/uimg1/b2c/image/cvjYD4oT5OxXdtZWxTQs_Q.jpg_800w_800h_4e"
+  ],
+  "description": {
+    "text": null,
+    "images": [
+      "https://image.suning.cn/uimg/sop/commodity/133722911121188967916407_x.jpg",
+      "https://image.suning.cn/uimg/sop/commodity/177953545720591771557262_x.jpg",
+      "https://image.suning.cn/uimg/sop/commodity/821469571192920708066004_x.jpg",
+      "https://image.suning.cn/uimg/sop/commodity/232134974977915473250731_x.jpg",
+      "https://image.suning.cn/uimg/sop/commodity/190965116418831993777968_x.jpg"
+    ]
+  },
+  "reviews": {
+    "countText": "评价（1.0万+）",
+    "tags": [],
+    "items": []
+  },
+  "fieldSources": {
+    "title": "#itemDisplayName .line",
+    "priceText": "#mainPrice .mainprice",
+    "shopName": ".header-shop-name",
+    "specifications": "#itemParameter tr td.name / td.val（包装及参数标签）",
+    "options": "dl.proattr-radio dt / li[title] / li.selected",
+    "images": "#imageThumb img[src-large], #imgZoom img",
+    "descriptionText": "#productDetail",
+    "descriptionImages": "#productDetail img[src2]",
+    "reviewSummary": "#productCommTitle",
+    "reviews": "当前适配器未接入评论正文，只读评价数量，不补造评论"
+  },
+  "missingFields": [
+    "reviews"
+  ],
+  "warnings": [
+    "仅读取页面列出的规格，未逐项选择验证价格、库存及地区销售条件。",
+    "本次未取得评论正文，评价数量不能代替用户评价内容。",
+    "详情主要为图片；只保存图片链接，未进行图片文字识别。"
+  ],
+  "selection": {
+    "priceScope": "current_product_page",
+    "selectedOptions": [
+      {
+        "name": "型号",
+        "value": "1620 黑色"
+      }
+    ],
+    "stockStatus": "not_read"
+  },
+  "qualityIssues": []
+}

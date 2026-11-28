@@ -1,0 +1,132 @@
+{
+  "verifiedAt": "2026-11-28T12:24:17.213Z",
+  "protocol": "MCP stdio",
+  "tools": [
+    "list_sources",
+    "search_products",
+    "get_product_detail",
+    "resume_product_detail",
+    "close_browser_session"
+  ],
+  "searchResult": "data/products/suning-2026-11-28T12-24-13-486Z.json",
+  "detailResult": "data/details/suning-10809171724-2026-11-28T12-24-16-915Z.json",
+  "summary": {
+    "title": "雷柏(Rapoo) 1620无线鼠标 无线USB光学鼠标笔记本电脑商务办公台式机家用雷柏大鼠标 黑色",
+    "price": {
+      "displayText": "¥45.00",
+      "amount": 45,
+      "currency": "CNY",
+      "kind": "exact",
+      "min": null,
+      "max": null
+    },
+    "specifications": [
+      {
+        "name": "品牌",
+        "value": "雷柏(RAPOO)"
+      },
+      {
+        "name": "鼠标产品类型",
+        "value": "光电鼠标,办公鼠标,人体工学鼠标"
+      },
+      {
+        "name": "产品型号",
+        "value": "1620"
+      },
+      {
+        "name": "颜色",
+        "value": "黑色"
+      },
+      {
+        "name": "适用类型",
+        "value": "办公,竞技游戏,笔记本便携"
+      },
+      {
+        "name": "供电模式",
+        "value": "五号电池"
+      },
+      {
+        "name": "鼠标接口",
+        "value": "USB"
+      },
+      {
+        "name": "工作方式",
+        "value": "光电"
+      },
+      {
+        "name": "人体工学",
+        "value": "是"
+      },
+      {
+        "name": "按键数",
+        "value": "3"
+      },
+      {
+        "name": "鼠标连接方式",
+        "value": "无线"
+      },
+      {
+        "name": "无线鼠标",
+        "value": "是"
+      },
+      {
+        "name": "适用系统",
+        "value": "Windows 7,Windows 8,Windows Vista,Windows XP"
+      },
+      {
+        "name": "鼠标产品尺寸",
+        "value": "100mm-120mm"
+      },
+      {
+        "name": "净重量",
+        "value": "64克"
+      }
+    ],
+    "options": [
+      {
+        "name": "型号",
+        "values": [
+          {
+            "text": "M10 PLUS 黑色",
+            "selected": false
+          },
+          {
+            "text": "M20 PLUS 黑色",
+            "selected": false
+          },
+          {
+            "text": "M216 白色",
+            "selected": false
+          },
+          {
+            "text": "M216 黑色",
+            "selected": false
+          },
+          {
+            "text": "N19 白色",
+            "selected": false
+          },
+          {
+            "text": "N19 黑色",
+            "selected": false
+          },
+          {
+            "text": "N1600 黑色",
+            "selected": false
+          },
+          {
+            "text": "1620 黑色",
+            "selected": true
+          }
+        ]
+      }
+    ],
+    "missingFields": [
+      "reviews"
+    ]
+  },
+  "documentationCopy": {
+    "copiedFrom": "data/verification/agent-2026-11-28T12-24-17-213Z.json",
+    "changes": "仅将本机绝对路径改为仓库相对路径；保留实际协议工具名称、验证时间与商品摘要。data/原始文件不随Git分发，此副本可独立阅读。"
+  }
+}

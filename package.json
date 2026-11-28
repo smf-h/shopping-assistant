@@ -1,0 +1,35 @@
+{
+  "name": "shopping-assistant",
+  "version": "1.0.0",
+  "description": "使用 Playwright 和人工登录采集真实商品信息",
+  "private": true,
+  "engines": {
+    "node": "^20.17.0 || >=22.9.0"
+  },
+  "scripts": {
+    "browser:login": "node scripts/login.mjs",
+    "collect": "node scripts/collect.mjs",
+    "collect:jd": "node scripts/collect.mjs --platform jd",
+    "collect:suning": "node scripts/search.mjs --platform suning",
+    "search": "node scripts/search.mjs",
+    "detail": "node scripts/detail.mjs",
+    "mcp": "node src/mcp-server.mjs",
+    "verify:agent": "node scripts/verify-agent.mjs",
+    "verify:tools": "node scripts/verify-tools.mjs",
+    "test": "node scripts/test.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "lru-cache": "^11.5.3",
+    "p-limit": "^7.3.3",
+    "playwright": "^1.65.1",
+    "proper-lockfile": "^4.1.2",
+    "write-file-atomic": "^7.0.1",
+    "zod": "^4.6.7"
+  }
+}

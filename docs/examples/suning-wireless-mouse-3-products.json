@@ -1,0 +1,514 @@
+{
+  "keyword": "无线鼠标",
+  "platform": "suning",
+  "assembledAt": "2026-11-28T13:32:28.783Z",
+  "searchSnapshot": {
+    "collectedAt": "2026-11-28T11:41:43.942Z",
+    "sourceUrl": "https://search.suning.com/%E6%97%A0%E7%BA%BF%E9%BC%A0%E6%A0%87/",
+    "count": 12,
+    "sourceFile": "data/products/suning-2026-11-28T11-41-43-942Z.json"
+  },
+  "selectedDetailCount": 3,
+  "remainingSearchResultsNotExpanded": 9,
+  "note": "历史搜索结果中选择3件；1件复用历史详情，2件本次补读。商品字段按网页原文保存，价格与参数以各自采集时间为准。评论正文未取得，图片尚未识别文字。",
+  "products": [
+    {
+      "searchSnapshot": {
+        "platform": "suning",
+        "sku": "10809171724",
+        "title": "雷柏(Rapoo) 1620无线鼠标 无线USB光学鼠标笔记本电脑商务办公台式机家用雷柏大鼠标 黑色",
+        "price": 45,
+        "currency": "CNY",
+        "priceText": "¥45.00",
+        "priceStatus": "displayed",
+        "shopName": "苏宁自营",
+        "commentText": "1.0万+评价",
+        "productUrl": "https://product.suning.com/0000000000/10809171724.html",
+        "imageUrl": "https://imgservice2.suning.cn/uimg1/b2c/image/eAsPMIitcKoWlDtJjIkf0Q.jpg_400w_400h_4e",
+        "sourceUrl": "https://search.suning.com/%E6%97%A0%E7%BA%BF%E9%BC%A0%E6%A0%87/",
+        "collectedAt": "2026-11-28T11:41:43.942Z"
+      },
+      "detail": {
+        "schemaVersion": 2,
+        "kind": "product_detail",
+        "platform": "suning",
+        "productId": "10809171724",
+        "title": "雷柏(Rapoo) 1620无线鼠标 无线USB光学鼠标笔记本电脑商务办公台式机家用雷柏大鼠标 黑色",
+        "productUrl": "https://product.suning.com/0000000000/10809171724.html",
+        "collectedAt": "2026-11-28T12:24:16.915Z",
+        "price": {
+          "displayText": "¥45.00",
+          "amount": 45,
+          "currency": "CNY",
+          "kind": "exact",
+          "min": null,
+          "max": null
+        },
+        "shopName": "雷柏苏宁自营旗舰店",
+        "specifications": [
+          {
+            "name": "品牌",
+            "value": "雷柏(RAPOO)"
+          },
+          {
+            "name": "鼠标产品类型",
+            "value": "光电鼠标,办公鼠标,人体工学鼠标"
+          },
+          {
+            "name": "产品型号",
+            "value": "1620"
+          },
+          {
+            "name": "颜色",
+            "value": "黑色"
+          },
+          {
+            "name": "适用类型",
+            "value": "办公,竞技游戏,笔记本便携"
+          },
+          {
+            "name": "供电模式",
+            "value": "五号电池"
+          },
+          {
+            "name": "鼠标接口",
+            "value": "USB"
+          },
+          {
+            "name": "工作方式",
+            "value": "光电"
+          },
+          {
+            "name": "人体工学",
+            "value": "是"
+          },
+          {
+            "name": "按键数",
+            "value": "3"
+          },
+          {
+            "name": "鼠标连接方式",
+            "value": "无线"
+          },
+          {
+            "name": "无线鼠标",
+            "value": "是"
+          },
+          {
+            "name": "适用系统",
+            "value": "Windows 7,Windows 8,Windows Vista,Windows XP"
+          },
+          {
+            "name": "鼠标产品尺寸",
+            "value": "100mm-120mm"
+          },
+          {
+            "name": "净重量",
+            "value": "64克"
+          }
+        ],
+        "options": [
+          {
+            "name": "型号",
+            "values": [
+              {
+                "text": "M10 PLUS 黑色",
+                "selected": false
+              },
+              {
+                "text": "M20 PLUS 黑色",
+                "selected": false
+              },
+              {
+                "text": "M216 白色",
+                "selected": false
+              },
+              {
+                "text": "M216 黑色",
+                "selected": false
+              },
+              {
+                "text": "N19 白色",
+                "selected": false
+              },
+              {
+                "text": "N19 黑色",
+                "selected": false
+              },
+              {
+                "text": "N1600 黑色",
+                "selected": false
+              },
+              {
+                "text": "1620 黑色",
+                "selected": true
+              }
+            ]
+          }
+        ],
+        "images": [
+          "https://imgservice.suning.cn/uimg1/b2c/image/eAsPMIitcKoWlDtJjIkf0Q.jpg_800w_800h_4e",
+          "https://imgservice.suning.cn/uimg1/b2c/image/ALOAy2kFhuKwGxeEO-7rTQ.jpg_800w_800h_4e",
+          "https://imgservice.suning.cn/uimg1/b2c/image/DMD-R3SBQ6aRyzfAt9tKBg.jpg_800w_800h_4e",
+          "https://imgservice.suning.cn/uimg1/b2c/image/SUwH-dCC31_WEg4QdZXI9w.jpg_800w_800h_4e",
+          "https://imgservice.suning.cn/uimg1/b2c/image/cvjYD4oT5OxXdtZWxTQs_Q.jpg_800w_800h_4e"
+        ],
+        "description": {
+          "text": null,
+          "images": [
+            "https://image.suning.cn/uimg/sop/commodity/133722911121188967916407_x.jpg",
+            "https://image.suning.cn/uimg/sop/commodity/177953545720591771557262_x.jpg",
+            "https://image.suning.cn/uimg/sop/commodity/821469571192920708066004_x.jpg",
+            "https://image.suning.cn/uimg/sop/commodity/232134974977915473250731_x.jpg",
+            "https://image.suning.cn/uimg/sop/commodity/190965116418831993777968_x.jpg"
+          ]
+        },
+        "reviews": {
+          "countText": "评价（1.0万+）",
+          "tags": [],
+          "items": []
+        },
+        "fieldSources": {
+          "title": "#itemDisplayName .line",
+          "priceText": "#mainPrice .mainprice",
+          "shopName": ".header-shop-name",
+          "specifications": "#itemParameter tr td.name / td.val（包装及参数标签）",
+          "options": "dl.proattr-radio dt / li[title] / li.selected",
+          "images": "#imageThumb img[src-large], #imgZoom img",
+          "descriptionText": "#productDetail",
+          "descriptionImages": "#productDetail img[src2]",
+          "reviewSummary": "#productCommTitle",
+          "reviews": "本次展开评价标签后未获得评论正文，不按评价数量补造评论"
+        },
+        "missingFields": [
+          "reviews"
+        ],
+        "warnings": [
+          "仅读取页面列出的规格，未逐项选择验证价格、库存及地区销售条件。",
+          "本次未取得评论正文，评价数量不能代替用户评价内容。",
+          "详情主要为图片；只保存图片链接，未进行图片文字识别。"
+        ]
+      },
+      "detailOrigin": "historical",
+      "detailFile": "data/details/suning-10809171724-2026-11-28T12-24-16-915Z.json"
+    },
+    {
+      "searchSnapshot": {
+        "platform": "suning",
+        "sku": "12411608457",
+        "title": "罗技(Logitech)M220无线鼠标光电USB家用商务办公台式机笔记本电脑 黑色",
+        "price": 79,
+        "currency": "CNY",
+        "priceText": "¥79.00",
+        "priceStatus": "displayed",
+        "shopName": "苏宁自营",
+        "commentText": "10+评价",
+        "productUrl": "https://product.suning.com/0000000000/12411608457.html",
+        "imageUrl": "https://imgservice3.suning.cn/uimg1/b2c/image/uMHl0cxLqdn5FUnpBZLYqw.jpg_400w_400h_4e",
+        "sourceUrl": "https://search.suning.com/%E6%97%A0%E7%BA%BF%E9%BC%A0%E6%A0%87/",
+        "collectedAt": "2026-11-28T11:41:43.942Z"
+      },
+      "detail": {
+        "schemaVersion": 2,
+        "kind": "product_detail",
+        "platform": "suning",
+        "productId": "12411608457",
+        "title": "罗技(Logitech)M220无线鼠标光电USB家用商务办公台式机笔记本电脑 黑色",
+        "productUrl": "https://product.suning.com/0000000000/12411608457.html",
+        "collectedAt": "2026-11-28T13:30:45.103Z",
+        "price": {
+          "displayText": "¥79.00",
+          "amount": 79,
+          "currency": "CNY",
+          "kind": "exact",
+          "min": null,
+          "max": null
+        },
+        "shopName": "罗技苏宁自营旗舰店",
+        "specifications": [
+          {
+            "name": "品牌",
+            "value": "罗技(Logitech)"
+          },
+          {
+            "name": "鼠标产品类型",
+            "value": "办公鼠标"
+          },
+          {
+            "name": "产品型号",
+            "value": "M220 黑色"
+          },
+          {
+            "name": "材质",
+            "value": "塑料"
+          },
+          {
+            "name": "颜色",
+            "value": "黑色"
+          },
+          {
+            "name": "适用类型",
+            "value": "办公,笔记本便携"
+          },
+          {
+            "name": "上市时间（月）",
+            "value": "2016-09"
+          },
+          {
+            "name": "供电模式",
+            "value": "五号电池"
+          },
+          {
+            "name": "鼠标接口",
+            "value": "USB"
+          },
+          {
+            "name": "工作方式",
+            "value": "光电"
+          },
+          {
+            "name": "人体工学",
+            "value": "是"
+          },
+          {
+            "name": "按键数",
+            "value": "3"
+          },
+          {
+            "name": "鼠标连接方式",
+            "value": "无线"
+          },
+          {
+            "name": "无线鼠标",
+            "value": "是"
+          },
+          {
+            "name": "线长",
+            "value": "0.00米"
+          },
+          {
+            "name": "鼠标产品尺寸",
+            "value": "小于100mm"
+          },
+          {
+            "name": "净重量",
+            "value": "75.2克"
+          }
+        ],
+        "options": [],
+        "images": [
+          "https://imgservice.suning.cn/uimg1/b2c/image/uMHl0cxLqdn5FUnpBZLYqw.jpg_800w_800h_4e",
+          "https://imgservice.suning.cn/uimg1/b2c/image/jwDuU9iYa-AeeLfnqhPhUw.jpg_800w_800h_4e",
+          "https://imgservice.suning.cn/uimg1/b2c/image/hYjXwbgMPKeVJcfaViRI7w.jpg_800w_800h_4e",
+          "https://imgservice.suning.cn/uimg1/b2c/image/SEh794Jf3DxAUJqOoRmzxA.jpg_800w_800h_4e",
+          "https://imgservice.suning.cn/uimg1/b2c/image/UZPvKrbJ3_Em5R7BUpCY0g.jpg_800w_800h_4e"
+        ],
+        "description": {
+          "text": null,
+          "images": [
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/4walQ-8uF1hmygwF8__Icw.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/1VDpQ5QmpQ1U3l4OaepO_Q.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/G8ataOlNQaWIYog7DRSY-A.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/xGhyK_hUuk7BPLcDduLmcg.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/Bjqo3W-5ykOlLEVk4IxYHg.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/XvZU2ApHrOrGptRIY__hPQ.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/M8_y95dij83V67ySyoBhcg.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/LqElF8idzdQPpncBLXa2zQ.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/YU6WrRYxzLKHAz-uq_Xo7A.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/6Mj1sxTTlpH6DIyDqiJVkw.jpg"
+          ]
+        },
+        "reviews": {
+          "countText": "评价（10+）",
+          "tags": [],
+          "items": []
+        },
+        "fieldSources": {
+          "title": "#itemDisplayName .line",
+          "priceText": "#mainPrice .mainprice",
+          "shopName": ".header-shop-name",
+          "specifications": "#itemParameter tr td.name / td.val（包装及参数标签）",
+          "options": "dl.proattr-radio dt / li[title] / li.selected",
+          "images": "#imageThumb img[src-large], #imgZoom img",
+          "descriptionText": "#productDetail",
+          "descriptionImages": "#productDetail img[src2]",
+          "reviewSummary": "#productCommTitle",
+          "reviews": "当前适配器未接入评论正文，只读评价数量，不补造评论"
+        },
+        "missingFields": [
+          "options",
+          "reviews"
+        ],
+        "warnings": [
+          "仅读取页面列出的规格，未逐项选择验证价格、库存及地区销售条件。",
+          "本次未取得评论正文，评价数量不能代替用户评价内容。",
+          "详情主要为图片；只保存图片链接，未进行图片文字识别。"
+        ],
+        "sourceRole": "retailer_product"
+      },
+      "detailOrigin": "newly_collected",
+      "detailFile": "data/details/suning-12411608457-2026-11-28T13-30-45-103Z.json"
+    },
+    {
+      "searchSnapshot": {
+        "platform": "suning",
+        "sku": "12450118473",
+        "title": "联想(Lenovo)小新无线蓝牙充电鼠标M3 暮霭灰 蓝牙三通道人体工学设计商务办公轻音便携 笔记本平板通用",
+        "price": 69,
+        "currency": "CNY",
+        "priceText": "¥69.00",
+        "priceStatus": "displayed",
+        "shopName": "苏宁自营",
+        "commentText": "10+评价",
+        "productUrl": "https://product.suning.com/0000000000/12450118473.html",
+        "imageUrl": "https://imgservice3.suning.cn/uimg1/b2c/image/S-9DJWkwBC_7tU49euqe-w.jpg_400w_400h_4e",
+        "sourceUrl": "https://search.suning.com/%E6%97%A0%E7%BA%BF%E9%BC%A0%E6%A0%87/",
+        "collectedAt": "2026-11-28T11:41:43.942Z"
+      },
+      "detail": {
+        "schemaVersion": 2,
+        "kind": "product_detail",
+        "platform": "suning",
+        "productId": "12450118473",
+        "title": "联想(Lenovo)小新无线蓝牙充电鼠标M3 暮霭灰 蓝牙三通道人体工学设计商务办公轻音便携 笔记本平板通用",
+        "productUrl": "https://product.suning.com/0000000000/12450118473.html",
+        "collectedAt": "2026-11-28T13:30:49.708Z",
+        "price": {
+          "displayText": "¥69.00",
+          "amount": 69,
+          "currency": "CNY",
+          "kind": "exact",
+          "min": null,
+          "max": null
+        },
+        "shopName": "联想苏宁自营旗舰店",
+        "specifications": [
+          {
+            "name": "品牌",
+            "value": "联想(Lenovo)"
+          },
+          {
+            "name": "鼠标产品类型",
+            "value": "三模,充电鼠标,蓝牙鼠标"
+          },
+          {
+            "name": "产品型号",
+            "value": "小新 M3"
+          },
+          {
+            "name": "颜色",
+            "value": "灰色"
+          },
+          {
+            "name": "适用类型",
+            "value": "办公,笔记本便携"
+          },
+          {
+            "name": "上市时间（月）",
+            "value": "2025-12"
+          },
+          {
+            "name": "供电模式",
+            "value": "锂电池"
+          },
+          {
+            "name": "鼠标接口",
+            "value": "蓝牙"
+          },
+          {
+            "name": "工作方式",
+            "value": "激光"
+          },
+          {
+            "name": "人体工学",
+            "value": "否"
+          },
+          {
+            "name": "按键数",
+            "value": "5"
+          },
+          {
+            "name": "鼠标连接方式",
+            "value": "蓝牙"
+          },
+          {
+            "name": "无线鼠标",
+            "value": "是"
+          },
+          {
+            "name": "鼠标产品尺寸",
+            "value": "100mm-120mm"
+          },
+          {
+            "name": "净重量",
+            "value": "78克"
+          }
+        ],
+        "options": [],
+        "images": [
+          "https://imgservice.suning.cn/uimg1/b2c/image/S-9DJWkwBC_7tU49euqe-w.jpg_800w_800h_4e",
+          "https://imgservice.suning.cn/uimg1/b2c/image/dKL7bLRl_6G5IPITBOqQiw.jpg_800w_800h_4e",
+          "https://imgservice.suning.cn/uimg1/b2c/image/TNlCX9UPgQfYluhkvkBthQ.jpg_800w_800h_4e",
+          "https://imgservice.suning.cn/uimg1/b2c/image/Xbos2AmGIC4xqf-pjVsh9w.jpg_800w_800h_4e",
+          "https://imgservice.suning.cn/uimg1/b2c/image/uMxoy9uf6TqxhgF2dMOu6g.jpg_800w_800h_4e",
+          "https://imgservice.suning.cn/uimg1/b2c/image/_ZwtWhUsX6osmhsrO7GJaw.jpg_800w_800h_4e"
+        ],
+        "description": {
+          "text": null,
+          "images": [
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/E9cawkWLkyMHSxrezwlSRQ.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/Bgl773ExLqUpp_R8BYZZ7w.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/l0dN-QrInziF04E4QqSxoA.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/T91RqJvpmgWxHrv7IZJKOQ.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/2DQg5NA9QVDnljfSvHfhBw.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/6TUOl2mDFJgRizgQKJ2bAA.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/6ypzXBN9iiQC2gZ_uZCgBg.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/Sat58fbYIEH37EMPN329LQ.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/mIWF9JuBQbYcCq7UZhtbDA.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/Y7_hb848b8tY-ZazP-7uiw.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/RwSVAKecEGb0xH8TKCeO_g.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/6Qajn2jPp9s6AfbZ9dzsDA.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/JCbXFFgAh6mfAaw9Sf0JIQ.jpg",
+            "https://uimgproxy.suning.cn/uimg1/sop/commodity/9w_jEr0yqc160i_5LWfdQA.jpg"
+          ]
+        },
+        "reviews": {
+          "countText": "评价（10+）",
+          "tags": [],
+          "items": []
+        },
+        "fieldSources": {
+          "title": "#itemDisplayName .line",
+          "priceText": "#mainPrice .mainprice",
+          "shopName": ".header-shop-name",
+          "specifications": "#itemParameter tr td.name / td.val（包装及参数标签）",
+          "options": "dl.proattr-radio dt / li[title] / li.selected",
+          "images": "#imageThumb img[src-large], #imgZoom img",
+          "descriptionText": "#productDetail",
+          "descriptionImages": "#productDetail img[src2]",
+          "reviewSummary": "#productCommTitle",
+          "reviews": "当前适配器未接入评论正文，只读评价数量，不补造评论"
+        },
+        "missingFields": [
+          "options",
+          "reviews"
+        ],
+        "warnings": [
+          "仅读取页面列出的规格，未逐项选择验证价格、库存及地区销售条件。",
+          "本次未取得评论正文，评价数量不能代替用户评价内容。",
+          "详情主要为图片；只保存图片链接，未进行图片文字识别。"
+        ],
+        "sourceRole": "retailer_product"
+      },
+      "detailOrigin": "newly_collected",
+      "detailFile": "data/details/suning-12450118473-2026-11-28T13-30-49-708Z.json"
+    }
+  ],
+  "artifactType": "recorded_live_sample",
+  "sourceRole": "retailer_product",
+  "documentationCopy": {
+    "copiedFrom": "data/examples/suning-wireless-mouse-3-products-2026-11-28T13-32-28-783Z.json",
+    "changes": "仅将本机绝对路径改为仓库相对路径，并增加样例类型与来源角色元数据；保留商品字段和原始采集时间。早期雷柏详情本身没有sourceRole，使用本组合包的sourceRole。",
+    "usage": "历史实采样例，适合离线展示与接入验证，不代表当前价格或库存。"
+  }
+}

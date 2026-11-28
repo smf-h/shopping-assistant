@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 2,
+  "kind": "product_detail",
+  "platform": "apple",
+  "productId": "apple-vision-pro",
+  "title": "Apple Vision Pro 技术规格",
+  "productUrl": "https://www.apple.com.cn/apple-vision-pro/specs/",
+  "collectedAt": "2026-11-28T12:43:25.851Z",
+  "price": {
+    "displayText": null,
+    "amount": null,
+    "currency": "CNY",
+    "kind": "unknown",
+    "min": null,
+    "max": null
+  },
+  "shopName": null,
+  "specifications": [
+    {
+      "name": "容量",
+      "value": "256GB 512GB 1TB"
+    },
+    {
+      "name": "显示屏",
+      "value": "2300 万像素 3D 显示系统 micro‑OLED 7.5 微米像素间距 92% DCI‑P3 支持刷新率：90Hz、96Hz、100Hz、120Hz 支持以 24 fps 和 30 fps 的倍数播放无抖动视频 镜像我的视野 通过隔空播放将 Apple Vision Pro 中的画面镜像到支持此功能的任何设备， 包括 iPhone、iPad、Mac 或支持此功能的智能电视，最高可达 1080p 高品质录制 以 4K 分辨率录制未经注视点渲染的视野画面，最长可达三分钟；录制期间可同时进行 4K 镜像输出"
+    },
+    {
+      "name": "芯片",
+      "value": "Apple M5 芯片 10 核中央处理器，具有 4 个超级核心和 6 个能效核心 10 核图形处理器 神经网络加速器 硬件加速光线追踪 16 核神经网络引擎 153GB/s 内存带宽 16GB 统一内存 Apple R1 芯片 12 毫秒内光子到光子延迟 256GB/s 内存带宽"
+    },
+    {
+      "name": "摄像头",
+      "value": "立体 3D 主摄系统 空间照片和空间视频拍摄 18 毫米焦距，ƒ/2.00 光圈 左右各 650 万像素"
+    },
+    {
+      "name": "感应器",
+      "value": "两个高分辨率主摄 六个面向外界的追踪摄像头 四个眼动追踪摄像头 原深感摄像头 激光雷达扫描仪 四个惯性测量单元 (IMU) 防闪烁传感器 环境光传感器"
+    },
+    {
+      "name": "视控 ID",
+      "value": "基于虹膜的生物识别验证 视控 ID 数据经过加密，仅可由安全隔区处理器调用 保护 app 中个人数据的安全 在 App Store 中进行支付"
+    },
+    {
+      "name": "音频技术",
+      "value": "支持动态头部追踪的空间音频 个性化空间音频和音频射线追踪 六麦克风阵列，支持定向波束成形 支持 H2 至 H2 超低延迟连接 AirPods Pro 2 (USB-C)、AirPods Pro 3 和 AirPods 4 音频播放 支持的格式包括 AAC、MP3、Apple 保真压缩、FLAC、 杜比数字、杜比数字+、杜比全景声 视频播放 支持的格式包括 HEVC、MV-HEVC、H.264、AV1、杜比视界 HDR、HDR10 和 HLG"
+    },
+    {
+      "name": "电池",
+      "value": "常规使用最长可达 2.5 小时 视频播放最长可达 3 小时 Apple Vision Pro 可在充电时使用"
+    },
+    {
+      "name": "无线连接",
+      "value": "无线局域网 (802.11ax) 蓝牙 5.3"
+    },
+    {
+      "name": "操作系统",
+      "value": "visionOS"
+    },
+    {
+      "name": "输入方式",
+      "value": "手 眼 语音 支持的输入配件 键盘 各种触控板和鼠标 游戏控制器 支持的空间配件 Logitech Muse PlayStation VR2 Sense 控制器"
+    },
+    {
+      "name": "瞳距 (IPD)",
+      "value": "51-75 毫米"
+    },
+    {
+      "name": "设备重量",
+      "value": "750–800 克 (26.4–28.2 盎司) 重量包含遮光罩和平衡配重的双圈编织头带，并可能因配置不同而有所差异。单独的电池重量为 353 克。"
+    },
+    {
+      "name": "无障碍功能",
+      "value": "众多无障碍功能可帮助残障人士充分发掘新 Apple Vision Pro 的精彩。有了针对视力、听力、肢体活动以及学习等方面的内置支持，你可以尽情创造，尽情挥洒。 进一步了解 各项功能包括 旁白 缩放 色彩滤镜 助听设备支持 隐藏式字幕 语音控制 切换控制 停留控制 指针控制 支持 Made for iPhone 助听设备 支持 Made for iPhone 切换控制器"
+    },
+    {
+      "name": "内置 App",
+      "value": "App Store 邂逅恐龙 文件 无边记 Keynote 讲演 邮件 信息 正念 音乐 备忘录 密码 照片 Safari 浏览器 设置 提示 小组件 图书 日历 时钟 家庭 地图 播客 提醒事项 快捷指令 股市 语音备忘录"
+    },
+    {
+      "name": "电气性能和 环境要求",
+      "value": "工作环境温度： 0ºC 至 30ºC (32°F 至 86°F) 存放温度： –20°C 至 45°C (–4°F 至 113°F) 相对湿度： 0% 至 95%"
+    }
+  ],
+  "options": [],
+  "images": [
+    "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/hero__cvgr5aj1ttsi_large.jpg"
+  ],
+  "description": {
+    "text": "Apple Vision Pro 技术规格 容量1 256GB 512GB 1TB 显示屏 2300 万像素 3D 显示系统 micro‑OLED 7.5 微米像素间距 92% DCI‑P3 支持刷新率：90Hz、96Hz、100Hz、120Hz 支持以 24 fps 和 30 fps 的倍数播放无抖动视频 镜像我的视野 通过隔空播放将 Apple Vision Pro 中的画面镜像到支持此功能的任何设备， 包括 iPhone、iPad、Mac 或支持此功能的智能电视，最高可达 1080p 高品质录制 以 4K 分辨率录制未经注视点渲染的视野画面，最长可达三分钟；录制期间可同时进行 4K 镜像输出 芯片 Apple M5 芯片 10 核中央处理器，具有 4 个超级核心和 6 个能效核心 10 核图形处理器 神经网络加速器 硬件加速光线追踪 16 核神经网络引擎 153GB/s 内存带宽 16GB 统一内存 Apple R1 芯片 12 毫秒内光子到光子延迟 256GB/s 内存带宽 摄像头 立体 3D 主摄系统 空间照片和空间视频拍摄 18 毫米焦距，ƒ/2.00 光圈 左右各 650 万像素 感应器 两个高分辨率主摄 六个面向外界的追踪摄像头 四个眼动追踪摄像头 原深感摄像头 激光雷达扫描仪 四个惯性测量单元 (IMU) 防闪烁传感器 环境光传感器 视控 ID 基于虹膜的生物识别验证 视控 ID 数据经过加密，仅可由安全隔区处理器调用 保护 app 中个人数据的安全 在 App Store 中进行支付 音频技术 支持动态头部追踪的空间音频 个性化空间音频和音频射线追踪 六麦克风阵列，支持定向波束成形 支持 H2 至 H2 超低延迟连接 AirPods Pro 2 (USB-C)、AirPods Pro 3 和 AirPods 4 音频播放 支持的格式包括 AAC、MP3、Apple 保真压缩、FLAC、杜比数字、杜比数字+、杜比全景声 视频播放 支持的格式包括 HEVC、MV-HEVC、H.264、AV1、杜比视界 HDR、HDR10 和 HLG 电池2 常规使用最长可达 2.5 小时 视频播放最长可达 3 小时 Apple Vision Pro 可在充电时使用 无线连接 无线局域网 (802.11ax) 蓝牙 5.3 操作系统 visionOS 输入方式 手 眼 语音 支持的输入配件 键盘 各种触控板和鼠标3 游戏控制器 支持的空间配件 Logitech Muse PlayStation VR2 Sense 控制器 瞳距 (IPD) 51-75 毫米 设备重量 750–800 克 (26.4–28.2 盎司) 重量包含遮光罩和平衡配重的双圈编织头带，并可能因配置不同而有所差异。单独的电池重量为 353 克。 无障碍功能 众多无障碍功能可帮助残障人士充分发掘新 Apple Vision Pro 的精彩。有了针对视力、听力、肢体活动以及学习等方面的内置支持，你可以尽情创造，尽情挥洒。 进一步了解 各项功能包括 旁白 缩放 色彩滤镜 助听设备支持 隐藏式字幕 语音控制 切换控制 停留控制 指针控制 支持 Made for iPhone 助听设备 支持 Made for iPhone 切换控制器 内置 App4 App Store 邂逅恐龙 文件 无边记 Keynote 讲演 邮件 信息 正念 音乐 备忘录 密码 照片 Safari 浏览器 设置 提示 小组件 图书 日历 时钟 家庭 地图 播客 提醒事项 快捷指令 股市 语音备忘录 包装内容 Apple Vision Pro 搭配遮光罩、遮光垫 和双圈编织头带 保护罩 备用遮光垫 电池 抛光清洁布 40W 动态电源适配器 (最高 60W) USB-C 充电线 (1.5 米) 电气性能和 环境要求 工作环境温度： 0ºC 至 30ºC (32°F 至 86°F) 存放温度： –20°C 至 45°C (–4°F 至 113°F) 相对湿度： 0% 至 95% Apple Vision Pro 与环境5 迈向 Apple 2030 计划 Apple 2030 计划是我们对整体碳足迹实现碳中和的承诺。我们的产品脱碳计划非常严谨，致力于向低碳电力过渡、在设计中采用回收和低碳材料，并且优先采用海运之类更为低碳的产品运输方式。 查看 Apple 的承诺 材料 Apple Vision Pro 采用的再生成分占比达 20%6，包括： 外框和电池外壳采用 100% 再生铝金属 电池采用 100% 再生钴 电池采用 95% 再生锂 所有磁体均采用 100% 再生稀土元素 所有 Apple 设计的印刷电路板均采用 100% 再生金镀层 所有 Apple 设计的印刷电路板均采用 100% 再生锡焊料 所有 Apple 设计的印刷电路板均采用 100% 再生铜镀层 能源 电池充电器系统高于美国能源部要求7 包装 采用 100% 纤维材料包装8 废弃物 作为 Apple 废弃物零填埋项目的一部分，既有的总装工厂不产生任何需要填埋的废弃物9 更高明的化学工艺10 Apple 产品、配件和包装中使用的所有材料均符合我们的《受管制物质规范》要求，该规范是业内率先限制重点受关注物质使用的文件之一。请参阅最新版《环境进展报告》了解 Apple 近期在逐步淘汰这些化学物质方面所做的努力。\n\n官方脚注与测试条件：1GB = 10 亿字节，1TB = 1 万亿字节；格式化之后的实际容量可能较小。 Apple 于 2025 年 8 月和 9 月使用试生产的 Apple Vision Pro (M5) 机型和软件进行了此项测试。测试内容分别包括：播放视频、上网浏览、拍摄空间视频以及 FaceTime 通话，直至电池完全放电。视频播放测试在一个设定的“环境”中进行，采用购自 Apple TV app 的 2D 影片内容。此类服务可能仅适用于部分地区和语言。上网浏览测试使用 20 个受欢迎的网站。FaceTime 通话测试在两部已开启自影像功能的 Apple Vision Pro 机型之间进行。测试过程中保持无线局域网连接。电池续航时间依设备设置、使用情况、网络、环境条件及诸多其他因素可能有所差异。电池测试使用特定 Apple Vision Pro 机型进行；实际结果可能有所不同。 使用鼠标需要安装 visionOS 2 或更新系统。 Apple Vision Pro 已同时预装“FaceTime 通话”和“拍摄”(用于拍空间照片和空间视频) 这两款 app。 数据准确性截至产品发布时。 产品中的回收或可再生成分含量是指经过认证的回收材料重量相对于设备总重量的比例，其中不包含包装或包装内配件的重量。 能效表现基于美国能源部关于电池充电器的联邦节能标准。 美国零售包装按重量细分。塑料成分与包装重量的计算中不包含粘合剂、油墨和涂料。 Apple Vision Pro 产品线涉及的全部既有供应商总装工厂 (其成为 Apple 供应商已超过 1 年) 经第三方认证，均符合 UL LLC 的废弃物零填埋标准 (UL 2799 标准)。UL 要求，通过废弃物转能源以外的方法实现至少 90% 的转移，才能获得“废弃物零填埋”认证 (银级认证需要达到 90% 至 94%，金级需要达到 95% 至 99%，铂金级需要达到 100%)。 Apple 的《受管制物质规范》阐明了 Apple 对 Apple 产品、配件、制造工艺和用于向 Apple 最终客户运送产品的包装中使用某些化学物质的限制。这些限制源自国际法律或指令、监管机构、生态标签要求、环保标准以及 Apple 政策。除印度、泰国 (针对双插交流电源线) 和韩国的交流电源线外，Apple 产品均不含聚氯乙烯 (PVC) 和邻苯二甲酸盐。在上述国家，仍有待当地政府核准我们的聚氯乙烯 (PVC) 和邻苯二甲酸盐替用品使用许可。Apple 产品符合欧盟指令 2011/65/EU 及其修订指令，包括关于使用铅 (如高温焊料) 的豁免条款。Apple 正努力在技术允许的范围内逐步淘汰这些豁免物质在新产品中的使用。 用户须年满 13 周岁。 于中国大陆的 Apple 官网、Apple Store app 和 Apple Store 零售店有售。 某些功能、应用软件和服务仅适用于部分地区或语言。功能可用性和内容供应状况可能有所变化。",
+    "images": [
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/chip__wemzm828a76q_large.png",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/chip_memory__b9rqq62d77yq_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_app_store__d2hjkcsb8wq6_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_encounter_dinosaurs__c5qj05yuuj8m_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_files__b4x99wxpkl0i_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_freeform__36u8ibwdlf6q_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_keynote__bll3ri0kt39e_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_mail__dknows57t1m6_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_messages__dzmt28wzleeu_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_mindfulness__bk3p4742avv6_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_music__d3jotujocje6_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_notes__d6qw77p7aaaa_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_passwords__ffyzaerey5ea_large.png",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_photos__c68zwqah5mky_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_safari__egl11pl262aa_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_settings__fk0yuwtuihu2_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_tips__b6j0tom9k8nm_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_widgets__ewmrsljcjje6_large.png",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_books__bwo3h3zwqzzm_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_calendar__ccnuc05aunte_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_clock__dd4pys3pc3iq_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_home__c0lqwgs263sm_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_maps__dxobcgw7fl0m_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_podcasts__ehchn1xv3t2e_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_reminders__cdafnwqotyoi_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_shortcuts__bpgeaowyzyz6_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_stocks__ghkl6arfvxyu_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/icon_voice_memos__0ucwsf2xnluy_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/itb_apple_vision_pro__btfvkzf3t0r6_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/itb_cover__fmm1o03zrdaq_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/itb_light_seal_cushion__gaxy00nsfyye_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/itb_battery__e653v9of932a_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/itb_polishing_cloth__eusfvgmzqh0m_large.jpg",
+      "https://www.apple.com.cn/apple-vision-pro/images/specs/itb_power_adapter__f5hdx5rxxnqm_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/itb_charge_cable__fwq1ox0tq0ii_large.jpg",
+      "https://www.apple.com.cn/v/apple-vision-pro/l/images/specs/logo_environment__ber6f04lutci_large.png"
+    ]
+  },
+  "reviews": {
+    "countText": null,
+    "tags": [],
+    "items": []
+  },
+  "fieldSources": {
+    "productId": "实际 URL 的产品家族路径 apple-vision-pro，非商家具体 SKU 或芯片版本编号",
+    "title": "main .section-techspecs h1（官方技术规格页标题）",
+    "priceText": "该技术规格页不提供商家报价，保持 null",
+    "shopName": "该页面是制造商技术资料，不是商家店铺，保持 null",
+    "specifications": "main .section-techspecs .techspecs-row > .techspecs-rowheader / > .techspecs-column（移除上标引用，保留官网原文）",
+    "options": "官网列出的容量属于机型规格资料，不转换成可购买 SKU 或库存选项",
+    "images": "main .section-techspecs #specs-hero-1 img[src]",
+    "descriptionText": "main .section-techspecs 正文 + .ac-gf-sosumi 官方脚注与测试条件",
+    "descriptionImages": "main .section-techspecs picture:not(#specs-hero-1) img[src]（过滤 data 占位图片）",
+    "reviewSummary": "技术规格页没有用户评价汇总",
+    "reviews": "技术规格页没有用户评论正文"
+  },
+  "missingFields": [
+    "price",
+    "shopName",
+    "options",
+    "reviewSummary",
+    "reviews"
+  ],
+  "warnings": [
+    "来源是 Apple 中国官网的制造商技术规格资料，不是跨平台或商家报价；本页未提供价格、库存或用户评价。",
+    "当前仅验证 Apple Vision Pro 技术规格页，不代表其他 Apple 产品页面模板均已适配。",
+    "productId 是产品家族标识；官网参数可能对应与商家报价不同的芯片代际或版本，合并报价前必须核对确切型号、版本和配置。",
+    "容量等项目表示官网公布的机型规格，未验证任何商家所售 SKU 的具体配置。",
+    "电池续航、容量、重量等条件必须结合 descriptionText 中的官方脚注阅读，不能忽略测试条件或适用范围。",
+    "只读取规格原文并保存页面图片链接，未对图片内容进行视觉识别。"
+  ],
+  "sourceRole": "manufacturer_specs"
+}
