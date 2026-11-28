@@ -16,6 +16,7 @@
     "mcp": "node src/mcp-server.mjs",
     "verify:agent": "node scripts/verify-agent.mjs",
     "verify:tools": "node scripts/verify-tools.mjs",
+    "verify:extended": "node scripts/verify-extended-tools.mjs",
     "test": "node scripts/test.mjs",
     "check": "node scripts/check.mjs"
   },

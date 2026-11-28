@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "kind": "product_variants",
+  "platform": "suning",
+  "productId": "10809171724",
+  "productUrl": "https://product.suning.com/0000000000/10809171724.html",
+  "collectedAt": "2026-11-28T17:06:11.528Z",
+  "title": "雷柏(Rapoo) 1620无线鼠标 无线USB光学鼠标笔记本电脑商务办公台式机家用雷柏大鼠标 黑色",
+  "region": "浙江杭州上城区全区",
+  "variants": [
+    {
+      "productId": "10809171724",
+      "productUrl": "https://product.suning.com/0000000000/10809171724.html",
+      "label": "1620 黑色",
+      "selectedOptions": [
+        {
+          "name": "型号",
+          "value": "1620 黑色"
+        }
+      ],
+      "price": {
+        "displayText": "¥45.00",
+        "amount": 45,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:11.532Z",
+      "source": "selected_page"
+    },
+    {
+      "productId": "11423586706",
+      "productUrl": "https://product.suning.com/0000000000/11423586706.html",
+      "label": "M10 PLUS 黑色",
+      "selectedOptions": [
+        {
+          "name": "型号",
+          "value": "M10 PLUS 黑色"
+        }
+      ],
+      "price": {
+        "displayText": "¥31.30",
+        "amount": 31.3,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:15.898Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "12325309842",
+      "productUrl": null,
+      "label": "M20 PLUS 黑色",
+      "selectedOptions": [
+        {
+          "name": "型号",
+          "value": "M20 PLUS 黑色"
+        }
+      ],
+      "price": {
+        "displayText": null,
+        "amount": null,
+        "currency": "CNY",
+        "kind": "unknown",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "not_sold_in_region",
+        "displayText": "【本地区暂不销售】- M20 PLUS 黑色",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:15.906Z",
+      "source": "option_restriction"
+    },
+    {
+      "productId": "142842624",
+      "productUrl": "https://product.suning.com/0000000000/142842624.html",
+      "label": "M216 白色",
+      "selectedOptions": [
+        {
+          "name": "型号",
+          "value": "M216 白色"
+        }
+      ],
+      "price": {
+        "displayText": null,
+        "amount": null,
+        "currency": "CNY",
+        "kind": "unknown",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "discontinued",
+        "displayText": "此商品已下架查看同类",
+        "quantity": null
+      },
+      "region": null,
+      "collectedAt": "2026-11-28T17:06:19.129Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "142842524",
+      "productUrl": "https://product.suning.com/0000000000/142842524.html",
+      "label": "M216 黑色",
+      "selectedOptions": [
+        {
+          "name": "型号",
+          "value": "M216 黑色"
+        }
+      ],
+      "price": {
+        "displayText": null,
+        "amount": null,
+        "currency": "CNY",
+        "kind": "unknown",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "discontinued",
+        "displayText": "此商品已下架查看同类",
+        "quantity": null
+      },
+      "region": null,
+      "collectedAt": "2026-11-28T17:06:25.008Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "10868219998",
+      "productUrl": null,
+      "label": "N19 白色",
+      "selectedOptions": [
+        {
+          "name": "型号",
+          "value": "N19 白色"
+        }
+      ],
+      "price": {
+        "displayText": null,
+        "amount": null,
+        "currency": "CNY",
+        "kind": "unknown",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "not_sold_in_region",
+        "displayText": "【本地区暂不销售】- N19 白色",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:25.012Z",
+      "source": "option_restriction"
+    },
+    {
+      "productId": "10576700553",
+      "productUrl": "https://product.suning.com/0000000000/10576700553.html",
+      "label": "N19 黑色",
+      "selectedOptions": [
+        {
+          "name": "型号",
+          "value": "N19 黑色"
+        }
+      ],
+      "price": {
+        "displayText": "¥23.00",
+        "amount": 23,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:26.581Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "12392921519",
+      "productUrl": "https://product.suning.com/0000000000/12392921519.html",
+      "label": "N1600 黑色",
+      "selectedOptions": [
+        {
+          "name": "型号",
+          "value": "N1600 黑色"
+        }
+      ],
+      "price": {
+        "displayText": "¥23.90",
+        "amount": 23.9,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:27.857Z",
+      "source": "visited_option"
+    }
+  ],
+  "coverage": {
+    "discovered": 8,
+    "returned": 8,
+    "visited": 6,
+    "truncated": false,
+    "scope": "initial_page_options"
+  },
+  "missingFields": [
+    "inventoryQuantity",
+    "region"
+  ],
+  "warnings": [
+    "库存状态仅对应网页当前配送地区和各条采集时间；有货不代表具体剩余件数。",
+    "只读取初始商品页已列出的SKU选项，不递归扩展关联商品，不穷尽多维规格组合。",
+    "禁用规格仅保留页面明确的销售限制；未访问时价格未知、商品链接为null。",
+    "以下SKU已下架，未显示可用价格、配送地区或地区库存：142842624、142842524。"
+  ],
+  "fieldSources": {
+    "options": "可见dl.proattr-radio li[sku][title]及li.selected；禁用项a[title]",
+    "price": "#mainPrice .mainprice（实际切换后的SKU页面）",
+    "availability": "可见#haveProduct / #nowProduct / #xjdiv下架原文；禁用项a[title]明确限制",
+    "region": ".address-placement",
+    "quantity": "页面未提供可靠库存数量；buyNum[max]不作为库存"
+  }
+}

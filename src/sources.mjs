@@ -1,12 +1,20 @@
 export function listSources() {
   return {
     sources: [
-      { id: 'suning', name: '苏宁易购', sourceRole: 'retailer_product', search: true, detail: true, authentication: '游客已实测，平台也可能要求人工登录',
+      { id: 'suning', name: '苏宁易购', sourceRole: 'retailer_product', search: true, detail: true,
+        variants: true, reviews: true, authentication: '复用专用浏览器资料已实测；新资料目录可能要求人工登录',
         searchCapabilities: { pageStart: 1, maxPage: 100, maxLimit: 30, defaultLimit: 6,
           sorts: ['relevance', 'price_asc', 'price_desc'], priceRange: true, excludeSeen: 'excludeProductUrls',
           cacheModes: ['prefer_cache', 'refresh', 'only_cache'], defaultCacheMode: 'prefer_cache' },
-        verifiedFields: ['标题', '显示价格', '店铺', '参数表', '规格选项', '商品图片链接', '详情图片链接', '评价数量'],
-        limitations: ['评论正文未取得', '图片内文字未识别', '未逐规格验证价格库存'],
+        variantCapabilities: { tool: 'get_product_variants', defaultLimit: 10, maxLimit: 30,
+          coverage: 'initial_page_options', region: 'current_page_region', inventoryQuantity: false, cached: false },
+        reviewCapabilities: { tool: 'get_product_reviews', pageStart: 1, maxPage: 100, defaultLimit: 20, maxLimit: 20,
+          scopes: ['current_product', 'cluster_all'], defaultScope: 'current_product', defaultCacheMode: 'refresh' },
+        verifiedFields: ['标题', '显示价格', '店铺', '参数表', '规格选项', '商品图片链接', '详情图片链接', '评价数量',
+          '独立工具：逐规格价格、当前地区可售状态及下架原文', '独立工具：分页评论正文和可见追评'],
+        limitations: ['库存剩余件数未知', '规格仅覆盖初始页面列出的SKU，不穷尽多维组合',
+          '评论只代表实际读取页，保留范围与正文完整性；未验证数字星级和商家回复', '图片内文字未识别',
+          '基础详情不自动展开库存和评论，需调用对应独立工具'],
         exampleUrl: 'https://product.suning.com/0000000000/10809171724.html' },
       { id: 'apple', name: 'Apple中国官网技术规格', sourceRole: 'manufacturer_specs', search: false, detail: true, authentication: '本次公开规格页无需登录',
         verifiedFields: ['产品名称', '16组官方规格原文', '规格测试条件和脚注'],

@@ -6,7 +6,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { createShoppingMcpServer } from '../src/mcp-server.mjs';
 
-const toolNames = ['close_browser_session', 'get_product_detail', 'list_sources', 'resume_product_detail', 'search_products'];
+const toolNames = ['close_browser_session', 'get_product_detail', 'get_product_reviews', 'get_product_variants', 'list_sources', 'resume_product_detail', 'search_products'];
 
 test('官方 MCP 客户端通过 stdio 列出工具、读取来源，并拒绝非法商品 URL', { timeout: 15_000 }, async () => {
   const client = new Client({ name: 'shopping-assistant-test', version: '1.0.0' }, { capabilities: {} });
@@ -66,6 +66,8 @@ test('输入校验在执行工具前失败，不触发商品服务或启动浏�
       { name: 'search_products', arguments: { query: '鼠标', platform: 'jd' } },
       { name: 'search_products', arguments: { query: '鼠标', limit: 31 } },
       { name: 'search_products', arguments: { query: '鼠标', minPrice: 100, maxPrice: 20 } },
+      { name: 'get_product_variants', arguments: { url: 'https://www.apple.com.cn/apple-vision-pro/specs/' } },
+      { name: 'get_product_reviews', arguments: { url: 'https://product.suning.com/0000000000/123.html', page: 0 } },
     ];
     for (const input of invalid) assert.equal((await client.callTool(input)).isError, true);
     assert.equal(browserCalls, 0);

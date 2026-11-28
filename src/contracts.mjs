@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { resolveProductUrl } from './sources.mjs';
+import { createExtendedSchemas } from './extended-contracts.mjs';
 import { parseSearchRequest } from './suning.mjs';
 
 export const apiVersion = 2;
@@ -53,6 +54,8 @@ export const PriceSchema = z.object({
         : price.amount === null && price.min === null && price.max === null;
   if (!valid) ctx.addIssue({ code: 'custom', message: '价格类型与金额字段不一致' });
 });
+
+export const { VariantsInputSchema, VariantsDataSchema, ReviewsInputSchema, ReviewsDataSchema } = createExtendedSchemas({ PriceSchema });
 
 export const DetailDataSchema = z.object({
   schemaVersion: z.literal(2), kind: z.literal('product_detail'), platform: z.string(),
@@ -143,8 +146,8 @@ const terminalStatuses = ['blocked', 'unavailable', 'empty', 'cache_miss', 'time
 export const ToolResultSchema = z.object({
   apiVersion: z.literal(apiVersion),
   status: z.enum(['ok', 'partial', ...pendingStatuses, ...terminalStatuses, 'closed']),
-  operation: z.enum(['search', 'detail']).optional(), platform: z.string().optional(),
-  requestId: z.string().uuid().optional(), data: z.union([SearchDataSchema, DetailDataSchema]).optional(),
+  operation: z.enum(['search', 'detail', 'variants', 'reviews']).optional(), platform: z.string().optional(),
+  requestId: z.string().uuid().optional(), data: z.union([SearchDataSchema, DetailDataSchema, VariantsDataSchema, ReviewsDataSchema]).optional(),
   cache: CacheMetadataSchema.optional(), savedPath: z.string().nullable().optional(),
   runtime: z.object({ browserUsed: z.boolean(), browserReused: z.boolean(), elapsedMs: z.number().nonnegative() }).strict().optional(),
   sessionId: z.string().uuid().optional(), targetUrl: httpsUrl.optional(), expiresAt: iso.optional(),
@@ -157,9 +160,11 @@ export const ToolResultSchema = z.object({
     }
     if (result.operation === 'search' && result.data?.schemaVersion !== 3) ctx.addIssue({ code: 'custom', message: '搜索必须返回搜索数据结构' });
     if (result.operation === 'detail' && result.data?.schemaVersion !== 2) ctx.addIssue({ code: 'custom', message: '详情必须返回详情数据结构' });
+    if (result.operation === 'variants' && result.data?.kind !== 'product_variants') ctx.addIssue({ code: 'custom', message: '规格工具必须返回逐规格数据' });
+    if (result.operation === 'reviews' && result.data?.kind !== 'product_reviews') ctx.addIssue({ code: 'custom', message: '评论工具必须返回评论分页数据' });
     if (result.data && result.data.platform !== result.platform) ctx.addIssue({ code: 'custom', message: '结果平台与数据平台不一致' });
-    if (result.operation === 'detail' && result.data?.schemaVersion === 2
-      && (result.status === 'partial') !== Boolean(result.data.missingFields.length)) ctx.addIssue({ code: 'custom', message: '详情成功状态与缺失字段不一致' });
+    if (['detail', 'variants', 'reviews'].includes(result.operation) && result.data?.missingFields
+      && (result.status === 'partial') !== Boolean(result.data.missingFields.length)) ctx.addIssue({ code: 'custom', message: '成功状态与缺失字段不一致' });
     if (result.operation === 'search' && result.status !== 'ok') ctx.addIssue({ code: 'custom', message: '搜索成功状态应为ok' });
     if (result.cache && result.runtime) {
       if (result.cache.hit === result.runtime.browserUsed || (!result.runtime.browserUsed && result.runtime.browserReused)) {

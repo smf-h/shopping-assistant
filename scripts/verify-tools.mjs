@@ -41,7 +41,7 @@ async function call(name, args = {}) {
 try {
   await client.connect(transport);
   const tools = await client.listTools();
-  assert.equal(tools.tools.length, 5);
+  assert.equal(tools.tools.length, 7);
   assert.ok(tools.tools.every((tool) => tool.outputSchema));
   await call('list_sources');
 

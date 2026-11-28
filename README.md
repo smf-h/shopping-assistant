@@ -1,4 +1,4 @@
-# 购物助手：真实商品搜索与详情工具
+# 购物助手：真实商品搜索、详情、规格与评论工具
 
 使用 Playwright（浏览器自动化框架）、真实 Chrome 和人工登录，为购物 Agent（智能体）提供商品数据。已实现 JavaScript 接口与 MCP（模型上下文协议）服务；大模型推荐界面尚未实现。
 
@@ -12,7 +12,7 @@
 
 | 来源 | 搜索 | 详情 | 实际边界 |
 | --- | --- | --- | --- |
-| 苏宁 | 分页、综合/价格排序、价格区间、排除已见链接 | 已验证鼠标和电热水壶 | 本轮详情分别读取 15、23 项参数；评论正文未取得，未逐规格验证到手价与库存 |
+| 苏宁 | 分页、综合/价格排序、价格区间、排除已见链接 | 基础详情已验证鼠标和电热水壶；新增逐规格与评论工具 | 逐规格只读初始页 SKU（商品编号）及同一配送地区的可售状态，数量未知；评论按范围和页码读取，逐条标记正文完整性 |
 | Apple 中国官网 | 未接入 | 已验证 Vision Pro 规格模板 | 16 组官方参数和脚注；仅作参数核对，不提供报价、库存或评论 |
 | 当当 | 未接入 Agent 搜索 | 有条件可用 | 研究及 CLI（命令行）取得参数和选项；后续 MCP 复测返回 HTTP 405 |
 | 淘宝 | 未接入 Agent 搜索 | 有条件可用 | 人工登录后首次取得起价、规格、图片和可见评论；关闭重开后访问异常 |
@@ -53,9 +53,9 @@ npm run detail -- --url "https://product.suning.com/0000000000/10809171724.html"
 npm run detail -- --url "https://www.apple.com.cn/apple-vision-pro/specs/"
 ```
 
-详情为 `schemaVersion:2`，包含参数、选项、价格语义、图片、来源、采集时间、缺失项和警告；新增 `selection`（当前选中选项、价格适用范围和未读取库存标记）与 `qualityIssues`（质量冲突及原文证据）。`partial` 仍有有效数据，检查 `missingFields` 后使用。起价、区间价和含优惠说明的价格保留原意，图片链接不等于完成 OCR（图片文字识别）。
+基础详情为 `schemaVersion:2`，包含参数、选项、价格语义、图片、来源、采集时间、缺失项和警告；`selection` 仍标记 `stockStatus:"not_read"`，苏宁基础详情仍未读取评论正文。需要逐规格可售状态或分页正文时，另调用第 3 节两个专用工具，其结果不回写基础详情或历史文件。`partial` 仍有有效数据，检查 `missingFields` 后使用。起价、区间价和含优惠说明的价格保留原意，图片链接不等于完成 OCR（图片文字识别）。
 
-MCP/JavaScript 默认 `cacheMode:"prefer_cache"`，优先读取 5 分钟内快照；`refresh` 强制重新采集且失败不回退；`only_cache` 只读快照，允许显式返回 `stale:true` 的过期记录，无记录为 `cache_miss`，不启动浏览器。缓存保持原 `collectedAt`，不能把缓存命中描述为本次访问网站。搜索和详情 CLI 均默认 `refresh`，也均支持 `--cache-mode prefer_cache` 或 `--cache-mode only_cache`。
+搜索和基础详情的 MCP/JavaScript 默认 `cacheMode:"prefer_cache"`，优先读取 5 分钟内快照；评论工具默认 `refresh`，可显式选择缓存；逐规格工具每次实时读取、不接受 `cacheMode`。`refresh` 强制重新采集且失败不回退；`only_cache` 只读快照，允许显式返回 `stale:true` 的过期记录，无记录为 `cache_miss`，不启动浏览器。缓存保持原 `collectedAt`，不能把缓存命中描述为本次访问网站。搜索和详情 CLI 均默认 `refresh`，也均支持 `--cache-mode prefer_cache` 或 `--cache-mode only_cache`。
 
 搜索和详情 CLI 遇登录时由用户在原浏览器标签页完成，脚本自动尝试恢复；`--timeout-seconds` 默认 600，可设 15–1800 秒，同时设置此次人工等待上限和会话有效期。单次浏览器操作仍默认 60 秒。当前不提供历史价格序列、自动加购、下单或支付。
 
@@ -66,10 +66,12 @@ MCP/JavaScript 默认 `cacheMode:"prefer_cache"`，优先读取 5 分钟内快�
 | `list_sources` | 查看来源能力、限制及搜索参数范围 |
 | `search_products` | 苏宁搜索，支持分页、排序、价格区间、已见链接排除及缓存模式 |
 | `get_product_detail` | 读取支持来源的真实商品链接 |
-| `resume_product_detail` | 人工操作后恢复同一搜索或详情任务 |
+| `get_product_variants` | 逐个读取苏宁初始页 SKU 的价格、同一地区可售状态及覆盖范围 |
+| `get_product_reviews` | 按当前商品或关联系列范围，分页读取评论正文与可见追评 |
+| `resume_product_detail` | 人工操作后恢复同一搜索、详情、逐规格或评论任务 |
 | `close_browser_session` | 显式关闭不再需要的待操作任务 |
 
-五工具名称保持不变，正常输出均有 `apiVersion:2`，并声明 `outputSchema`（输出结构）和执行严格校验。先检查 MCP `isError`，再读取 `structuredContent.status/data`；`list_sources` 返回来源对象，没有 `status`。`content[0].text` 是同一业务对象的 JSON 字符串。
+现有五工具保留，新增两个，共七个；MCP 服务版本为 `2.1.0`，正常输出仍有 `apiVersion:2`，并声明 `outputSchema`（输出结构）和执行严格校验。逐规格和评论数据各为 `schemaVersion:1`，用 `kind:"product_variants"/"product_reviews"` 区分。先检查 MCP `isError`，再读取 `structuredContent.status/data`；`list_sources` 返回来源对象，没有 `status`。`content[0].text` 是同一业务对象的 JSON 字符串。
 
 启动标准输入/输出服务：
 
@@ -97,6 +99,22 @@ npm run mcp
 ```
 
 调用顺序为查看来源 → 搜索候选 → 根据 `productUrl` 逐件读取详情。遇到 `needs_login_or_verification/not_ready/wrong_page`，保留返回的 `sessionId/targetUrl/expiresAt`，用户完成操作后在同一进程恢复。会话默认从任务创建起 10 分钟过期，恢复不续期，进程重启后编号失效。`blocked/unavailable/timeout/cancelled/expired` 为终结结果，没有成功数据或可恢复会话，完整规则见[接手报告](docs/agent-data-sources.md#5-状态人工恢复与资源生命周期)。
+
+需要核对款式是否可售时，调用：
+
+```json
+{"name":"get_product_variants","arguments":{"url":"https://product.suning.com/0000000000/10809171724.html","limit":10}}
+```
+
+`limit` 默认 10、范围 1–30。工具仅覆盖初始页列出的不同 SKU，已读取的配送地区保持一致；`coverage` 说明发现、返回、实际访问及截断数量。可售状态包括“有货/无货/本地区暂不销售/已下架”；`discontinued`（已下架）与 `out_of_stock`（无货）分开记录，下架页隐藏的价格和地区为未知。`availability.quantity` 始终为 `null`。未访问的禁用选项没有确认后的链接与价格。它不枚举所有属性组合，也不把数量控件上限当剩余库存，详见[逐规格研究](docs/suning-variants-research.md)。
+
+需要阅读评价时，调用：
+
+```json
+{"name":"get_product_reviews","arguments":{"url":"https://product.suning.com/0000000000/10809171724.html","scope":"current_product","page":1,"limit":20,"cacheMode":"refresh"}}
+```
+
+默认 `scope:"current_product"`（仅当前商品），`page` 为 1–100；`limit` 默认和最大均为 20，它是返回上限，已观察到的站点每页实际 10 条。`cluster_all` 包含系列其他型号，逐条 `productId` 标识实际商品。按 `pagination.hasNextPage/nextPage` 继续，按每条 `textComplete` 判断全文是否确认；为 `null/false` 时，`missingFields` 包含 `"fullText"`。可见追评与商家回复分别保存，不能把追评当商家回复，也不能把一页样本当全部历史评价。字段及限制见[评论研究](docs/suning-reviews-research.md)。
 
 业务代码可直接使用 `ShoppingAgentTools`，无需绑定特定大模型：
 
@@ -126,9 +144,11 @@ npm run check
 npm test
 ```
 
-2026-11-29 本轮检查通过，67 项测试全部通过。覆盖价格与输出契约、搜索分页筛选、去重、缓存、人工恢复、超时取消、过期、浏览器复用和退出清理。测试页面用于验证逻辑，不能证明电商当前可用。
+2026-11-29 当前七工具版本的语法检查通过，100 项测试全部通过（0 项失败）。覆盖输入输出契约、分页与缓存、逐规格状态与下架、评论范围及正文、人工恢复、取消和资源清理。测试页面用于验证逻辑，不能证明电商当前可用。
 
-需要确认实时来源时，运行完整工具层验收：
+新增规格与评论之前，五工具基础版本曾完成 67 项测试；这是历史基线，当前测试总数以本次命令输出为准。
+
+需要确认实时来源时，运行基础工具层验收：
 
 ```powershell
 npm run verify:tools
@@ -137,6 +157,18 @@ npm run verify:tools
 该命令使用官方 MCP 客户端执行多页搜索、筛选、缓存与鼠标/电热水壶详情，保存新回执至 `data/verification/`。受限或验收不符会失败。[2026-11-29 真实验收回执](docs/evidence/tool-layer-v2-2026-11-29.json)记录：三页取得 90 件不同搜索候选，未批量展开 90 件完整详情；实际展开的鼠标、电热水壶分别取得 15、23 项参数。9 次浏览器调用只新开 1 次，另 1 次缓存命中不访问网站。40–100 元升序首 12 件中 11 个明确价有序且在区间内，另 1 件优惠价含义不明；筛选末页无下一页，降序 12 个明确价有序。它证明当次采集，不代表现在的现价。
 
 `npm run verify:agent` 保留为较小的搜索后单件详情验证，也可用 `-- --url "<已支持链接>"` 验证指定详情；它不等于完整工具层验收或推荐 Agent。
+
+新增规格与评论工具使用独立真实联调入口：
+
+```powershell
+npm run verify:extended
+```
+
+[本轮七工具扩展验收回执](docs/evidence/extended-tools-2026-11-29.json)已通过：鼠标初始页 8 个选项中，4 个有货、2 个本地区暂不销售、2 个已下架；水壶 15 个选项中，14 个有货、1 个本地区暂不销售。分别实际访问 6、14 个选项页面，未访问的地区限制选项保留独立来源；两者均未因返回上限截断，只覆盖初始页选项。页面地区为“浙江杭州上城区全区”，下架页隐藏的地区仍为 `null`，库存数量仍未知。
+
+鼠标当前商品前两页共 20 个不同评价编号，逐条 `textComplete:true`；页面当前商品总数为 192。显式关联系列首页读到 10 条、含其他型号和 1 条追评，其总数为 10,810；水壶首页读到 10 条、当前商品总数 227，首条正文 289 个字符。这些是已读取页面样本，未穷尽全部历史评价。6 次浏览器调用只新开 1 次，另 1 次评论缓存命中保留原采集时间。
+
+可直接查看[鼠标逐规格样例](docs/examples/suning-variants-v1-mouse.json)、[水壶逐规格样例](docs/examples/suning-variants-v1-kettle.json)及[鼠标评论首页](docs/examples/suning-reviews-v1-mouse-page-1.json)；六份完整样例和统计口径见[接手报告第 7.3 节](docs/agent-data-sources.md#73-七工具扩展真实验收)。上面的五工具历史回执没有验证新增接口。
 
 ## 5. 独立登录与旧命令
 
@@ -154,11 +186,12 @@ npm run collect:jd -- --query "无线鼠标" --limit 6
 
 ## 代码位置
 
-- `src/contracts.mjs`：版本、输入输出及一致性校验。
+- `src/contracts.mjs`、`src/extended-contracts.mjs`：版本、输入输出及一致性校验。
 - `src/agent-tools.mjs`：工具调度、缓存和人工任务。
-- `src/mcp-server.mjs`：五工具协议、输出校验和退出清理。
+- `src/mcp-server.mjs`：七工具协议、输出校验和退出清理。
 - `src/browser-pool.mjs`、`src/browser.mjs`：浏览器复用、闲置关闭及资料互斥。
 - `src/snapshot-cache.mjs`：带时间和过期标记的快照缓存。
 - `src/suning.mjs`、`src/details/`：搜索及各来源详情适配器。
+- `src/suning-variants.mjs`、`src/suning-reviews.mjs`：逐规格可售状态及分页评论适配器。
 - `src/product-detail.mjs`、`src/sources.mjs`：价格和缺失字段、来源与链接校验。
 - `docs/agent-data-sources.md`：接手步骤、完整契约、证据和历史边界。

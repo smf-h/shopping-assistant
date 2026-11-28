@@ -3,7 +3,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ShoppingAgentTools } from './agent-tools.mjs';
-import { SearchInputSchema, DetailInputSchema, SessionInputSchema, ToolResultSchema, SourcesOutputSchema } from './contracts.mjs';
+import { SearchInputSchema, DetailInputSchema, SessionInputSchema, ToolResultSchema, SourcesOutputSchema, VariantsInputSchema, ReviewsInputSchema } from './contracts.mjs';
 
 function result(value, schema = ToolResultSchema) {
   value = schema.parse(value);
@@ -11,7 +11,7 @@ function result(value, schema = ToolResultSchema) {
 }
 
 export function createShoppingMcpServer(tools = new ShoppingAgentTools()) {
-  const server = new McpServer({ name: 'shopping-assistant-products', version: '2.0.0' });
+  const server = new McpServer({ name: 'shopping-assistant-products', version: '2.1.0' });
 
   server.registerTool('list_sources', {
     title: '查看商品来源能力',
@@ -39,11 +39,27 @@ export function createShoppingMcpServer(tools = new ShoppingAgentTools()) {
 
   server.registerTool('resume_product_detail', {
     title: '继续读取人工操作后的商品页',
-    description: '用户已在打开的浏览器完成登录或验证后，继续读取同一会话。不能代替用户完成验证，也不能声称登录后一定可访问。',
+    description: '用户已在打开的浏览器完成登录或验证后，继续同一搜索、详情、规格或评论任务。sessionId仅在同一进程有效，恢复不延长有效期。',
     inputSchema: SessionInputSchema,
     outputSchema: ToolResultSchema,
     annotations: { readOnlyHint: true, openWorldHint: true },
   }, async (args, extra) => result(await tools.resumeProductDetail(args, { signal: extra.signal })));
+
+  server.registerTool('get_product_variants', {
+    title: '读取苏宁逐规格可售状态',
+    description: '读取原商品页实际列出的SKU选项，逐个切换核对价格、配送地区和有货/无货/本地区暂不销售原文。limit默认10、最大30，只覆盖初始页选项，不推测全部规格组合。库存数量未知；仅实时读取、不缓存。同一平台串行调用。',
+    inputSchema: VariantsInputSchema,
+    outputSchema: ToolResultSchema,
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  }, async (args, extra) => result(await tools.getProductVariants(args, { signal: extra.signal })));
+
+  server.registerTool('get_product_reviews', {
+    title: '分页读取苏宁评论正文',
+    description: '读取评价区指定页的逐条正文及可见追评。scope默认current_product（只看当前商品），cluster_all会包含系列其他型号且逐条保留商品编号。page从1开始，limit默认20、最大20，站点实际页大小以返回为准。默认refresh，可显式选择prefer_cache或only_cache。保留文本完整性和分页信息，不能把一页样本当作全部历史评论。',
+    inputSchema: ReviewsInputSchema,
+    outputSchema: ToolResultSchema,
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  }, async (args, extra) => result(await tools.getProductReviews(args, { signal: extra.signal })));
 
   server.registerTool('close_browser_session', {
     title: '关闭待操作浏览器会话',

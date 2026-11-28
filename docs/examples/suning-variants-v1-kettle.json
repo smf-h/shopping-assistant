@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "kind": "product_variants",
+  "platform": "suning",
+  "productId": "12439901869",
+  "productUrl": "https://product.suning.com/0000000000/12439901869.html",
+  "collectedAt": "2026-11-28T17:06:29.458Z",
+  "title": "美的(Midea)电热水壶316不锈钢电水壶1.7升烧水壶热水壶食品级双层防烫大容量大功率开水壶SH17M301-PRO",
+  "region": "浙江杭州上城区全区",
+  "variants": [
+    {
+      "productId": "12439901869",
+      "productUrl": "https://product.suning.com/0000000000/12439901869.html",
+      "label": "1.7升-双层防烫-316不锈钢",
+      "selectedOptions": [
+        {
+          "name": "款式",
+          "value": "1.7升-双层防烫-316不锈钢"
+        }
+      ],
+      "price": {
+        "displayText": "¥99.00",
+        "amount": 99,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:29.458Z",
+      "source": "selected_page"
+    },
+    {
+      "productId": "11682342043",
+      "productUrl": "https://product.suning.com/0000000000/11682342043.html",
+      "label": "爆款1.7升-一体无缝内胆",
+      "selectedOptions": [
+        {
+          "name": "款式",
+          "value": "爆款1.7升-一体无缝内胆"
+        }
+      ],
+      "price": {
+        "displayText": "¥79.00",
+        "amount": 79,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:31.055Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "12439901876",
+      "productUrl": "https://product.suning.com/0000000000/12439901876.html",
+      "label": "1.5升-四段温控-316不锈钢",
+      "selectedOptions": [
+        {
+          "name": "款式",
+          "value": "1.5升-四段温控-316不锈钢"
+        }
+      ],
+      "price": {
+        "displayText": "¥139.00",
+        "amount": 139,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:34.355Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "12354982531",
+      "productUrl": "https://product.suning.com/0000000000/12354982531.html",
+      "label": "1.5升-一键保温-双层防烫",
+      "selectedOptions": [
+        {
+          "name": "款式",
+          "value": "1.5升-一键保温-双层防烫"
+        }
+      ],
+      "price": {
+        "displayText": "¥99.00",
+        "amount": 99,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:39.420Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "12384668275",
+      "productUrl": "https://product.suning.com/0000000000/12384668275.html",
+      "label": "1.5升-5段温控选择-双模式煮水",
+      "selectedOptions": [
+        {
+          "name": "款式",
+          "value": "1.5升-5段温控选择-双模式煮水"
+        }
+      ],
+      "price": {
+        "displayText": "¥95.00",
+        "amount": 95,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:43.198Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "12439901866",
+      "productUrl": "https://product.suning.com/0000000000/12439901866.html",
+      "label": "1.7升-双层防烫-304不锈钢",
+      "selectedOptions": [
+        {
+          "name": "款式",
+          "value": "1.7升-双层防烫-304不锈钢"
+        }
+      ],
+      "price": {
+        "displayText": "¥79.00",
+        "amount": 79,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:45.645Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "12446944852",
+      "productUrl": "https://product.suning.com/0000000000/12446944852.html",
+      "label": "1.7升-316不锈钢-多段温控",
+      "selectedOptions": [
+        {
+          "name": "款式",
+          "value": "1.7升-316不锈钢-多段温控"
+        }
+      ],
+      "price": {
+        "displayText": "¥169.00",
+        "amount": 169,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:47.186Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "12422056788",
+      "productUrl": "https://product.suning.com/0000000000/12422056788.html",
+      "label": "1.7升-1800W-智能防干烧",
+      "selectedOptions": [
+        {
+          "name": "款式",
+          "value": "1.7升-1800W-智能防干烧"
+        }
+      ],
+      "price": {
+        "displayText": "¥68.00",
+        "amount": 68,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:48.955Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "12447563025",
+      "productUrl": "https://product.suning.com/0000000000/12447563025.html",
+      "label": "1.2升保温保冷",
+      "selectedOptions": [
+        {
+          "name": "款式",
+          "value": "1.2升保温保冷"
+        }
+      ],
+      "price": {
+        "displayText": "¥299.00",
+        "amount": 299,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:50.500Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "12439942377",
+      "productUrl": "https://product.suning.com/0000000000/12439942377.html",
+      "label": "0.6升-便携折叠-无缝内胆",
+      "selectedOptions": [
+        {
+          "name": "款式",
+          "value": "0.6升-便携折叠-无缝内胆"
+        }
+      ],
+      "price": {
+        "displayText": "¥129.00",
+        "amount": 129,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:51.815Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "12448547676",
+      "productUrl": "https://product.suning.com/0000000000/12448547676.html",
+      "label": "1.7升-316L不锈钢-一体无缝",
+      "selectedOptions": [
+        {
+          "name": "款式",
+          "value": "1.7升-316L不锈钢-一体无缝"
+        }
+      ],
+      "price": {
+        "displayText": "¥129.00",
+        "amount": 129,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:06:55.804Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "12440138023",
+      "productUrl": "https://product.suning.com/0000000000/12440138023.html",
+      "label": "1.7升-316不锈钢-提壶记忆",
+      "selectedOptions": [
+        {
+          "name": "款式",
+          "value": "1.7升-316不锈钢-提壶记忆"
+        }
+      ],
+      "price": {
+        "displayText": "¥205.60",
+        "amount": 205.6,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:07:02.579Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "12448575018",
+      "productUrl": "https://product.suning.com/0000000000/12448575018.html",
+      "label": "1.5升-一键烧水-304不锈钢",
+      "selectedOptions": [
+        {
+          "name": "款式",
+          "value": "1.5升-一键烧水-304不锈钢"
+        }
+      ],
+      "price": {
+        "displayText": "¥69.00",
+        "amount": 69,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:07:06.149Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "12448575024",
+      "productUrl": "https://product.suning.com/0000000000/12448575024.html",
+      "label": "2升-316不锈钢内胆-保温",
+      "selectedOptions": [
+        {
+          "name": "款式",
+          "value": "2升-316不锈钢内胆-保温"
+        }
+      ],
+      "price": {
+        "displayText": "¥129.00",
+        "amount": 129,
+        "currency": "CNY",
+        "kind": "exact",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "in_stock",
+        "displayText": "有货",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:07:07.724Z",
+      "source": "visited_option"
+    },
+    {
+      "productId": "107228967",
+      "productUrl": null,
+      "label": "1.7L 双层防烫",
+      "selectedOptions": [
+        {
+          "name": "款式",
+          "value": "1.7L 双层防烫"
+        }
+      ],
+      "price": {
+        "displayText": null,
+        "amount": null,
+        "currency": "CNY",
+        "kind": "unknown",
+        "min": null,
+        "max": null
+      },
+      "availability": {
+        "status": "not_sold_in_region",
+        "displayText": "【本地区暂不销售】- 1.7L 双层防烫",
+        "quantity": null
+      },
+      "region": "浙江杭州上城区全区",
+      "collectedAt": "2026-11-28T17:07:07.727Z",
+      "source": "option_restriction"
+    }
+  ],
+  "coverage": {
+    "discovered": 15,
+    "returned": 15,
+    "visited": 14,
+    "truncated": false,
+    "scope": "initial_page_options"
+  },
+  "missingFields": [
+    "inventoryQuantity"
+  ],
+  "warnings": [
+    "库存状态仅对应网页当前配送地区和各条采集时间；有货不代表具体剩余件数。",
+    "只读取初始商品页已列出的SKU选项，不递归扩展关联商品，不穷尽多维规格组合。",
+    "禁用规格仅保留页面明确的销售限制；未访问时价格未知、商品链接为null。"
+  ],
+  "fieldSources": {
+    "options": "可见dl.proattr-radio li[sku][title]及li.selected；禁用项a[title]",
+    "price": "#mainPrice .mainprice（实际切换后的SKU页面）",
+    "availability": "可见#haveProduct / #nowProduct / #xjdiv下架原文；禁用项a[title]明确限制",
+    "region": ".address-placement",
+    "quantity": "页面未提供可靠库存数量；buyNum[max]不作为库存"
+  }
+}
