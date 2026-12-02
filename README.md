@@ -1,6 +1,8 @@
 # 购物助手：真实商品搜索、详情、规格与评论工具
 
-使用 Playwright（浏览器自动化框架）、真实 Chrome 和人工登录，为购物 Agent（智能体）提供商品数据。已实现 JavaScript 接口与 MCP（模型上下文协议）服务；大模型推荐界面尚未实现。
+使用 Playwright（浏览器自动化框架）、真实 Chrome 和人工登录，为购物 Agent（智能体）提供商品数据。已实现 JavaScript 接口、MCP（模型上下文协议）服务和接入 DeepSeek 的单页购物网页。
+
+在仓库根目录配置 `.env.local` 后运行 `npm run web`，打开 `http://127.0.0.1:4173/`。 [网页版启动与演示](docs/competition-web.md)
 
 **其他 Agent 接手先读：[调研与 Agent 接手报告](docs/agent-data-sources.md)。** 报告包含 API v2（第 2 版工具接口）、状态处理、缓存与浏览器生命周期，以及可直接读取的[搜索样例](docs/examples/suning-search-v3-page-1.json)、[电热水壶详情](docs/examples/suning-detail-v2-kettle.json)和[三商品历史样例](docs/examples/suning-wireless-mouse-3-products.json)，无需依赖聊天上下文或临时目录。
 
