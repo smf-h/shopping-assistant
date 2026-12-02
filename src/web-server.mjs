@@ -3,6 +3,7 @@ import { loadEnvFile } from 'node:process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import { ShoppingWebSession } from './web-session.mjs';
+import { createDeepSeek } from './deepseek.mjs';
 
 const envPath = fileURLToPath(new URL('../.env.local', import.meta.url));
 const webDirectory = fileURLToPath(new URL('../web/', import.meta.url));
@@ -41,6 +42,14 @@ export function createWebApp(session = new ShoppingWebSession()) {
     await session.reset();
     res.json(session.snapshot());
   });
+  app.post('/api/resume', (_req, res) => {
+    session.resume();
+    res.status(202).json(session.snapshot());
+  });
+  app.post('/api/cancel', async (_req, res) => {
+    await session.cancel();
+    res.json(session.snapshot());
+  });
   app.use('/api', (_req, res) => res.status(404).json({ error: '接口不存在。' }));
   app.use(express.static(webDirectory));
   app.use((error, _req, res, _next) => {
@@ -57,5 +66,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try { loadEnvFile(envPath); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
   const port = z.coerce.number().int().min(1).max(65535).parse(process.env.SHOPPING_WEB_PORT ?? 4173);
-  createWebApp().listen(port, '127.0.0.1', () => console.log(`选物已启动：http://127.0.0.1:${port}`));
+  const session = new ShoppingWebSession({ ai: createDeepSeek() });
+  const server = createWebApp(session).listen(port, '127.0.0.1', () => console.log(`选物已启动：http://127.0.0.1:${port}`));
+  for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
+    server.close();
+    session.close().catch(error => { console.error(error.message); process.exitCode = 1; });
+  });
 }

@@ -9,6 +9,7 @@ let sending = false;
 let pollTimer;
 let shownMessages = '';
 let shownResult = '';
+let shownStatus = '';
 
 function element(tag, className, value) {
   const node = document.createElement(tag);
@@ -155,6 +156,9 @@ function stateButton(label, route, primary = false) {
 }
 
 function renderStatus(snapshot) {
+  const key = JSON.stringify([snapshot.status, snapshot.notice, snapshot.pending, sending]);
+  if (shownStatus === key) return;
+  shownStatus = key;
   const area = byId('result-state');
   area.hidden = !snapshot.notice;
   area.dataset.status = snapshot.status;
@@ -163,7 +167,10 @@ function renderStatus(snapshot) {
   area.append(element('p', '', snapshot.notice));
   const actions = element('div', 'state-actions');
   if (snapshot.status === 'waiting_browser') {
-    if (snapshot.pending?.targetUrl) actions.append(externalLink(snapshot.pending.targetUrl, '查看目标页 ↗'));
+    if (snapshot.pending?.status === 'wrong_page' && snapshot.pending.targetUrl) {
+      area.append(element('p', 'provenance', `原窗口的目标地址：${snapshot.pending.targetUrl}`));
+    }
+    if (snapshot.pending?.expiresAt) area.append(element('p', 'provenance', `请在 ${timeFormat.format(new Date(snapshot.pending.expiresAt))} 前继续（北京时间）。`));
     actions.append(stateButton('已完成，继续', 'resume', true), stateButton('取消本次查询', 'cancel'));
   } else if (snapshot.status === 'working') {
     actions.append(stateButton('取消本次查询', 'cancel'));
@@ -247,7 +254,12 @@ for (const [form, input] of [[byId('start-form'), startInput], [byId('chat-form'
 for (const button of document.querySelectorAll('[data-demo]')) {
   button.addEventListener('click', () => void send('demo', { category: button.dataset.demo }));
 }
-byId('reset').addEventListener('click', () => void send('reset'));
+byId('reset').addEventListener('click', async () => {
+  if (await send('reset')) {
+    startInput.value = '';
+    chatInput.value = '';
+  }
+});
 byId('close-detail').addEventListener('click', () => detail.close());
 
 await refresh();

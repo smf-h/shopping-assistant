@@ -43,6 +43,13 @@ export function budgetState(product, maxPrice) {
   return min != null && min > maxPrice ? 'over' : 'unknown';
 }
 
+export function explicitBudget(message) {
+  const match = message.match(/预算\s*(?:改(?:成|为|到)?|降(?:到|为)?|提高到|上限(?:为)?|是|在|控制在|不超过|最多)?\s*[：:¥￥]?\s*(\d+(?:\.\d{1,2})?)(?![\d.]|[,，]\d|\s*[-–~～至到]\s*\d)|(?<![\d.,，])(\d+(?:\.\d{1,2})?)\s*(?:元|块钱)(?:以内|以下|之内)/);
+  if (!match) return null;
+  const amount = Number(match[1] ?? match[2]);
+  return amount > 0 && amount <= 100_000_000 ? amount : null;
+}
+
 export function evidenceRow(products, label, refs) {
   if (refs.length !== products.length) throw new Error('对比项的资料引用数量与商品数量不符。');
   const values = refs.map((ref, i) => {
@@ -58,12 +65,71 @@ export function viewFromProducts({ title, products, dimensions, recommendation, 
   return { title, products, dimensions, recommendation, note, cached: products.some(product => product.cached) };
 }
 
+function referencedFact(product, name) {
+  if (name === null) return null;
+  const matches = product.specifications.filter(fact => fact.name === name);
+  if (!matches.length || matches.some(fact => fact.value !== matches[0].value)) return null;
+  return matches[0];
+}
+
+export function compareProducts(plan, products, assessment, { cachedSearch = false } = {}) {
+  const labels = new Set();
+  const dimensions = [];
+  for (const { label, refs } of assessment.rows) {
+    if (refs.length !== products.length) throw new Error('对比项的资料引用数量与商品数量不符。');
+    const facts = refs.map((ref, index) => referencedFact(products[index], ref));
+    const names = [...new Set(facts.flatMap(fact => fact ? [fact.name] : []))];
+    for (const name of names.length ? names : [label]) {
+      if (labels.has(name)) continue;
+      labels.add(name);
+      dimensions.push({ label: name, values: facts.map(fact => fact?.name === name ? fact.value : null) });
+    }
+  }
+  if (assessment.checks.length !== products.length) throw new Error('模型核对的商品数量与本轮商品不同。');
+  if (assessment.preferred !== null && !products[assessment.preferred]) throw new Error('模型建议了本轮不存在的商品。');
+  const choices = assessment.checks.map(({ conditions, relevant }, index) => {
+    const product = products[index];
+    if (conditions.length !== plan.requirements.length) throw new Error('模型未逐项核对本轮明确条件。');
+    const checks = conditions.map(({ result, ref }) => {
+      if (result === 'unknown') return result;
+      if (!referencedFact(product, ref)) return 'unknown';
+      return result;
+    });
+    const budget = budgetState(product, plan.maxPrice);
+    const match = !relevant || budget === 'over' || checks.includes('no') ? 'excluded'
+      : budget === 'unknown' || checks.includes('unknown') ? 'unverified' : 'eligible';
+    return { product, index, match };
+  });
+  const eligible = choices.filter(choice => choice.match === 'eligible');
+  const winner = eligible.find(choice => choice.index === assessment.preferred)
+    ?? (plan.preferences.length ? null : eligible[0]);
+  const waiting = choices.filter(choice => choice.match === 'unverified').map(choice => choice.product.name);
+  const exceeded = products.filter(product => budgetState(product, plan.maxPrice) === 'over').map(product => product.name);
+  const lines = [];
+  if (winner) {
+    lines.push(`这批候选可优先了解${winner.product.name}。${plan.maxPrice !== null ? `页面展示价 ${winner.product.priceLabel}，在 ${plan.maxPrice} 元预算内。` : ''}`);
+    const reasons = dimensions.filter(row => row.values[winner.index] !== null).slice(0, 2)
+      .map(row => `${row.label}为 ${row.values[winner.index]}`);
+    if (reasons.length) lines.push(`已读取的相关参数：${reasons.join('；')}。`);
+  } else if (eligible.length) {
+    const names = eligible.map(choice => choice.product.name).join('、');
+    lines.push(`${names}${plan.maxPrice !== null ? `的页面展示价在 ${plan.maxPrice} 元预算内` : '符合已核对的明确条件'}，偏好方面的资料还不足以确定首选。`);
+  } else {
+    lines.push('这批候选中暂没有能确认满足全部要求的商品。');
+  }
+  if (waiting.length) lines.push(`${waiting.join('、')}仍有关键条件或预算待核实。`);
+  if (exceeded.length) lines.push(`${exceeded.join('、')}超过 ${plan.maxPrice} 元预算。`);
+  const view = viewFromProducts({ title: plan.query || '选购结果', products, dimensions,
+    recommendation: lines.join('\n'), note: '价格为页面展示信息，采集时间与原始参数见商品详情。' });
+  return { ...view, cached: view.cached || cachedSearch };
+}
+
 const demoProducts = {
   mouse: mouse.products.map(({ detail }, i) => productFromDetail(detail, {
     name: ['雷柏 1620', '罗技 M220', '联想小新 M3'][i], image: `/assets/${detail.productId}.webp`,
   })),
   kettle: [
-    productFromDetail(kettle, { name: '美的双层防烫款', image: '/assets/kettle-illustration.webp', illustration: true }),
+    productFromDetail(kettle, { name: '美的双层防烫款', image: '/assets/kettle-double.webp', illustration: true }),
     productFromDetail({
       ...otherKettle, title: '美的电热水壶 · 一体无缝内胆款',
       specifications: [{ name: '容量（款式原文）', value: '1.7升' }, { name: '款式', value: otherKettle.label }],
