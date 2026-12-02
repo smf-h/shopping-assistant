@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>选物 · 购物助手</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="选物首页"><img src="/assets/brand-mark.webp" alt="">选物</a>
+    <button class="primary" id="reset" type="button">开始新选购</button>
+  </header>
+  <main>
+    <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-heading">
+        <div class="wordmark" aria-hidden="true"><img src="/assets/brand-mark.webp" alt="">选物</div>
+        <h1 id="welcome-title">你想买什么？</h1>
+        <p>说说预算、用途和你在意的地方。</p>
+      </div>
+      <form class="start-form" id="start-form">
+        <label class="sr-only" for="start-input">购物需求</label>
+        <textarea id="start-input" name="message" maxlength="1200" required placeholder="例如：100 元以内，想买个两三人用的电热水壶"></textarea>
+        <button class="primary" type="submit">开始选购 <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="examples" aria-label="历史样例">
+        <button class="secondary" type="button" data-demo="kettle">看看电热水壶样例</button>
+        <button class="secondary" type="button" data-demo="mouse">看看鼠标样例</button>
+      </div>
+      <p class="notice" id="setup" hidden></p>
+    </section>
+
+    <div class="workspace" id="workspace" hidden>
+      <section class="panel conversation" aria-labelledby="conversation-title">
+        <h2 id="conversation-title">选购对话</h2>
+        <ol class="conversation-log" id="messages" aria-label="选购消息"></ol>
+        <form class="chat-form" id="chat-form">
+          <label class="sr-only" for="chat-input">继续补充或修改需求</label>
+          <input id="chat-input" name="message" maxlength="1200" required placeholder="继续补充或修改需求…" autocomplete="off">
+          <button class="primary" type="submit">发送</button>
+        </form>
+      </section>
+      <section class="panel results" aria-labelledby="results-title">
+        <div class="results-heading"><h1 id="results-title">选购结果</h1><span id="source"></span></div>
+        <div class="result-state" id="result-state" role="status" hidden></div>
+        <div id="results-content"></div>
+      </section>
+    </div>
+    <p class="notice global-notice" id="request-error" role="alert" hidden></p>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-heading"><h2 id="detail-title">商品详情</h2><button id="close-detail" type="button" class="secondary" aria-label="关闭商品详情">关闭</button></div>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>

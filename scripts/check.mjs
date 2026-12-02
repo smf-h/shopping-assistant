@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 
-for (const directory of ['src', 'scripts', 'test']) {
+for (const directory of ['src', 'scripts', 'test', 'web']) {
   const root = fileURLToPath(new URL(`../${directory}/`, import.meta.url));
   for (const name of await readdir(root, { recursive: true })) {
     if (!name.endsWith('.mjs')) continue;
