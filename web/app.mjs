@@ -257,11 +257,12 @@ function renderStatus(snapshot) {
     blocked: '暂时读不到这个来源。',
     empty: '这次，还没找到合适的。',
     error: '这次读取，出了点问题。',
+    interrupted: '上次查询，停在了这里。',
   };
   if (!snapshot.view?.products.length && titles[snapshot.status]) {
     const illustration = element('img', 'state-illustration');
     illustration.alt = '';
-    illustration.src = snapshot.status === 'working' ? '/assets/start-leaf.webp'
+    illustration.src = snapshot.status === 'working' || snapshot.status === 'interrupted' ? '/assets/start-leaf.webp'
       : `/assets/state-${snapshot.status === 'waiting_browser' ? 'verification' : snapshot.status === 'empty' ? 'empty' : 'blocked'}.webp`;
     area.append(illustration, element('h2', '', titles[snapshot.status]));
   }

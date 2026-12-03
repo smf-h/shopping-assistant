@@ -3,6 +3,7 @@ import { loadEnvFile } from 'node:process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import { ShoppingWebSession } from './web-session.mjs';
+import { SessionStore } from './session-store.mjs';
 import { createDeepSeek } from './deepseek.mjs';
 
 const envPath = fileURLToPath(new URL('../.env.local', import.meta.url));
@@ -69,7 +70,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const budget = process.env.SHOPPING_SEARCH_BUDGET ? z.enum(['low', 'regular', 'ample']).parse(process.env.SHOPPING_SEARCH_BUDGET) : null;
   const deadlineMs = process.env.SHOPPING_SEARCH_DEADLINE_MS
     ? z.coerce.number().int().min(10_000).max(600_000).parse(process.env.SHOPPING_SEARCH_DEADLINE_MS) : null;
-  const session = new ShoppingWebSession({ ai: createDeepSeek(), budget, deadlineMs });
+  const store = new SessionStore({
+    ...(process.env.SHOPPING_SESSION_FILE ? { file: process.env.SHOPPING_SESSION_FILE } : {}),
+    onError: error => console.error(`选购记录读写失败：${error.message}`),
+  });
+  const session = new ShoppingWebSession({ ai: createDeepSeek(), budget, deadlineMs, store });
+  if (await session.restore()) console.log('已恢复上次选购记录。');
   const server = createWebApp(session).listen(port, '127.0.0.1', () => console.log(`选物已启动：http://127.0.0.1:${port}`));
   for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
     server.close();
