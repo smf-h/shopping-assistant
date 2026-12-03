@@ -178,11 +178,21 @@ function comparisonTable(dimensions, products) {
     const label = element('th', '', row.label);
     label.scope = 'row';
     line.append(label);
-    for (const value of row.values) line.append(element('td', value == null ? 'unknown' : '', value ?? '未取得'));
+    row.values.forEach((value, index) => {
+      const missing = products[index].evidence === 'card' ? '未读取详情' : '未取得';
+      line.append(element('td', value == null ? 'unknown' : '', value ?? missing));
+    });
   }
   wrap.append(table);
   section.append(wrap);
   return section;
+}
+
+function statsLine(view) {
+  const stats = view.stats;
+  const cardNote = stats.cardOnly ? `，${stats.cardOnly} 件仅核对列表` : '';
+  const line = `已浏览 ${stats.cards} 张商品卡，核对 ${stats.details} 件详情，详情确认 ${stats.eligible} 件符合硬条件与价格范围${cardNote}。`;
+  return view.stopText ? `${line} ${view.stopText}` : line;
 }
 
 function renderResult(view) {
@@ -214,6 +224,7 @@ function renderResult(view) {
     content.append(cards);
   }
   if (view.dimensions.length) content.append(comparisonTable(view.dimensions, view.products));
+  if (view.stats) content.append(element('p', 'provenance', statsLine(view)));
   if (view.recommendation) {
     const recommendation = element('section', 'recommendation');
     recommendation.append(element('h2', '', '怎么选，更合适？'), element('p', '', view.recommendation));
@@ -231,7 +242,7 @@ function stateButton(label, route, primary = false) {
 }
 
 function renderStatus(snapshot) {
-  const key = JSON.stringify([snapshot.status, snapshot.notice, snapshot.pending, Boolean(snapshot.view?.products.length), sending]);
+  const key = JSON.stringify([snapshot.status, snapshot.notice, snapshot.pending, snapshot.options, Boolean(snapshot.view?.products.length), sending]);
   if (shownStatus === key) return;
   shownStatus = key;
   const area = byId('result-state');
@@ -264,6 +275,14 @@ function renderStatus(snapshot) {
     actions.append(stateButton('已完成，继续', 'resume', true), stateButton('取消本次查询', 'cancel'));
   } else if (snapshot.status === 'working') {
     actions.append(stateButton('取消本次查询', 'cancel'));
+  } else if (snapshot.status === 'clarify' && snapshot.options?.length) {
+    for (const option of snapshot.options) {
+      const button = element('button', 'secondary', option);
+      button.type = 'button';
+      button.disabled = sending;
+      button.addEventListener('click', () => void send('message', { message: option }));
+      actions.append(button);
+    }
   }
   if (actions.childElementCount) area.append(actions);
 }

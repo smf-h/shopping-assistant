@@ -72,10 +72,12 @@ npm run detail -- --url "https://www.apple.com.cn/apple-vision-pro/specs/"
 | `get_product_detail` | 读取支持来源的真实商品链接 |
 | `get_product_variants` | 逐个读取苏宁初始页 SKU 的价格、同一地区可售状态及覆盖范围 |
 | `get_product_reviews` | 按当前商品或关联系列范围，分页读取评论正文与可见追评 |
+| `present_products` | 按本次会话已取得的商品引用展示卡片，服务端回填价格、图片与链接 |
+| `present_comparison` | 展示 2–4 个入围款的对比，维度值从商品规格回填 |
 | `resume_product_detail` | 人工操作后恢复同一搜索、详情、逐规格或评论任务 |
 | `close_browser_session` | 显式关闭不再需要的待操作任务 |
 
-现有五工具保留，新增两个，共七个；MCP 服务版本为 `2.1.0`，正常输出仍有 `apiVersion:2`，并声明 `outputSchema`（输出结构）和执行严格校验。逐规格和评论数据各为 `schemaVersion:1`，用 `kind:"product_variants"/"product_reviews"` 区分。先检查 MCP `isError`，再读取 `structuredContent.status/data`；`list_sources` 返回来源对象，没有 `status`。`content[0].text` 是同一业务对象的 JSON 字符串。
+现有五工具保留，新增规格、评论、商品展示与对比四项，共九个；MCP 服务版本为 `2.2.0`，正常输出仍有 `apiVersion:2`，并声明 `outputSchema`（输出结构）和执行严格校验。逐规格和评论数据各为 `schemaVersion:1`，用 `kind:"product_variants"/"product_reviews"` 区分。展示工具只接受本次工具会话已经取得的完整商品链接或唯一商品编号；同编号多店报价必须用链接区分，未知或重复引用整体拒绝展示，价格与图片不会由模型填写。先检查 MCP `isError`，再读取 `structuredContent.status/data`；`list_sources` 返回来源对象，没有 `status`。`content[0].text` 是同一业务对象的 JSON 字符串。
 
 启动标准输入/输出服务：
 
@@ -148,7 +150,7 @@ npm run check
 npm test
 ```
 
-2026-11-29 当前七工具版本的语法检查通过，100 项测试全部通过（0 项失败）。覆盖输入输出契约、分页与缓存、逐规格状态与下架、评论范围及正文、人工恢复、取消和资源清理。测试页面用于验证逻辑，不能证明电商当前可用。
+运行 `npm run check` 和 `npm test` 验证本地版本。测试覆盖输入输出契约、分页与缓存、规格与评论、商品引用展示、人工恢复、取消及资源清理，以及网页版的搜索预算、粗选、详情核对与停止条件。2026-12-03 的苏宁与 DeepSeek 联调记录保留了当时的搜索覆盖及耗时。[搜索在线实测](docs/evidence/web-search-live-2026-12-03.json)
 
 新增规格与评论之前，五工具基础版本曾完成 67 项测试；这是历史基线，当前测试总数以本次命令输出为准。
 
@@ -192,7 +194,10 @@ npm run collect:jd -- --query "无线鼠标" --limit 6
 
 - `src/contracts.mjs`、`src/extended-contracts.mjs`：版本、输入输出及一致性校验。
 - `src/agent-tools.mjs`：工具调度、缓存和人工任务。
-- `src/mcp-server.mjs`：七工具协议、输出校验和退出清理。
+- `src/mcp-server.mjs`：九工具协议、输出校验和退出清理。
+- `src/search-budget.mjs`：查询数、卡片数、详情数与整轮时限的预算分档。
+- `src/product-registry.mjs`、`src/presentations.mjs`：工具会话内的商品引用登记、`present_products`/`present_comparison` 校验与回填。
+- `src/web-session.mjs`、`src/web-products.mjs`、`web/app.mjs`：网页版查询计划、分桶粗排、三件一批详情、四路决策与结果展示。
 - `src/browser-pool.mjs`、`src/browser.mjs`：浏览器复用、闲置关闭及资料互斥。
 - `src/snapshot-cache.mjs`：带时间和过期标记的快照缓存。
 - `src/suning.mjs`、`src/details/`：搜索及各来源详情适配器。

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ShoppingAgentTools } from './agent-tools.mjs';
 import { SearchInputSchema, DetailInputSchema, SessionInputSchema, ToolResultSchema, SourcesOutputSchema, VariantsInputSchema, ReviewsInputSchema } from './contracts.mjs';
+import { PresentProductsInputSchema, PresentProductsOutputSchema, PresentComparisonInputSchema, PresentComparisonOutputSchema } from './presentations.mjs';
 
 function result(value, schema = ToolResultSchema) {
   value = schema.parse(value);
@@ -11,7 +12,7 @@ function result(value, schema = ToolResultSchema) {
 }
 
 export function createShoppingMcpServer(tools = new ShoppingAgentTools()) {
-  const server = new McpServer({ name: 'shopping-assistant-products', version: '2.1.0' });
+  const server = new McpServer({ name: 'shopping-assistant-products', version: '2.2.0' });
 
   server.registerTool('list_sources', {
     title: '查看商品来源能力',
@@ -23,11 +24,27 @@ export function createShoppingMcpServer(tools = new ShoppingAgentTools()) {
 
   server.registerTool('search_products', {
     title: '搜索真实商品',
-    description: '搜索苏宁真实商品：page为1起始页码，limit为每次返回数（最多30），sort支持综合及价格升降序，minPrice/maxPrice为平台价格筛选。excludeProductUrls可排除已见商品链接。默认prefer_cache，refresh重新采集，only_cache只读历史缓存。结果含实际分页、条件、缓存年龄与来源；展示优惠价可能与平台筛选口径不同。',
+    description: '搜索苏宁真实商品：page为1起始页码，limit为每次返回数（最多30），sort支持综合及价格升降序，minPrice/maxPrice为平台价格筛选。excludeProductUrls可排除已见商品链接。默认prefer_cache，refresh重新采集，only_cache只读历史缓存。结果含实际分页、条件、缓存年龄与来源；展示优惠价可能与平台筛选口径不同。结果是候选而非已核实事实：断言列表未返回的属性前，先读取商品详情。',
     inputSchema: SearchInputSchema,
     outputSchema: ToolResultSchema,
     annotations: { readOnlyHint: true, openWorldHint: true },
   }, async (args, extra) => result(await tools.searchProducts(args, { signal: extra.signal })));
+
+  server.registerTool('present_products', {
+    title: '展示商品卡片',
+    description: '按本次工具会话已取得的商品引用展示卡片。productId 只能逐字使用 search_products 或 get_product_detail 返回的完整商品链接，或唯一商品编号；同编号多店报价须用链接区分。价格、图片和商品链接由服务端回填，未知或重复引用会整体拒绝展示。reason 为一句推荐理由，不复述价格。',
+    inputSchema: PresentProductsInputSchema,
+    outputSchema: PresentProductsOutputSchema,
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  }, async (args) => result(tools.presentProducts(args), PresentProductsOutputSchema));
+
+  server.registerTool('present_comparison', {
+    title: '展示入围款对比',
+    description: '展示 2–4 个入围款的对比视图。entries.productId 规则同 present_products；dimensions 是实际需求对应的比较维度名称，服务端从各商品规格回填，未读到的列返回未知。只允许引用本次会话已经取得的商品。',
+    inputSchema: PresentComparisonInputSchema,
+    outputSchema: PresentComparisonOutputSchema,
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  }, async (args) => result(tools.presentComparison(args), PresentComparisonOutputSchema));
 
   server.registerTool('get_product_detail', {
     title: '读取商品详情',

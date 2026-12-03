@@ -1,0 +1,268 @@
+{
+  "kind": "web_search_live_check",
+  "date": "2026-12-03",
+  "environment": {
+    "platform": "苏宁真实商品页",
+    "browser": "本机 Chrome（Playwright）",
+    "model": "DeepSeek deepseek-v4-flash",
+    "note": "当次实测，价格与评论为采集时页面信息，不代表现价或全部历史评论。"
+  },
+  "rounds": [
+    {
+      "tag": "B-kettle",
+      "message": "100 元以内想买个两三人用的电热水壶，最好防烫",
+      "elapsedMs": 19467,
+      "status": "done",
+      "cards": 74,
+      "searches": 3,
+      "details": 1,
+      "eligible": 7,
+      "selected": 3,
+      "reviews": 1,
+      "stopReason": "target",
+      "shown": [
+        {
+          "name": "小熊 ZDH-H15L6",
+          "priceText": "¥89.90",
+          "evidence": "detail"
+        },
+        {
+          "name": "泊尔(SUPOR)电水壶 双层防烫烧水壶热水壶1.7L 全钢无…",
+          "priceText": "¥69.00",
+          "evidence": "card"
+        },
+        {
+          "name": "长虹电水壶家用1.8L大容量电热水壶 防烫烧水壶 304不锈钢…",
+          "priceText": "¥89.00",
+          "evidence": "card"
+        }
+      ],
+      "notice": "小熊 ZDH-H15L6 取样评论 10 条（第 1 页），不代表全部历史评论。 已浏览 74 张商品卡，核对 1 件详情，找到 7 件符合要求，取样评论 1 件，展示 3 件。 已达到目标合格件数。"
+    },
+    {
+      "tag": "C-followup",
+      "message": "要求必须双层防烫，预算还是 100 元",
+      "elapsedMs": 9057,
+      "status": "done",
+      "cards": 74,
+      "searches": 0,
+      "details": 3,
+      "eligible": 3,
+      "selected": 3,
+      "reviews": 1,
+      "stopReason": "target",
+      "shown": [
+        {
+          "name": "小熊 ZDH-F20H3",
+          "priceText": "¥99.00",
+          "evidence": "detail"
+        },
+        {
+          "name": "苏泊尔 SW-17E05E",
+          "priceText": "¥79.00",
+          "evidence": "detail"
+        },
+        {
+          "name": "LOTOR SH39",
+          "priceText": "¥79.00",
+          "evidence": "detail"
+        }
+      ],
+      "notice": "小熊 ZDH-F20H3 取样评论 0 条（第 1 页），不代表全部历史评论。 已浏览 74 张商品卡，核对 3 件详情，找到 3 件符合要求，取样评论 1 件，展示 3 件。 已达到目标合格件数。"
+    },
+    {
+      "tag": "C-fresh",
+      "message": "100 元以内，必须双层的电热水壶",
+      "elapsedMs": 13278,
+      "status": "done",
+      "cards": 60,
+      "searches": 2,
+      "details": 3,
+      "eligible": 2,
+      "selected": 2,
+      "reviews": 1,
+      "stopReason": "model",
+      "shown": [
+        {
+          "name": "苏泊尔 SW-17E05E",
+          "priceText": "¥79.00",
+          "evidence": "detail"
+        },
+        {
+          "name": "LOTOR SH39",
+          "priceText": "¥79.00",
+          "evidence": "detail"
+        }
+      ],
+      "searchRequests": [
+        {
+          "query": "电热水壶 双层",
+          "sort": "relevance",
+          "page": 1,
+          "minPrice": null,
+          "maxPrice": 100,
+          "received": 30,
+          "added": 30,
+          "nextPage": null
+        },
+        {
+          "query": "烧水壶 双层",
+          "sort": "price_asc",
+          "page": 1,
+          "minPrice": null,
+          "maxPrice": 100,
+          "received": 30,
+          "added": 30,
+          "nextPage": null
+        }
+      ],
+      "notice": "苏泊尔 SW-17E05E 取样评论 10 条（第 1 页），不代表全部历史评论。 已浏览 60 张商品卡，核对 3 件详情，找到 2 件符合要求，取样评论 1 件，展示 2 件。 按已核实的资料整理。"
+    }
+  ],
+  "webApi": {
+    "route": "POST /api/message",
+    "message": "100 元以内想买个电热水壶，最好防烫",
+    "status": "done",
+    "stats": {
+      "cards": 102,
+      "details": 1,
+      "searches": 4,
+      "eligible": 7,
+      "selected": 3,
+      "reviews": 1,
+      "stopReason": "target"
+    },
+    "shown": [
+      {
+        "name": "九阳 K17FD-W160Pro",
+        "priceText": "¥89.00",
+        "evidence": "detail"
+      },
+      {
+        "name": "荣事达电水壶热水壶1.8L电热水壶304不锈钢1500W暖水壶…",
+        "priceText": "¥59.00",
+        "evidence": "card"
+      },
+      {
+        "name": "苏泊尔(SUPOR)1.7升大容量电热水壶烧水壶开水壶电水壶煮…",
+        "priceText": "¥69.00",
+        "evidence": "card"
+      }
+    ],
+    "dimensions": [
+      {
+        "label": "壶体层数",
+        "values": [
+          "双层",
+          null,
+          null
+        ]
+      },
+      {
+        "label": "水壶材质",
+        "values": [
+          "不锈钢+ABS工程塑料",
+          null,
+          null
+        ]
+      },
+      {
+        "label": "容量值",
+        "values": [
+          "1.7L",
+          null,
+          null
+        ]
+      },
+      {
+        "label": "额定功率",
+        "values": [
+          "1500瓦特",
+          null,
+          null
+        ]
+      },
+      {
+        "label": "特色功能",
+        "values": [
+          "自动断电",
+          null,
+          null
+        ]
+      },
+      {
+        "label": "净重",
+        "values": [
+          "0.95千克",
+          null,
+          null
+        ]
+      }
+    ],
+    "stopText": "已达到目标合格件数。",
+    "notice": "九阳 K17FD-W160Pro 取样评论 6 条（第 1 页），不代表全部历史评论。 已浏览 102 张商品卡，核对 1 件详情，找到 7 件符合要求，取样评论 1 件，展示 3 件。 已达到目标合格件数。"
+  },
+  "presentation": {
+    "search": {
+      "status": "ok",
+      "cacheHit": true,
+      "count": 5
+    },
+    "products": [
+      {
+        "title": "美的(Midea)电热水壶316不锈钢电水壶1.7升烧水壶热水壶食品级双层防烫大容量大功率开水…",
+        "priceText": "¥89.00到手价",
+        "evidence": "card",
+        "hasImage": true,
+        "productUrl": "https://product.suning.com/0000000000/12439901869.html"
+      }
+    ],
+    "comparison": {
+      "status": "ok",
+      "entries": [
+        {
+          "title": "美的(Midea)电热水壶316不锈钢电水壶1.7升烧水壶热水壶食品级双层防烫大容量大功率开水…",
+          "priceText": "¥89.00到手价",
+          "evidence": "card"
+        },
+        {
+          "title": "美的(Midea)电热水壶电水壶1.7升容量烧水壶热水壶食品级304不锈钢双层防烫大功率开水壶…",
+          "priceText": "¥69.00到手价",
+          "evidence": "card"
+        }
+      ],
+      "dimensions": [
+        {
+          "label": "容量值",
+          "values": [
+            null,
+            null
+          ]
+        },
+        {
+          "label": "额定功率",
+          "values": [
+            null,
+            null
+          ]
+        },
+        {
+          "label": "壶体层数",
+          "values": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    "rejectedUnknownRef": {
+      "status": "rejected",
+      "products": 0
+    }
+  },
+  "findings": [
+    "常规档实际发出 3–4 次 limit:30 列表请求，跨词去重后得到 60–102 张卡；B 桶只读 1 件详情，C 桶每批 3 件。",
+    "一次 DeepSeek 批后决策把 conditions 写成字符串，触发两次结构校验失败；已改为重试时携带具体字段错误，并把字符串条件降级为 unknown，失败时保留已读资料。",
+    "评论取样各 6–10 条、1 页，保留范围与总数；不能当作全部历史评价。"
+  ]
+}

@@ -14,6 +14,8 @@ import {
   SearchDataSchema, DetailDataSchema, SourcesOutputSchema, ToolResultSchema, enrichDetail,
   VariantsInputSchema, VariantsDataSchema, ReviewsInputSchema, ReviewsDataSchema,
 } from './contracts.mjs';
+import { ProductRegistry } from './product-registry.mjs';
+import { presentProducts, presentComparison } from './presentations.mjs';
 
 const dataDir = fileURLToPath(new URL('../data/', import.meta.url));
 const aborted = Symbol('aborted');
@@ -48,6 +50,7 @@ export class ShoppingAgentTools {
     this.readinessTimeoutMs = readinessTimeoutMs;
     this.priceWaitMs = priceWaitMs;
     this.sessions = new Map();
+    this.registry = new ProductRegistry();
     this.busyPlatforms = new Set();
     this.endedSessions = new Map();
     this.activeCalls = new Set();
@@ -61,6 +64,19 @@ export class ShoppingAgentTools {
     if (this.backgroundErrors.length) throw new AggregateError(this.backgroundErrors, '后台浏览器任务清理失败。');
   }
   listSources() { return SourcesOutputSchema.parse({ apiVersion, ...listSources() }); }
+
+  presentProducts(input) { return presentProducts(this.registry, input); }
+
+  presentComparison(input) { return presentComparison(this.registry, input); }
+
+  /** 把取得的数据登记为可展示引用；模型只能用这些引用展示。 */
+  record(operation, data) {
+    if (operation === 'search') {
+      for (const card of data.products ?? []) this.registry.addCard(card);
+    } else if (operation === 'detail') {
+      this.registry.addDetail(data);
+    }
+  }
 
   async getProductDetail(input, { signal } = {}) {
     this.assertOpen();
@@ -148,6 +164,7 @@ export class ShoppingAgentTools {
           || data.products.some((product) => task.excludeUrls.includes(product.productUrl)))) {
           throw new Error('缓存搜索条件与本次请求不符。');
         }
+        this.record(task.operation, data);
         return this.result(shell, {
           status: this.successStatus(data), data,
           savedPath: null, cache: this.metadata(task, cached.metadata), runtime: this.runtime(shell, false),
@@ -489,6 +506,7 @@ export class ShoppingAgentTools {
     this.checkSignal(signal);
     const cacheMetadata = this.cache && session.cacheable !== false ? await this.cache.set(session.cacheKey, data) : null;
     this.checkSignal(signal);
+    this.record(session.operation, data);
     const result = this.result(session, {
       status: this.successStatus(data),
       data, savedPath, cache: this.metadata(session, cacheMetadata), runtime: this.runtime(session),
