@@ -66,7 +66,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try { loadEnvFile(envPath); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
   const port = z.coerce.number().int().min(1).max(65535).parse(process.env.SHOPPING_WEB_PORT ?? 4173);
-  const session = new ShoppingWebSession({ ai: createDeepSeek() });
+  const budget = process.env.SHOPPING_SEARCH_BUDGET ? z.enum(['low', 'regular', 'ample']).parse(process.env.SHOPPING_SEARCH_BUDGET) : null;
+  const deadlineMs = process.env.SHOPPING_SEARCH_DEADLINE_MS
+    ? z.coerce.number().int().min(10_000).max(600_000).parse(process.env.SHOPPING_SEARCH_DEADLINE_MS) : null;
+  const session = new ShoppingWebSession({ ai: createDeepSeek(), budget, deadlineMs });
   const server = createWebApp(session).listen(port, '127.0.0.1', () => console.log(`选物已启动：http://127.0.0.1:${port}`));
   for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
     server.close();
