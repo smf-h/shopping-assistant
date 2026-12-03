@@ -178,7 +178,10 @@ function comparisonTable(dimensions, products) {
     const label = element('th', '', row.label);
     label.scope = 'row';
     line.append(label);
-    for (const value of row.values) line.append(element('td', value == null ? 'unknown' : '', value ?? '未取得'));
+    row.values.forEach((value, index) => {
+      const missing = products[index].evidence === 'card' ? '未读取详情' : '未取得';
+      line.append(element('td', value == null ? 'unknown' : '', value ?? missing));
+    });
   }
   wrap.append(table);
   section.append(wrap);
@@ -187,7 +190,8 @@ function comparisonTable(dimensions, products) {
 
 function statsLine(view) {
   const stats = view.stats;
-  const line = `已浏览 ${stats.cards} 张商品卡，核对 ${stats.details} 件详情，找到 ${stats.eligible} 件符合要求。`;
+  const cardNote = stats.cardOnly ? `，${stats.cardOnly} 件仅核对列表` : '';
+  const line = `已浏览 ${stats.cards} 张商品卡，核对 ${stats.details} 件详情，详情确认 ${stats.eligible} 件符合硬条件与价格范围${cardNote}。`;
   return view.stopText ? `${line} ${view.stopText}` : line;
 }
 

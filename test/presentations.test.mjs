@@ -102,3 +102,19 @@ test('对比里出现未知引用时整体拒绝，不保留半张表', () => {
   assert.deepEqual(result.dimensions, []);
   assert.equal(result.rejectedRefs.length, 1);
 });
+
+test('对比字段只回填同名证据，Apple 详情可按完整链接展示', () => {
+  const registry = new ProductRegistry();
+  const apple = 'https://www.apple.com.cn/apple-vision-pro/specs/';
+  registry.addDetail({ ...detail(apple), platform: 'apple', specifications: [{ name: '净重', value: '600g' }] });
+  registry.addDetail({ ...detail(shopA), specifications: [
+    { name: '包装重量', value: '1300g' },
+    { name: '内存容量 ×', value: '16GB' },
+  ] });
+  const result = presentComparison(registry, {
+    entries: [{ productId: apple }, { productId: shopA }],
+    dimensions: ['重量', '内存容量'],
+  });
+  assert.equal(result.entries[0].sku, 'apple-vision-pro');
+  assert.deepEqual(result.dimensions.map(item => item.values), [[null, null], [null, '16GB']]);
+});

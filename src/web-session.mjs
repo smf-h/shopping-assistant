@@ -1,7 +1,7 @@
 import { ShoppingAgentTools } from './agent-tools.mjs';
 import {
   classifyCards, compareProducts, demoMessages, demoView, explicitBudget, explicitPriceRange,
-  fallbackPicks, productFromCard, productFromDetail, rankCandidates, statsText, summarizeCandidates,
+  fallbackPicks, needsDetailComparison, productFromCard, productFromDetail, rankCandidates, statsText, summarizeCandidates,
   validateTriagePicks, questionFor,
 } from './web-products.mjs';
 import { resolveProductUrl } from './sources.mjs';
@@ -194,7 +194,7 @@ export class ShoppingWebSession {
       searches: carried, searchCount: 0, pages: {},
       queue: [], pendingRequest: null,
       triageDone: false, picks: [], triagedUrls: [],
-      detailsRead: 0, batches: 0, countedBatches: 0, zeroNewBatches: 0, qualified: new Set(),
+      detailsRead: 0, detailsReceived: 0, batches: 0, countedBatches: 0, zeroNewBatches: 0, qualified: new Set(),
       notices: [], failure: null, stopReason: null,
       cachedSearch: followUp && this.lastCachedSearch,
       startedAt: this.now(), batch: null, pendingKind: null,
@@ -202,7 +202,18 @@ export class ShoppingWebSession {
   }
 
   deadlineReached(task) {
-    return this.now() - task.startedAt >= task.budget.deadlineMs;
+    return this.remainingMs(task) <= 0;
+  }
+
+  remainingMs(task) {
+    return task.budget.deadlineMs - (this.now() - task.startedAt);
+  }
+
+  browserTimeout(task, maximum) {
+    const remaining = this.remainingMs(task);
+    if (remaining >= 1000) return Math.min(maximum, remaining);
+    task.stopReason ||= 'deadline';
+    return null;
   }
 
   scheduleInitial(task) {
@@ -249,7 +260,8 @@ export class ShoppingWebSession {
       signal.throwIfAborted();
       if (task.failure) return;
       if (task.searchCount >= task.budget.maxSearches) return;
-      if (this.deadlineReached(task)) { task.stopReason ||= 'deadline'; return; }
+      const timeoutMs = resumed ? null : this.browserTimeout(task, 25_000);
+      if (!resumed && timeoutMs === null) return;
       let request;
       if (resumed) {
         request = task.pendingRequest;
@@ -267,7 +279,7 @@ export class ShoppingWebSession {
           query: request.query, page: request.page, limit: task.budget.limit, sort: request.sort, platform: 'suning',
           ...(request.minPrice == null ? {} : { minPrice: request.minPrice }),
           ...(request.maxPrice == null ? {} : { maxPrice: request.maxPrice }),
-          excludeProductUrls: [...task.seen].slice(-300), timeoutMs: 25000,
+          excludeProductUrls: [...task.seen].slice(-300), timeoutMs,
         }, { signal });
       } catch (error) {
         if (signal.aborted || (!task.cards.length && !task.products.length)) throw error;
@@ -276,6 +288,7 @@ export class ShoppingWebSession {
         return;
       }
       resumed = null;
+      if (signal.aborted && isPending(search)) await this.tools.closeSession({ sessionId: search.sessionId });
       signal.throwIfAborted();
       if (isPending(search)) {
         task.pendingRequest = request;
@@ -327,30 +340,23 @@ export class ShoppingWebSession {
   nextPicks(task) {
     const remaining = task.budget.maxDetails - task.detailsRead;
     if (remaining <= 0) return [];
-    // 没有硬条件时，B 桶只读 1 件复核，其余按卡片证据展示。
-    if (!task.plan.requirements.length && task.products.length) return [];
-    const size = Math.min(BATCH_SIZE, remaining);
+    const compareDetails = needsDetailComparison(task.plan);
+    // 只要求品类和价格时，读一件详情复核，列表候选单独标记。
+    if (!compareDetails && task.products.length) return [];
+    const size = Math.min(compareDetails ? BATCH_SIZE : 1, remaining);
     if (task.directUrl && !task.readUrls.has(task.directUrl)) {
       return [{ url: task.directUrl, question: questionFor({ title: task.plan.query }, task.plan), why: '用户指定商品' }];
     }
-    if (task.picks.length) {
-      const picks = [];
-      while (task.picks.length && picks.length < size) {
-        const pick = task.picks.shift();
-        if (task.readUrls.has(pick.url)) continue;
-        picks.push(pick);
-      }
-      if (picks.length) return picks;
-    }
-    const unread = this.unreadCards(task);
-    if (!unread.length) return [];
+    const picks = task.picks.filter(pick => !task.readUrls.has(pick.url)).slice(0, size);
+    if (picks.length === size) return picks;
+    const selected = new Set(picks.map(pick => pick.url));
+    const unread = this.unreadCards(task).filter(card => !selected.has(card.url));
     const classified = classifyCards(task.plan, unread);
     const pool = [...classified.b, ...classified.c];
-    if (!pool.length) return [];
-    const limit = task.plan.requirements.length ? size : 1;
     const gaps = this.unresolvedGaps(task);
-    return rankCandidates(pool, task.plan, { limit, gaps })
+    const extra = rankCandidates(pool, task.plan, { limit: size - picks.length, gaps })
       .map((card, index) => ({ url: card.url, question: questionFor(card, task.plan, index), why: '按证据缺口补详情' }));
+    return [...picks, ...extra];
   }
 
   async triageStep(task, signal) {
@@ -362,24 +368,33 @@ export class ShoppingWebSession {
       { limit: task.budget.windowSize, gaps: this.unresolvedGaps(task) });
     if (!window.length) return;
     task.triagedUrls = window.map(card => card.url);
+    const batchSize = needsDetailComparison(task.plan) ? BATCH_SIZE : 1;
     if (!this.ai?.triage) {
-      task.picks = fallbackPicks(window, task.plan, task.plan.requirements.length ? BATCH_SIZE : 1);
+      task.picks = fallbackPicks(window, task.plan, batchSize);
       return;
     }
+    const remaining = this.remainingMs(task);
+    if (remaining <= 0) return;
+    const timeLimit = AbortSignal.timeout(remaining);
     try {
-      const result = await this.ai.triage({ request: task.request, concern: task.plan, candidates: summarizeCandidates(window) }, signal);
+      const result = await this.ai.triage({ request: task.request, concern: task.plan, candidates: summarizeCandidates(window) },
+        AbortSignal.any([signal, timeLimit]));
       signal.throwIfAborted();
       const picks = validateTriagePicks(result.picks, window);
       if (picks.length) {
-        task.picks = task.plan.requirements.length ? picks : picks.slice(0, 1);
+        task.picks = picks;
       } else {
         task.notices.push('模型粗选没有给出可用的候选引用，已按规则顺序继续。');
-        task.picks = fallbackPicks(window, task.plan, task.plan.requirements.length ? BATCH_SIZE : 1);
+        task.picks = fallbackPicks(window, task.plan, batchSize);
       }
     } catch (error) {
       if (signal.aborted) throw signal.reason ?? error;
+      if (timeLimit.aborted) {
+        task.stopReason ||= 'deadline';
+        return;
+      }
       task.notices.push('模型粗选失败，已按规则顺序继续。');
-      task.picks = fallbackPicks(window, task.plan, task.plan.requirements.length ? BATCH_SIZE : 1);
+      task.picks = fallbackPicks(window, task.plan, batchSize);
     }
   }
 
@@ -388,11 +403,13 @@ export class ShoppingWebSession {
     task.batch = batch;
     let pendingResult = resumed;
     while (batch.cursor < batch.picks.length) {
+      const timeoutMs = pendingResult ? null : this.browserTimeout(task, 25_000);
+      if (!pendingResult && timeoutMs === null) return 'deadline';
       const pick = batch.picks[batch.cursor];
       this.update({ notice: `正在读取商品详情 ${task.detailsRead + 1} / ${task.budget.maxDetails}…` });
       let result;
       try {
-        result = pendingResult ?? await this.tools.getProductDetail({ url: pick.url, timeoutMs: 25000 }, { signal });
+        result = pendingResult ?? await this.tools.getProductDetail({ url: pick.url, timeoutMs }, { signal });
       } catch (error) {
         if (signal.aborted || (!task.products.length && !task.cards.length)) throw error;
         task.failure = { status: 'error', message: `后续详情未读完：${error.message}` };
@@ -400,6 +417,7 @@ export class ShoppingWebSession {
         return 'failed';
       }
       pendingResult = null;
+      if (signal.aborted && isPending(result)) await this.tools.closeSession({ sessionId: result.sessionId });
       signal.throwIfAborted();
       if (isPending(result)) {
         this.waitForBrowser(task, result, 'detail');
@@ -414,6 +432,7 @@ export class ShoppingWebSession {
         product.why = pick.why ?? '';
         product.evidence = 'detail';
         task.products.push(product);
+        task.detailsReceived += 1;
         task.productsByUrl.set(product.url, product);
         task.seen.add(product.url);
       } else {
@@ -433,9 +452,13 @@ export class ShoppingWebSession {
   async detailPhase(task, signal, resumed = null) {
     for (;;) {
       signal.throwIfAborted();
-      if (this.deadlineReached(task)) {
-        task.stopReason ||= 'deadline';
-        return this.evaluateAndAct(task, signal);
+      if (!resumed && (this.deadlineReached(task) || task.stopReason === 'deadline')) return this.evaluateAndAct(task, signal);
+      if (task.failure) {
+        if (task.products.length) return this.evaluateAndAct(task, signal);
+        const { b, c } = classifyCards(task.plan, task.cards);
+        const candidates = [...b, ...c].slice(0, 3).map(card => productFromCard(card, { cached: task.cachedSearch }));
+        const view = candidates.length ? this.fallbackView(task, '来源受限，以下商品只核对了列表，详情和选购条件待核实。', candidates) : null;
+        return this.publish(task, view);
       }
       if (!task.triageDone && this.unreadCards(task).length) {
         await this.triageStep(task, signal);
@@ -448,6 +471,7 @@ export class ShoppingWebSession {
       const read = await this.readDetailBatch(task, picks, signal, resumed);
       resumed = null;
       if (this.pending) return 'pending';
+      if (read === 'deadline') continue;
       if (read === 'failed') {
         if (!task.products.length) return this.evaluateAndAct(task, signal);
         task.stopReason ||= 'source';
@@ -459,11 +483,16 @@ export class ShoppingWebSession {
   }
 
   async evaluateAndAct(task, signal) {
+    if (this.deadlineReached(task) || task.stopReason === 'deadline') {
+      task.stopReason ||= 'deadline';
+      return this.publish(task, task.products.length ? this.fallbackView(task, '已达到执行时限，以下是已读取的商品资料。') : null);
+    }
     const remainingSearches = task.direct ? 0 : Math.max(0, task.budget.maxSearches - task.searchCount);
     const remainingDetails = Math.max(0, task.budget.maxDetails - task.detailsRead);
     this.update({ notice: task.products.length
       ? `已取得 ${task.products.length} 件商品资料，正在判断下一步…`
       : task.cards.length ? `已取得 ${task.cards.length} 张候选卡片，正在判断下一步…` : '本批未取得商品资料，正在判断是否需要调整搜索…' });
+    const timeLimit = AbortSignal.timeout(this.remainingMs(task));
     const assessment = await this.ai.compare({
       concern: task.plan, latestRequest: task.request,
       remainingSearches, remainingDetails,
@@ -474,10 +503,25 @@ export class ShoppingWebSession {
         shopName: product.shopName ?? null, evidence: product.evidence,
         question: product.question ?? null, specifications: product.specifications,
       })),
-    }, signal);
+    }, AbortSignal.any([signal, timeLimit])).catch(error => {
+      if (signal.aborted) throw error;
+      if (timeLimit.aborted) {
+        task.stopReason ||= 'deadline';
+        return null;
+      }
+      // 模型判断失败不丢弃已读证据：保留资料与真实原因。
+      task.notices.push(`模型判断失败：${error.message}`);
+      task.stopReason ||= 'model';
+      return null;
+    });
     signal.throwIfAborted();
+    if (!assessment) {
+      const explanation = task.stopReason === 'deadline' ? '已达到执行时限' : '模型判断失败';
+      return this.publish(task, task.products.length
+        ? this.fallbackView(task, `${explanation}，以下是已读取的商品资料。`) : null);
+    }
     let cardProducts = [];
-    if (task.products.length && !task.plan.requirements.length) {
+    if (task.products.length && !needsDetailComparison(task.plan)) {
       const classified = classifyCards(task.plan, this.unreadCards(task));
       cardProducts = classified.b.map(card => productFromCard(card, { cached: task.cachedSearch })).slice(0, 6);
     }
@@ -492,17 +536,19 @@ export class ShoppingWebSession {
         product.match = match.match;
         product.checks = match.checks;
       }
-      const fresh = task.batches > task.countedBatches;
-      if (fresh) {
+      const confirmed = view.matches.filter(match => match.match === 'eligible' && match.evidence === 'detail');
+      if (task.batches > task.countedBatches) {
         task.countedBatches = task.batches;
-        const added = (view.matches ?? []).filter(match => match.match === 'eligible' && !task.qualified.has(match.id));
-        for (const match of added) task.qualified.add(match.id);
-        task.zeroNewBatches = added.length ? 0 : task.zeroNewBatches + 1;
+        const added = confirmed.some(match => !task.qualified.has(match.id));
+        task.zeroNewBatches = added ? 0 : task.zeroNewBatches + 1;
       }
+      task.qualified = new Set(confirmed.map(match => match.id));
     }
     const qualified = task.qualified.size;
+    const listed = view?.products.filter(product => product.evidence === 'card').length ?? 0;
     if (!task.stopReason) {
       if (qualified >= task.budget.targetQualified) task.stopReason = 'target';
+      else if (qualified + listed >= task.budget.targetQualified) task.stopReason = 'listing_target';
       else if (task.zeroNewBatches >= 2) task.stopReason = 'zero_new';
       else if (remainingSearches === 0 && remainingDetails === 0) task.stopReason = 'budget';
     }
@@ -524,6 +570,7 @@ export class ShoppingWebSession {
       if (remainingDetails > 0 && this.nextPicks(task).length) return 'detail';
       task.notices.push('详情额度或未读候选已用完，以下按已核实的资料整理。');
     }
+    if (task.plan.requirements.length && remainingDetails > 0 && this.nextPicks(task).length) return 'detail';
     await this.enrichFinalists(task, view, signal);
     task.stopReason ||= 'model';
     return this.publish(task, view);
@@ -531,27 +578,36 @@ export class ShoppingWebSession {
 
   /** 入围款评论取样与逐规格核对：只补充证据，不改变合格判定。 */
   async enrichFinalists(task, view, signal) {
-    if (task.enriched || !view?.products?.length) return;
+    if (task.failure || task.enriched || !view?.products?.length) return;
     task.enriched = true;
     // 补充证据不能突破整轮执行时限。
     if (this.deadlineReached(task)) return;
     const finalists = view.products.filter(product => product.evidence === 'detail');
     if (typeof this.tools.getProductReviews === 'function') {
       for (const product of finalists.slice(0, task.budget.maxReviews ?? 0)) {
+        const timeoutMs = this.browserTimeout(task, 20_000);
+        if (timeoutMs === null) return;
         this.update({ notice: `正在取样 ${product.name} 的评论…` });
         let result;
         try {
           result = await this.tools.getProductReviews({ url: product.url, page: 1, limit: 10,
-            scope: 'current_product', timeoutMs: 20000 }, { signal });
+            scope: 'current_product', timeoutMs }, { signal });
         } catch (error) {
           if (signal.aborted) throw error;
           task.notices.push(`${product.name} 的评论未取得：${error.message}`);
           continue;
         }
-        signal.throwIfAborted();
         if (isPending(result)) {
+          await this.tools.closeSession({ sessionId: result.sessionId });
+          signal.throwIfAborted();
           task.notices.push(`${product.name} 的评论需要人工登录，本轮跳过。`);
           continue;
+        }
+        signal.throwIfAborted();
+        if (result.status === 'blocked') {
+          task.failure = result;
+          task.stopReason = 'source';
+          return;
         }
         if (!isSuccess(result)) {
           task.notices.push(`${product.name} 的评论未取得${result.message ? `：${result.message}` : '。'}`);
@@ -568,17 +624,25 @@ export class ShoppingWebSession {
       const ambiguous = finalists.filter(product => product.price.kind !== 'exact')
         .slice(0, task.budget.maxVariants ?? 0);
       for (const product of ambiguous) {
+        const timeoutMs = this.browserTimeout(task, 20_000);
+        if (timeoutMs === null) return;
         this.update({ notice: `正在核对 ${product.name} 的逐规格价格与可售状态…` });
         let result;
         try {
-          result = await this.tools.getProductVariants({ url: product.url, limit: 10, timeoutMs: 20000 }, { signal });
+          result = await this.tools.getProductVariants({ url: product.url, limit: 10, timeoutMs }, { signal });
         } catch (error) {
           if (signal.aborted) throw error;
           task.notices.push(`${product.name} 的逐规格信息未取得：${error.message}`);
           continue;
         }
+        if (isPending(result)) await this.tools.closeSession({ sessionId: result.sessionId });
         signal.throwIfAborted();
-        if (isPending(result) || !isSuccess(result)) {
+        if (result.status === 'blocked') {
+          task.failure = result;
+          task.stopReason = 'source';
+          return;
+        }
+        if (!isSuccess(result)) {
           task.notices.push(`${product.name} 的逐规格信息未取得。`);
           continue;
         }
@@ -594,11 +658,10 @@ export class ShoppingWebSession {
   }
 
 
-  fallbackView(task) {
-    const products = task.products.slice(0, 3);
+  fallbackView(task, recommendation = '详情读取中断，以下是已取得的商品资料。', products = task.products.slice(0, 3)) {
     return { title: task.plan.query || '选购结果', products, dimensions: [],
-      recommendation: '详情读取中断，以下是已取得的商品资料。',
-      note: '来源受限或读取中断，覆盖范围以实际取到的商品为准。',
+      recommendation,
+      note: '来源受限、读取中断或判断失败，覆盖范围以实际取到的商品为准。',
       cached: products.some(product => product.cached) };
   }
 
@@ -621,8 +684,9 @@ export class ShoppingWebSession {
 
   publish(task, view, question = null, options = []) {
     const stats = {
-      cards: task.cards.length, details: task.detailsRead, searches: task.searchCount,
+      cards: task.cards.length, details: task.detailsReceived, searches: task.searchCount,
       eligible: task.qualified.size, selected: view?.products?.length ?? 0,
+      cardOnly: view?.products.filter(product => product.evidence === 'card').length ?? 0,
       reviews: task.reviewsRead ?? 0,
       stopReason: question ? 'clarify' : task.stopReason ?? 'model',
     };
@@ -676,6 +740,7 @@ export class ShoppingWebSession {
     this.pending = null;
     this.run('正在继续读取苏宁商品…', async signal => {
       const continued = await this.tools.resumeProductDetail({ sessionId: result.sessionId }, { signal });
+      if (signal.aborted && isPending(continued)) await this.tools.closeSession({ sessionId: continued.sessionId });
       signal.throwIfAborted();
       await this.collect(task, signal, { kind, result: continued });
     });

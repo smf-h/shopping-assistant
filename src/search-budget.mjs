@@ -105,6 +105,7 @@ export function initialSearchQueue(plan, cursor = {}) {
 /** 达标、零增量、额度、时限四条停止理由的固定文案。 */
 export const STOP_REASONS = {
   target: '已达到目标合格件数。',
+  listing_target: '已达到列表初筛目标，部分商品的详情待核对。',
   zero_new: '连续两批没有新增合格商品，先按已取得的资料整理。',
   budget: '已用完本轮的列表查询或详情额度，以下是已核实的部分。',
   deadline: '本轮已达到执行时限，以下是已核实的部分。',

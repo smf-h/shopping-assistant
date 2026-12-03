@@ -17,7 +17,7 @@ const price = z.object({
 }).strict();
 
 export const PresentedProductSchema = z.object({
-  productId: z.string().min(1), sku: z.string().regex(/^\d+$/), platform: z.string().min(1),
+  productId: z.string().min(1), sku: z.string().min(1), platform: z.string().min(1),
   title: z.string().min(1), price, priceText: nullableText, imageUrl: nullableText,
   productUrl: httpsUrl, shopName: nullableText, commentText: nullableText,
   evidence: z.enum(['card', 'detail']), reason: z.string(),
@@ -100,10 +100,9 @@ function rejectedMessage(refs) {
 
 function dimensionValue(record, label) {
   const specifications = record.specifications ?? [];
-  const exact = specifications.find(fact => fact.name === label);
-  if (exact) return exact.value;
-  const partial = specifications.find(fact => fact.name.includes(label) || label.includes(fact.name));
-  return partial ? partial.value : null;
+  const normalize = name => name.replace(/\s+×$/, '');
+  const values = [...new Set(specifications.filter(fact => normalize(fact.name) === normalize(label)).map(fact => fact.value))];
+  return values.length === 1 ? values[0] : null;
 }
 
 /** 卡片由服务端按引用回填，模型只给商品引用和一句理由。 */

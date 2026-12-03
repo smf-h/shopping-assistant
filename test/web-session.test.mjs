@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { budgetState, compareProducts } from '../src/web-products.mjs';
+import { budgetState, compareProducts, explicitBudget, explicitPriceRange } from '../src/web-products.mjs';
 import { ShoppingWebSession } from '../src/web-session.mjs';
 
 const url = 'https://product.suning.com/0000000000/12439901869.html';
@@ -72,6 +72,64 @@ test('双边价格：低于下限与超过上限都不进入主结果，起价�
   assert.equal(budgetState(product('start', { kind: 'starting_at', amount: null, min: 89, max: null }), { minPrice: 80, maxPrice: 100 }), 'unknown');
 });
 
+test('明确游戏用途的候选要核对多件详情，列表卡不算已核实', async () => {
+  const cards = [1, 2, 3].map(id => card(id, { title: `游戏本 ${id}`, price: 6599 }));
+  const session = new ShoppingWebSession({ ai: {
+    plan: async () => ({ ...plan, query: '游戏本', maxPrice: 8000, requirements: [], preferences: ['能打 GTA 6'] }),
+    triage: async ({ candidates }) => ({
+      picks: candidates.map(({ ref }) => ({ ref, question: '显卡型号是什么', why: '游戏用途' })),
+    }),
+    compare: async ({ products, concern }) => ({
+      ...review({ products, concern }),
+      rows: [{ label: '内存容量', refs: products.map(() => null) }],
+    }),
+  }, tools: {
+    listSources: () => ({ sources: [{ id: 'suning', search: true }] }),
+    searchProducts: async () => ({ status: 'ok', data: { products: cards, pagination: { hasNextPage: false } } }),
+    getProductDetail: async ({ url: target }) => ({
+      status: 'ok', data: {
+        ...detailFor(target.match(/(\d+)\.html$/)[1], { title: '游戏本', price: 6599 }),
+        specifications: [{ name: '内存容量 ×', value: '16GB' }],
+      },
+    }),
+  }, budget: 'regular' });
+  session.message('我想买个游戏本，能打 GTA 6，预算 8000');
+  await session.work.done;
+  const { stats, view } = session.snapshot();
+  assert.equal(stats.details, 3);
+  assert.ok(view.products.every(product => product.evidence === 'detail'));
+  assert.deepEqual(view.dimensions, [{ label: '内存容量', values: ['16GB', '16GB', '16GB'] }]);
+});
+
+test('游戏兼容性没有证据时继续核对，普通硬件参数不算已确认兼容', async () => {
+  const cards = Array.from({ length: 7 }, (_, id) => card(id + 1, { title: `游戏本 ${id + 1}`, price: 6599 }));
+  const read = [];
+  const session = new ShoppingWebSession({ ai: {
+    plan: async () => ({ ...plan, query: '游戏本', maxPrice: 8000, requirements: ['能运行 GTA 6'] }),
+    triage: async ({ candidates }) => ({
+      picks: candidates.map(({ ref }) => ({ ref, question: '是否有该游戏的兼容性证据', why: '硬条件' })),
+    }),
+    compare: async observation => review(observation),
+  }, tools: {
+    listSources: () => ({ sources: [{ id: 'suning', search: true }] }),
+    searchProducts: async () => ({ status: 'ok', data: { products: cards, pagination: { hasNextPage: false } } }),
+    getProductDetail: async ({ url: target }) => {
+      read.push(target);
+      return { status: 'ok', data: {
+        ...detailFor(target.match(/(\d+)\.html$/)[1], { title: '游戏本', price: 6599 }),
+        specifications: [{ name: '显卡型号', value: 'RTX3050' }],
+      } };
+    },
+  }, budget: 'regular' });
+  session.message('我想买个游戏本，能打 GTA 6，预算 8000');
+  await session.work.done;
+  const { stats, view } = session.snapshot();
+  assert.deepEqual(read, cards.slice(0, 6).map(candidate => candidate.productUrl));
+  assert.equal(stats.eligible, 0);
+  assert.equal(stats.stopReason, 'zero_new');
+  assert.match(view.recommendation, /仍待核实：能运行 GTA 6/);
+});
+
 test('常规预算按 2 词 × 2 页取列表，跨词去重，B 桶只读一件详情', async () => {
   const searches = [];
   const details = [];
@@ -121,8 +179,10 @@ test('常规预算按 2 词 × 2 页取列表，跨词去重，B 桶只读一件
   assert.equal(session.snapshot().stats.cards, 90, '第二词第一页与第一词重复，去重后 90 张');
   assert.equal(details.length, 1, 'B 桶只读一件详情复核');
   assert.equal(triageCalls.length, 1, '粗选每轮只调一次');
-  assert.equal(session.snapshot().stats.stopReason, 'target');
+  assert.equal(session.snapshot().stats.stopReason, 'listing_target');
   assert.equal(session.snapshot().view.products.length, 3);
+  assert.equal(session.snapshot().stats.eligible, 1, '其余符合品类与预算的列表卡单独计数');
+  assert.equal(session.snapshot().stats.cardOnly, 2);
   assert.match(session.snapshot().notice, /已浏览 90 张商品卡，核对 1 件详情/);
   await session.close();
 });
@@ -166,6 +226,14 @@ test('C 桶每批 3 件串行读详情，连续两批零增量后停止', async 
   await session.close();
 });
 
+test('预算措辞与双边价格范围都能被识别', () => {
+  assert.equal(explicitBudget('预算还是 100 元'), 100);
+  assert.equal(explicitBudget('预算改到 80 元'), 80);
+  assert.equal(explicitBudget('预算不超过 150 元'), 150);
+  assert.deepEqual(explicitPriceRange('80 到 100 元'), { minPrice: 80, maxPrice: 100 });
+  assert.equal(explicitPriceRange('100 元以内'), null);
+});
+
 test('模型粗选返回非法引用时按规则顺序继续，不阻塞详情读取', async () => {
   const details = [];
   const session = new ShoppingWebSession({ ai: {
@@ -189,6 +257,29 @@ test('模型粗选返回非法引用时按规则顺序继续，不阻塞详情�
   assert.equal(session.snapshot().status, 'done');
   assert.equal(details.length, 1);
   assert.match(session.snapshot().notice, /规则顺序/);
+  await session.close();
+});
+
+test('模型判断失败时保留已读详情并给出可定位原因', async () => {
+  const session = new ShoppingWebSession({ ai: {
+    plan: async () => ({ ...keywordPlan }),
+    triage: async ({ candidates }) => ({ picks: [{ ref: candidates[0].ref, question: '是否适合', why: '首件' }] }),
+    compare: async () => { throw new Error('DeepSeek 返回的结构有误（answers.0.ref: 需要字符串）'); },
+  }, tools: {
+    listSources: () => ({ sources: [{ id: 'suning', search: true }] }),
+    searchProducts: async args => ({ status: 'ok', data: {
+      products: [card(11000 + args.page)], pagination: { page: args.page, hasNextPage: args.page < 2, nextPage: args.page + 1 },
+    } }),
+    getProductDetail: async ({ url: target }) => ({ status: 'ok', data: detailFor(target.match(/(\d+)\.html$/)[1]) }),
+    close: async () => {},
+  }, budget: 'regular' });
+  session.message('100 元以内买电热水壶');
+  await session.work.done;
+  assert.equal(session.snapshot().status, 'done');
+  assert.equal(session.snapshot().view.products.length, 1);
+  assert.match(session.snapshot().notice, /模型判断失败/);
+  assert.match(session.snapshot().notice, /answers\.0\.ref/);
+  assert.equal(session.snapshot().stats.details, 1);
   await session.close();
 });
 
@@ -439,4 +530,59 @@ test('整轮时限到达时停止取数并交付已取得的部分', async () =>
   assert.equal(session.snapshot().stats.stopReason, 'deadline');
   assert.match(session.snapshot().notice, /执行时限/);
   await session.close();
+});
+
+test('详情第一件结束后已超过时限时，不继续读同一批的商品', async () => {
+  let now = 0;
+  const details = [];
+  const session = new ShoppingWebSession({ ai: {
+    plan: async () => plan,
+    compare: async () => { assert.fail('到达时限后不应再调用模型'); },
+  }, tools: {
+    listSources: () => ({ sources: [{ id: 'suning', search: true }] }),
+    searchProducts: async () => ({ status: 'ok', data: { products: [card(1), card(2), card(3)] } }),
+    getProductDetail: async ({ url: target, timeoutMs }) => {
+      details.push(timeoutMs);
+      now = 1600;
+      return { status: 'ok', data: detailFor(target.split('/').at(-1).split('.')[0]) };
+    },
+  }, budget: { tier: 'regular', deadlineMs: 1500 }, now: () => now });
+  session.message('找双层电热水壶');
+  await session.work.done;
+  assert.deepEqual(details, [1500]);
+  assert.equal(session.snapshot().view.products.length, 1);
+  assert.equal(session.snapshot().stats.stopReason, 'deadline');
+});
+
+test('搜索受限后停止访问苏宁，可选评论需要验证时释放会话', async () => {
+  const calls = [];
+  let blocked = true;
+  const session = new ShoppingWebSession({ ai: {
+    plan: async () => plan,
+    compare: async observation => review(observation),
+  }, tools: {
+    listSources: () => ({ sources: [{ id: 'suning', search: true }] }),
+    searchProducts: async ({ page }) => {
+      calls.push(`search ${page}`);
+      if (blocked && page === 2) return { status: 'blocked', message: '苏宁限制访问。' };
+      return { status: 'ok', data: { products: [card(1)], pagination: { hasNextPage: blocked, nextPage: 2 } } };
+    },
+    getProductDetail: async () => { calls.push('detail'); return { status: 'ok', data: detailFor(1) }; },
+    getProductReviews: async () => {
+      calls.push('review');
+      return { status: 'needs_login_or_verification', sessionId: 'review-session' };
+    },
+    closeSession: async ({ sessionId }) => { calls.push(`close ${sessionId}`); },
+  }, budget: 'regular' });
+  session.message('找双层电热水壶');
+  await session.work.done;
+  assert.deepEqual(calls, ['search 1', 'search 2']);
+  assert.equal(session.snapshot().stats.stopReason, 'source');
+  assert.equal(session.snapshot().stats.eligible, 0);
+  assert.equal(session.snapshot().view.products[0].evidence, 'card');
+  blocked = false;
+  session.message('再找双层电热水壶');
+  await session.work.done;
+  assert.deepEqual(calls.slice(2), ['search 1', 'detail', 'review', 'close review-session']);
+  assert.equal(session.status, 'done');
 });

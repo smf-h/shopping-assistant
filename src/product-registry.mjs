@@ -53,7 +53,9 @@ export class ProductRegistry {
       const [oldestUrl] = this.records.keys();
       const oldest = this.records.get(oldestUrl);
       this.records.delete(oldestUrl);
-      this.bySku.set(oldest.sku, (this.bySku.get(oldest.sku) ?? []).filter(url => url !== oldestUrl));
+      const remaining = this.bySku.get(oldest.sku).filter(url => url !== oldestUrl);
+      if (remaining.length) this.bySku.set(oldest.sku, remaining);
+      else this.bySku.delete(oldest.sku);
     }
     return record;
   }

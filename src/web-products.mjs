@@ -11,7 +11,7 @@ const [mouse, kettle, kettleVariants] = await Promise.all([
 const otherKettle = kettleVariants.variants.find(item => item.productId === '11682342043');
 
 const ACCESSORY_TERMS = ['配件', '替换', '备用', '保护套', '保护壳', '收纳包', '收纳盒', '贴膜', '滤芯',
-  '底座', '壶盖', '杯盖', '盖子', '手柄', '电源线', '充电线', '数据线', '转接', '支架', '挂绳', '防尘塞', '赠品'];
+  '底座', '壶盖', '杯盖', '盖子', '手柄', '电源线', '充电线', '数据线', '转接', '支架', '散热器', '挂绳', '防尘塞', '赠品'];
 
 function validImage(value) {
   if (typeof value !== 'string' || !value) return null;
@@ -89,7 +89,7 @@ export function budgetRangeText(plan) {
 }
 
 export function explicitBudget(message) {
-  const match = message.match(/预算\s*(?:改(?:成|为|到)?|降(?:到|为)?|提高到|上限(?:为)?|是|在|控制在|不超过|最多)?\s*[：:¥￥]?\s*(\d+(?:\.\d{1,2})?)(?![\d.]|[,，]\d|\s*[-–~～至到]\s*\d)|(?<![\d.,，])(\d+(?:\.\d{1,2})?)\s*(?:元|块钱)(?:以内|以下|之内)/);
+  const match = message.match(/预算\s*(?:还?是|仍是|仍然|保持(?:在|为)?|改(?:成|为|到)?|降(?:到|为)?|提高到|上限(?:为)?|在|控制在|不超过|最多)?\s*[：:¥￥]?\s*(\d+(?:\.\d{1,2})?)(?![\d.]|[,，]\d|\s*[-–~～至到]\s*\d)|(?<![\d.,，])(\d+(?:\.\d{1,2})?)\s*(?:元|块钱)(?:以内|以下|之内)/);
   if (!match) return null;
   const amount = Number(match[1] ?? match[2]);
   return amount > 0 && amount <= 100_000_000 ? amount : null;
@@ -150,10 +150,14 @@ function brandOf(title) {
   return String(title ?? '').match(/^[A-Za-z\u4e00-\u9fa5]{2,6}/)?.[0] ?? String(title ?? '').slice(0, 2);
 }
 
+export function needsDetailComparison(plan) {
+  return Boolean(plan.requirements?.length || plan.preferences?.length);
+}
+
 /** A 确定淘汰 / B 卡片即足够 / C 待详情确认。只做能由卡片证明的排除。 */
 export function classifyCards(plan, cards) {
   const query = queryText(plan);
-  const noHard = (plan.requirements?.length ?? 0) === 0;
+  const allowCard = !needsDetailComparison(plan);
   const buckets = new Map();
   const result = { a: [], b: [], c: [], buckets };
   for (const card of cards) {
@@ -165,7 +169,8 @@ export function classifyCards(plan, cards) {
     if (budget === 'under') reasons.push('精确展示价低于价格下限');
     let bucket;
     if (reasons.length) bucket = 'A';
-    else if (noHard && budget === 'fits' && card.priceStatus === 'displayed' && categoryMatches(card.title, query)) bucket = 'B';
+    else if (allowCard && budget === 'fits' && card.priceStatus === 'displayed'
+      && String(card.title ?? '').toLowerCase().includes(query.toLowerCase())) bucket = 'B';
     else bucket = 'C';
     buckets.set(product.url, { bucket, reasons, product });
     result[bucket.toLowerCase()].push(card);
@@ -275,6 +280,16 @@ function referencedFact(product, name) {
   return matches[0];
 }
 
+function comparisonLabel(name) {
+  return name.replace(/\s+×$/, '');
+}
+
+function comparisonFact(product, ref, label) {
+  if (ref !== null) return referencedFact(product, ref);
+  const matches = product.specifications.filter(fact => comparisonLabel(fact.name) === comparisonLabel(label));
+  return matches.length && matches.every(fact => fact.value === matches[0].value) ? matches[0] : null;
+}
+
 function normalizedAnswer(answer, product) {
   if (!answer || answer.result === 'unknown') return { result: 'unknown', ref: null };
   const fact = answer.ref === null ? null : referencedFact(product, answer.ref);
@@ -303,7 +318,7 @@ export function matchChoices(plan, products, assessment) {
 }
 
 export function compareProducts(plan, products, assessment, { cachedSearch = false, stats = null, cardProducts = [] } = {}) {
-  if (cardProducts.length && plan.requirements.length) throw new Error('有硬条件时不能用卡片直接充当合格商品。');
+  if (cardProducts.length && needsDetailComparison(plan)) throw new Error('有属性或用途需要核对时，候选必须有详情。');
   const allProducts = [...products, ...cardProducts];
   const augmented = {
     ...assessment,
@@ -319,12 +334,12 @@ export function compareProducts(plan, products, assessment, { cachedSearch = fal
   const labels = new Set();
   const dimensions = [];
   for (const { label, refs } of augmented.rows) {
-    const facts = refs.map((ref, index) => referencedFact(allProducts[index], ref));
-    const names = [...new Set(facts.flatMap(fact => fact ? [fact.name] : []))];
+    const facts = refs.map((ref, index) => comparisonFact(allProducts[index], ref, label));
+    const names = [...new Set(facts.flatMap(fact => fact ? [comparisonLabel(fact.name)] : []))];
     for (const name of names.length ? names : [label]) {
       if (labels.has(name)) continue;
       labels.add(name);
-      dimensions.push({ label: name, values: facts.map(fact => fact?.name === name ? fact.value : null) });
+      dimensions.push({ label: name, values: facts.map(fact => fact && comparisonLabel(fact.name) === name ? fact.value : null) });
     }
   }
   const eligible = choices.filter(choice => choice.match === 'eligible');
@@ -350,7 +365,13 @@ export function compareProducts(plan, products, assessment, { cachedSearch = fal
   } else {
     lines.push('这批候选中暂没有能确认满足全部要求的商品。');
   }
-  if (waiting.length) lines.push(`${waiting.join('、')}仍有关键条件或预算待核实。`);
+  if (waiting.length) {
+    const unknownRequirements = plan.requirements.filter((_requirement, index) =>
+      unverified.some(choice => choice.checks[index] === 'unknown'));
+    lines.push(unknownRequirements.length
+      ? `仍待核实：${unknownRequirements.join('、')}。`
+      : `${waiting.join('、')}的价格范围仍待核实。`);
+  }
   if (over.length) lines.push(`${over.join('、')}超过 ${plan.maxPrice} 元预算。`);
   if (under.length) lines.push(`${under.join('、')}低于 ${plan.minPrice} 元价格下限。`);
   const cardOnly = displayed.filter(choice => choice.product.evidence === 'card');
@@ -371,7 +392,8 @@ export function compareProducts(plan, products, assessment, { cachedSearch = fal
 
 export function statsText(stats) {
   if (!stats) return '';
-  const parts = [`已浏览 ${stats.cards} 张商品卡`, `核对 ${stats.details} 件详情`, `找到 ${stats.eligible} 件符合要求`];
+  const parts = [`已浏览 ${stats.cards} 张商品卡`, `核对 ${stats.details} 件详情`, `详情确认 ${stats.eligible} 件符合硬条件与价格范围`];
+  if (stats.cardOnly) parts.push(`${stats.cardOnly} 件仅核对列表`);
   if (stats.reviews) parts.push(`取样评论 ${stats.reviews} 件`);
   if (stats.selected != null) parts.push(`展示 ${stats.selected} 件`);
   return `${parts.join('，')}。`;
