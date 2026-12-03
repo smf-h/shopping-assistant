@@ -4,6 +4,8 @@
 
 在仓库根目录配置 `.env.local` 后运行 `npm run web`，打开 `http://127.0.0.1:4173/`。 [网页版启动与演示](docs/competition-web.md)
 
+选购会话、对话与商品结果保存在本机 `data/session/web-session.json`，关停并重启服务后自动恢复；点击「开始新选购」会删除该记录。浏览器里等待人工操作的任务只属于原进程，重启后不能恢复，页面会明确标记中断。记录默认路径可用 `SHOPPING_SESSION_FILE` 覆盖。
+
 **其他 Agent 接手先读：[调研与 Agent 接手报告](docs/agent-data-sources.md)。** 报告包含 API v2（第 2 版工具接口）、状态处理、缓存与浏览器生命周期，以及可直接读取的[搜索样例](docs/examples/suning-search-v3-page-1.json)、[电热水壶详情](docs/examples/suning-detail-v2-kettle.json)和[三商品历史样例](docs/examples/suning-wireless-mouse-3-products.json)，无需依赖聊天上下文或临时目录。
 
 **本次会话的完整方案：[购物助手比赛版：调研总报告与完整交付流程](docs/shopping-assistant-overall-design.md)。** 汇总最终限时范围、最新七工具能力、GitHub 调研、Agent 流程、动态参数、界面、演示与验收；区分已实现工具和待开发产品流程。
@@ -197,6 +199,7 @@ npm run collect:jd -- --query "无线鼠标" --limit 6
 - `src/mcp-server.mjs`：九工具协议、输出校验和退出清理。
 - `src/search-budget.mjs`：查询数、卡片数、详情数与整轮时限的预算分档。
 - `src/product-registry.mjs`、`src/presentations.mjs`：工具会话内的商品引用登记、`present_products`/`present_comparison` 校验与回填。
+- `src/session-store.mjs`：网页选购会话的本机持久化，含原子写入、损坏记录隔离与清理。
 - `src/web-session.mjs`、`src/web-products.mjs`、`web/app.mjs`：网页版查询计划、分桶粗排、三件一批详情、四路决策与结果展示。
 - `src/browser-pool.mjs`、`src/browser.mjs`：浏览器复用、闲置关闭及资料互斥。
 - `src/snapshot-cache.mjs`：带时间和过期标记的快照缓存。

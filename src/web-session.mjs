@@ -27,34 +27,120 @@ function requirementTerms(plan) {
 }
 
 export class ShoppingWebSession {
-  constructor({ ai = null, tools = new ShoppingAgentTools(), budget = null, deadlineMs = null, now = Date.now } = {}) {
+  constructor({ ai = null, tools = new ShoppingAgentTools(), budget = null, deadlineMs = null, now = Date.now, store = null } = {}) {
     this.ai = ai;
     this.tools = tools;
     this.budgetOverride = budget;
     this.deadlineMs = deadlineMs;
     this.now = now;
+    this.store = store;
+    this.ready = !store;
+    this.restored = false;
     this.revision = 0;
-    this.clear();
+    this.resetFields();
+    this.mode = null;
+    this.status = 'idle';
+    this.messages = [];
+    this.view = null;
+    this.notice = null;
+    this.stats = null;
+    this.clarifyOptions = [];
   }
 
   snapshot() {
     return { revision: this.revision, aiReady: Boolean(this.ai), mode: this.mode, status: this.status,
       messages: this.messages, view: this.view, notice: this.notice, stats: this.stats,
-      options: this.clarifyOptions, pending: this.pending ? {
+      options: this.clarifyOptions, persistence: this.persistence(),
+      pending: this.pending ? {
         targetUrl: this.pending.result.targetUrl, expiresAt: this.pending.result.expiresAt, status: this.pending.result.status,
       } : null };
+  }
+
+  persistence() {
+    return this.store ? { enabled: true, restored: this.restored, savedAt: this.store.savedAt,
+      error: this.store.lastError?.message ?? null } : { enabled: false, restored: false, savedAt: null, error: null };
   }
 
   update(patch) {
     Object.assign(this, patch);
     this.revision += 1;
+    this.schedulePersistence();
+  }
+
+  /** 把当前可公开状态和追问所需的私有上下文写入本机记录；浏览器待操作会话不跨进程。 */
+  persistedState() {
+    return {
+      revision: this.revision, mode: this.mode, status: this.status, messages: this.messages,
+      view: this.view, notice: this.notice, stats: this.stats, clarifyOptions: this.clarifyOptions,
+      demoCategory: this.demoCategory ?? null, lastPlan: this.lastPlan,
+      lastProducts: this.lastProducts, lastCards: this.lastCards,
+      lastCursor: this.lastCursor, lastCachedSearch: this.lastCachedSearch,
+      lastSearches: this.lastSearches, lastSeen: this.lastSeen,
+      lastDirect: this.lastDirect, lastStats: this.lastStats,
+    };
+  }
+
+  schedulePersistence() {
+    if (!this.store || !this.ready) return;
+    this.store.schedule(this.persistedState());
+  }
+
+  async flush() {
+    await this.store?.flush();
+  }
+
+  /** 读取上次保存的会话；只恢复业务资料，不复活已退出的浏览器任务。 */
+  async restore() {
+    if (!this.store) return false;
+    this.ready = false;
+    try {
+      const record = await this.store.load();
+      if (!record) return false;
+      this.applyPersisted(record.state);
+      this.restored = true;
+      return true;
+    } catch (error) {
+      this.store.report(error);
+      return false;
+    } finally {
+      this.ready = true;
+    }
+  }
+
+  applyPersisted(state) {
+    this.revision = state.revision;
+    this.mode = state.mode;
+    this.status = state.status;
+    this.messages = state.messages;
+    this.view = state.view;
+    this.notice = state.notice;
+    this.stats = state.stats;
+    this.clarifyOptions = state.clarifyOptions;
+    this.demoCategory = state.demoCategory;
+    this.lastPlan = state.lastPlan;
+    this.lastProducts = state.lastProducts;
+    this.lastCards = state.lastCards;
+    this.lastCursor = state.lastCursor;
+    this.lastCachedSearch = state.lastCachedSearch;
+    this.lastSearches = state.lastSearches;
+    this.lastSeen = state.lastSeen;
+    this.lastDirect = state.lastDirect;
+    this.lastStats = state.lastStats;
+    this.pending = null;
+    this.work = null;
+    this.closingPending = false;
+    if (state.status === 'working' || state.status === 'waiting_browser') {
+      this.status = 'interrupted';
+      this.clarifyOptions = [];
+      this.notice = '上次查询在服务停止时中断。已取得的对话和商品资料已保留；浏览器里的待操作任务已失效，请重新发起查询。';
+    }
   }
 
   addMessage(role, content) {
     this.update({ messages: [...this.messages, { role, content }].slice(-24) });
   }
 
-  clear() {
+  resetFields() {
     this.lastPlan = null;
     this.lastProducts = [];
     this.lastCards = [];
@@ -64,20 +150,32 @@ export class ShoppingWebSession {
     this.lastSeen = [];
     this.lastDirect = false;
     this.lastStats = null;
-    this.stats = null;
-    this.clarifyOptions = [];
+    this.demoCategory = null;
     this.pending = null;
-    this.update({ mode: null, status: 'idle', messages: [], view: null, notice: null });
+    this.work = null;
+    this.closingPending = false;
+  }
+
+  /** 新一轮选购从空状态开始，但先不删除本机记录，避免与紧随其后的保存互相覆盖。 */
+  prepareTurn() {
+    this.resetFields();
+    this.update({ mode: null, status: 'idle', messages: [], view: null, notice: null, stats: null, clarifyOptions: [] });
+  }
+
+  clear() {
+    this.prepareTurn();
+    if (!this.store) return Promise.resolve();
+    return this.store.clear().catch(error => this.store.report(error));
   }
 
   async reset() {
     await this.cancel();
-    this.clear();
+    await this.clear();
   }
 
   demo(category) {
     this.assertAvailable();
-    this.clear();
+    this.prepareTurn();
     const budget = category === 'kettle' ? 85 : 100;
     this.update({ demoCategory: category, mode: 'demo', status: 'done', messages: demoMessages(category),
       view: demoView(category, budget), notice: null });
@@ -766,7 +864,15 @@ export class ShoppingWebSession {
   }
 
   async close() {
+    const interrupted = Boolean(this.work || this.pending);
     try { await this.cancel(); }
-    finally { await this.tools.close(); }
+    finally {
+      if (interrupted) {
+        this.update({ status: 'interrupted', clarifyOptions: [],
+          notice: '服务已停止，本次查询中断。已取得的对话和商品资料已保留；浏览器任务已失效，请重新发起查询。' });
+      }
+      try { await this.flush(); }
+      finally { await this.tools.close(); }
+    }
   }
 }
