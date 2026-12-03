@@ -1,9 +1,14 @@
 import { ShoppingAgentTools } from './agent-tools.mjs';
 import { compareProducts, demoMessages, demoView, explicitBudget, productFromDetail } from './web-products.mjs';
 import { resolveProductUrl } from './sources.mjs';
+import { MAX_CANDIDATES } from './deepseek.mjs';
 
 const isPending = result => Boolean(result.sessionId && ['needs_login_or_verification', 'not_ready', 'wrong_page'].includes(result.status));
 const isSuccess = result => result.status === 'ok' || result.status === 'partial';
+const MAX_SEARCHES = 2;
+const BATCH_SIZE = 3;
+
+function normalizedQuery(query) { return query.trim().replace(/\s+/g, ' '); }
 
 function conflict(message) {
   return Object.assign(new Error(message), { statusCode: 409 });
@@ -37,6 +42,9 @@ export class ShoppingWebSession {
     this.lastPlan = null;
     this.lastProducts = [];
     this.lastCachedSearch = false;
+    this.lastSearches = [];
+    this.lastSeen = [];
+    this.lastDirect = false;
     this.pending = null;
     this.update({ mode: null, status: 'idle', messages: [], view: null, notice: null });
   }
@@ -111,84 +119,159 @@ export class ShoppingWebSession {
       throw new Error('苏宁搜索来源当前未启用。');
     }
     const link = content.match(/https:\/\/product\.suning\.com\/\d+\/\d+\.html/)?.[0];
-    if (plan.action === 'reuse' && this.lastProducts.length && !link) {
-      plan.query ||= this.lastPlan.query;
-      await this.present({ plan, products: this.lastProducts, cachedSearch: this.lastCachedSearch, notices: [] }, signal);
-      return;
-    }
+    const followUp = ['reuse', 'more'].includes(plan.action) && this.lastPlan && !link;
+    if (followUp) plan.query ||= this.lastPlan.query;
     if (!plan.query && !link) throw new Error('本轮未识别到可搜索的商品，请补充商品名称。');
-    this.lastPlan = plan;
-    this.lastProducts = [];
-    this.lastCachedSearch = false;
-    this.update({ view: null });
-    await this.collect({ plan, products: [], cursor: 0, urls: link ? [resolveProductUrl(link).url] : null, notices: [] }, signal);
+    const task = { plan, request: content, products: followUp ? [...this.lastProducts] : [],
+      searches: followUp ? [...this.lastSearches] : [], seen: new Set(followUp ? this.lastSeen : []),
+      cachedSearch: followUp && this.lastCachedSearch, rounds: 0, notices: [],
+      direct: Boolean(link || (followUp && plan.action === 'reuse' && this.lastDirect)), batch: null };
+    if (!followUp) {
+      this.lastPlan = plan;
+      this.lastProducts = [];
+      this.lastCachedSearch = false;
+      this.lastSearches = [];
+      this.lastSeen = [];
+      this.lastDirect = task.direct;
+      this.update({ view: null });
+      if (link) task.batch = { urls: [resolveProductUrl(link).url], cursor: 0 };
+      else if (!this.scheduleSearch(task, plan.query)) throw new Error('本轮未得到有效的苏宁商品关键词。');
+    } else if (plan.action === 'more' || !task.products.length) {
+      if (this.scheduleSearch(task, plan.query)) this.makeRoom(task, this.view);
+    }
+    await this.collect(task, signal);
   }
 
-  async collect(task, signal, resumed = null) {
+  scheduleSearch(task, query) {
+    const term = normalizedQuery(query);
+    if (!term || /https?:\/\//i.test(term)) return false;
+    const previous = task.searches.findLast(search => search.query.toLowerCase() === term.toLowerCase());
+    // 同词优先查看上一页未展开的候选，否则只按页面返回的下一页继续。
+    if (previous && !previous.unread && previous.nextPage == null) return false;
+    const page = previous?.unread ? previous.page : previous?.nextPage ?? 1;
+    task.rounds += 1;
+    task.batch = { query: term, page, urls: null, cursor: 0 };
+    return true;
+  }
+
+  makeRoom(task, view) {
+    if (task.products.length > MAX_CANDIDATES - BATCH_SIZE) task.products = view.products;
+  }
+
+  async readBatch(task, signal, resumed) {
+    const batch = task.batch;
     const callOptions = { signal };
-    if (!task.urls) {
-      this.update({ notice: `正在苏宁搜索「${task.plan.query}」…` });
+    if (!batch.urls) {
+      const stage = task.rounds > 1 || task.products.length ? '正在补查' : '正在苏宁搜索';
+      this.update({ notice: `${stage}「${batch.query}」…` });
       const search = resumed ?? await this.tools.searchProducts({
-        query: task.plan.query, limit: 6, platform: 'suning', timeoutMs: 35000,
+        query: batch.query, page: batch.page, limit: 6, platform: 'suning', timeoutMs: 25000,
+        excludeProductUrls: [...task.seen].slice(-300),
       }, callOptions);
       signal.throwIfAborted();
       if (isPending(search)) return this.waitForBrowser(task, search);
-      if (!isSuccess(search)) return this.finishWithoutResult(search);
-      task.cachedSearch = search.cache?.hit === true;
+      if (!isSuccess(search)) {
+        task.searches.push({ query: batch.query, page: batch.page, received: 0, unread: 0, nextPage: null });
+        if (search.status !== 'empty') task.failure = search;
+        return;
+      }
+      task.cachedSearch ||= search.cache?.hit === true;
       const candidates = [...search.data.products];
       if (task.plan.maxPrice !== null) {
         const hasBudgetEvidence = card => card.price != null && card.price <= task.plan.maxPrice;
         candidates.sort((left, right) => Number(hasBudgetEvidence(right)) - Number(hasBudgetEvidence(left)));
       }
-      task.urls = [...new Set(candidates.map(candidate => resolveProductUrl(candidate.productUrl))
-        .filter(target => target.platform === 'suning').map(target => target.url))].slice(0, 3);
+      const urls = [...new Set(candidates.map(candidate => resolveProductUrl(candidate.productUrl))
+        .filter(target => target.platform === 'suning').map(target => target.url))].filter(url => !task.seen.has(url));
+      batch.urls = urls.slice(0, Math.min(BATCH_SIZE, MAX_CANDIDATES - task.products.length));
+      const pagination = search.data.pagination;
+      const nextPage = pagination?.hasNextPage === true && Number.isInteger(pagination.nextPage)
+        && pagination.nextPage > batch.page && pagination.nextPage <= 100 ? pagination.nextPage : null;
+      task.searches.push({ query: batch.query, page: batch.page, received: urls.length, unread: urls.length - batch.urls.length, nextPage });
       resumed = null;
     }
 
-    while (task.cursor < task.urls.length) {
-      const url = task.urls[task.cursor];
-      this.update({ notice: `正在读取商品详情 ${task.cursor + 1} / ${task.urls.length}…` });
+    while (batch.cursor < batch.urls.length) {
+      const url = batch.urls[batch.cursor];
+      this.update({ notice: `正在读取商品详情 ${batch.cursor + 1} / ${batch.urls.length}…` });
       let result;
-      try { result = resumed ?? await this.tools.getProductDetail({ url, timeoutMs: 35000 }, callOptions); }
+      try { result = resumed ?? await this.tools.getProductDetail({ url, timeoutMs: 25000 }, callOptions); }
       catch (error) {
         if (signal.aborted || !task.products.length) throw error;
-        task.notices.push(`后续详情未读完：${error.message}`);
-        break;
+        task.failure = { status: 'error', message: `后续详情未读完：${error.message}` };
+        return;
       }
       signal.throwIfAborted();
       if (isPending(result)) return this.waitForBrowser(task, result);
       resumed = null;
-      task.cursor += 1;
+      batch.cursor += 1;
+      task.seen.add(url);
       if (isSuccess(result)) task.products.push(productFromDetail(result.data, { cached: result.cache?.hit }));
       else {
-        task.notices.push(result.message || '一件商品详情未取得。');
-        if (result.status === 'blocked' || result.status === 'expired') {
-          if (!task.products.length) return this.finishWithoutResult(result);
-          break;
+        if (['blocked', 'expired', 'cancelled'].includes(result.status)) {
+          task.failure = result;
+          return;
         }
+        task.notices.push(result.message || '一件商品详情未取得。');
       }
     }
-
-    if (!task.products.length) {
-      this.update({ status: task.notices.length ? 'error' : 'empty', notice: task.notices.join(' ') || '本次没有找到匹配的苏宁商品。' });
-      return;
-    }
-    await this.present(task, signal);
   }
 
-  async present(task, signal) {
-    this.update({ notice: '正在根据已读取的参数核对需求…' });
-    const { plan, products } = task;
-    const assessment = await this.ai.compare({
-      concern: plan,
-      products: products.map(({ title, price, specifications }) => ({ title, price, specifications })),
-    }, signal);
-    signal.throwIfAborted();
-    const view = compareProducts(plan, products, assessment, task);
-    this.lastPlan = plan;
-    this.lastProducts = products;
+  async collect(task, signal, resumed = null) {
+    // 每批证据都交回模型。人工暂停时 batch 保留原游标和已取到的详情。
+    for (;;) {
+      signal.throwIfAborted();
+      if (task.batch) {
+        await this.readBatch(task, signal, resumed);
+        if (this.pending) return;
+        task.batch = null;
+        resumed = null;
+      }
+      if (task.failure && !task.products.length) return this.finishWithoutResult(task.failure);
+
+      const remainingSearches = task.direct || task.failure ? 0 : MAX_SEARCHES - task.rounds;
+      this.update({ notice: task.products.length
+        ? `已取得 ${task.products.length} 件商品资料，正在判断是否需要补查或追问…`
+        : '本批未取得商品资料，正在判断是否需要调整搜索…' });
+      const { plan, products } = task;
+      const assessment = await this.ai.compare({
+        concern: plan, latestRequest: task.request, remainingSearches, searches: task.searches.slice(-6),
+        products: products.map(({ title, price, specifications }) => ({ title, price, specifications })),
+      }, signal);
+      signal.throwIfAborted();
+      const view = products.length ? compareProducts(plan, products, assessment, task) : null;
+      const next = assessment.next;
+      if (next.action === 'search') {
+        if (remainingSearches > 0 && this.scheduleSearch(task, next.query)) {
+          // 有补查空间时保留现有候选。候选已满时保留最相关的三件，再补新证据。
+          this.makeRoom(task, view);
+          continue;
+        }
+        if (!task.failure) task.notices.push(remainingSearches === 0
+          ? '已达到本轮查询范围，以下按已取得的资料整理。' : '没有可继续的搜索范围，以下按已取得的资料整理。');
+      }
+      return this.publish(task, view, next.action === 'ask' && !task.failure ? next.question : null);
+    }
+  }
+
+  publish(task, view, question) {
+    this.lastPlan = task.plan;
+    this.lastProducts = task.products;
     this.lastCachedSearch = task.cachedSearch === true;
-    this.update({ view, notice: task.notices.join(' ') || null, status: 'done' });
+    this.lastSearches = task.searches.slice(-6);
+    this.lastSeen = [...task.seen].slice(-300);
+    this.lastDirect = task.direct;
+    if (question) {
+      this.update({ view: view && { ...view, recommendation: null }, status: 'clarify', notice: view ? '右侧是已取得的资料，等你确认后继续。' : null });
+      this.addMessage('assistant', question);
+      return;
+    }
+    const notice = [...new Set([...task.notices, task.failure?.message].filter(Boolean))].join(' ') || null;
+    if (!view) {
+      this.update({ status: task.notices.length ? 'error' : 'empty', notice: notice || '本次没有找到匹配的苏宁商品。' });
+      return;
+    }
+    this.update({ view, notice, status: 'done' });
     this.addMessage('assistant', view.recommendation);
   }
 

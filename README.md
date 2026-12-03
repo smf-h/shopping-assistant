@@ -6,6 +6,8 @@
 
 **其他 Agent 接手先读：[调研与 Agent 接手报告](docs/agent-data-sources.md)。** 报告包含 API v2（第 2 版工具接口）、状态处理、缓存与浏览器生命周期，以及可直接读取的[搜索样例](docs/examples/suning-search-v3-page-1.json)、[电热水壶详情](docs/examples/suning-detail-v2-kettle.json)和[三商品历史样例](docs/examples/suning-wireless-mouse-3-products.json)，无需依赖聊天上下文或临时目录。
 
+**本次会话的完整方案：[购物助手比赛版：调研总报告与完整交付流程](docs/shopping-assistant-overall-design.md)。** 汇总最终限时范围、最新七工具能力、GitHub 调研、Agent 流程、动态参数、界面、演示与验收；区分已实现工具和待开发产品流程。
+
 后续推荐能力与界面开发参考：[Agent 流程调研与详细交付方案](docs/agent-workflow-delivery-research.md)。包含七个 GitHub 仓库的源码对照、需求到推荐的完整流程、人工恢复与证据校验，以及逐阶段交付和验收标准；属于调研设计，尚未实现。
 
 多品类界面参考：[动态参数展示与比较维度调研](docs/multicategory-ui-research.md)。说明如何按品类、用途、用户条件和实际资料生成参数、表单与追问；鼠标图仅为历史场景，不作为通用组件字段。

@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-11-29T08:04:55.653Z",
+  "kind": "documentation_consistency_check",
+  "document": "docs/shopping-assistant-overall-design.md",
+  "status": "passed",
+  "scope": "本地链接、代码块、JSON、真实样例字段引用、历史回执与素材数量核对；没有运行产品、模型、测试套件或网站采集",
+  "localLinksChecked": 40,
+  "jsonExamplesChecked": 1,
+  "evidencePointersChecked": [
+    {
+      "recordId": "kettle-history-1",
+      "pointer": "/specifications/17",
+      "value": {
+        "name": "容量值",
+        "value": "1.7L"
+      }
+    },
+    {
+      "recordId": "kettle-history-1",
+      "pointer": "/specifications/19",
+      "value": {
+        "name": "额定功率",
+        "value": "1500瓦特"
+      }
+    }
+  ],
+  "checks": {
+    "kettleParameterCount": 23,
+    "baselineUniqueSearchCandidates": 90,
+    "currentToolCount": 7,
+    "designScreens": 24,
+    "designAssets": 11,
+    "topLevelSections": 20
+  },
+  "errors": []
+}

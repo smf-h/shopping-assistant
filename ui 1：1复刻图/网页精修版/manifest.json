@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-03",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "files": [
+    {
+      "id": "01-home",
+      "title": "开始选购",
+      "file": "01-home.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "documentHeight": 900,
+        "documentWidth": 1440,
+        "resultContent": 0,
+        "resultClient": 0
+      },
+      "source": "真实网页与历史样例"
+    },
+    {
+      "id": "02-results",
+      "title": "对话与商品对比",
+      "file": "02-results.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "documentHeight": 900,
+        "documentWidth": 1440,
+        "resultContent": 662,
+        "resultClient": 662
+      },
+      "source": "真实网页与历史样例"
+    },
+    {
+      "id": "03-detail",
+      "title": "商品详情抽屉",
+      "file": "03-detail.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "documentHeight": 900,
+        "documentWidth": 1440,
+        "resultContent": 662,
+        "resultClient": 662
+      },
+      "source": "真实网页与历史样例"
+    },
+    {
+      "id": "04-provenance",
+      "title": "详情来源与说明",
+      "file": "04-provenance.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "documentHeight": 900,
+        "documentWidth": 1440,
+        "resultContent": 662,
+        "resultClient": 662
+      },
+      "source": "真实网页与历史样例"
+    },
+    {
+      "id": "05-loading",
+      "title": "正在查询与逐件读取",
+      "file": "05-loading.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "documentHeight": 900,
+        "documentWidth": 1440,
+        "resultContent": 0,
+        "resultClient": 0
+      },
+      "source": "真实网页组件；状态为隔离测试数据，非当次平台访问"
+    },
+    {
+      "id": "06-partial",
+      "title": "部分信息可用",
+      "file": "06-partial.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "documentHeight": 900,
+        "documentWidth": 1440,
+        "resultContent": 661,
+        "resultClient": 661
+      },
+      "source": "真实网页组件；状态为隔离测试数据，非当次平台访问"
+    },
+    {
+      "id": "07-verification",
+      "title": "人工登录与继续",
+      "file": "07-verification.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "documentHeight": 900,
+        "documentWidth": 1440,
+        "resultContent": 0,
+        "resultClient": 0
+      },
+      "source": "真实网页组件；状态为隔离测试数据，非当次平台访问"
+    },
+    {
+      "id": "08-blocked",
+      "title": "访问受限",
+      "file": "08-blocked.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "documentHeight": 900,
+        "documentWidth": 1440,
+        "resultContent": 0,
+        "resultClient": 0
+      },
+      "source": "真实网页组件；状态为隔离测试数据，非当次平台访问"
+    },
+    {
+      "id": "09-empty",
+      "title": "没有匹配商品",
+      "file": "09-empty.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "documentHeight": 900,
+        "documentWidth": 1440,
+        "resultContent": 0,
+        "resultClient": 0
+      },
+      "source": "真实网页组件；状态为隔离测试数据，非当次平台访问"
+    },
+    {
+      "id": "10-error",
+      "title": "查询失败",
+      "file": "10-error.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "documentHeight": 900,
+        "documentWidth": 1440,
+        "resultContent": 0,
+        "resultClient": 0
+      },
+      "source": "真实网页组件；状态为隔离测试数据，非当次平台访问"
+    },
+    {
+      "id": "11-wrong-page",
+      "title": "返回目标商品页",
+      "file": "11-wrong-page.png",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "documentHeight": 900,
+        "documentWidth": 1440,
+        "resultContent": 0,
+        "resultClient": 0
+      },
+      "source": "真实网页组件；状态为隔离测试数据，非当次平台访问"
+    }
+  ],
+  "jsErrors": []
+}

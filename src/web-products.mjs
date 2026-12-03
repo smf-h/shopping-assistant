@@ -103,8 +103,14 @@ export function compareProducts(plan, products, assessment, { cachedSearch = fal
   const eligible = choices.filter(choice => choice.match === 'eligible');
   const winner = eligible.find(choice => choice.index === assessment.preferred)
     ?? (plan.preferences.length ? null : eligible[0]);
-  const waiting = choices.filter(choice => choice.match === 'unverified').map(choice => choice.product.name);
-  const exceeded = products.filter(product => budgetState(product, plan.maxPrice) === 'over').map(product => product.name);
+  const priority = { eligible: 0, unverified: 1, excluded: 2 };
+  const displayed = choices.length <= 3 ? choices : [...choices].sort((left, right) => {
+    if (left === winner) return -1;
+    if (right === winner) return 1;
+    return priority[left.match] - priority[right.match];
+  }).slice(0, 3);
+  const waiting = displayed.filter(choice => choice.match === 'unverified').map(choice => choice.product.name);
+  const exceeded = displayed.map(choice => choice.product).filter(product => budgetState(product, plan.maxPrice) === 'over').map(product => product.name);
   const lines = [];
   if (winner) {
     lines.push(`这批候选可优先了解${winner.product.name}。${plan.maxPrice !== null ? `页面展示价 ${winner.product.priceLabel}，在 ${plan.maxPrice} 元预算内。` : ''}`);
@@ -112,14 +118,15 @@ export function compareProducts(plan, products, assessment, { cachedSearch = fal
       .map(row => `${row.label}为 ${row.values[winner.index]}`);
     if (reasons.length) lines.push(`已读取的相关参数：${reasons.join('；')}。`);
   } else if (eligible.length) {
-    const names = eligible.map(choice => choice.product.name).join('、');
+    const names = displayed.filter(choice => choice.match === 'eligible').map(choice => choice.product.name).join('、');
     lines.push(`${names}${plan.maxPrice !== null ? `的页面展示价在 ${plan.maxPrice} 元预算内` : '符合已核对的明确条件'}，偏好方面的资料还不足以确定首选。`);
   } else {
     lines.push('这批候选中暂没有能确认满足全部要求的商品。');
   }
   if (waiting.length) lines.push(`${waiting.join('、')}仍有关键条件或预算待核实。`);
   if (exceeded.length) lines.push(`${exceeded.join('、')}超过 ${plan.maxPrice} 元预算。`);
-  const view = viewFromProducts({ title: plan.query || '选购结果', products, dimensions,
+  const view = viewFromProducts({ title: plan.query || '选购结果', products: displayed.map(choice => choice.product),
+    dimensions: dimensions.map(row => ({ label: row.label, values: displayed.map(choice => row.values[choice.index]) })),
     recommendation: lines.join('\n'), note: '价格为页面展示信息，采集时间与原始参数见商品详情。' });
   return { ...view, cached: view.cached || cachedSearch };
 }

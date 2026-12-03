@@ -9,42 +9,44 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="wordmark" href="/" aria-label="选物首页"><img src="/assets/brand-mark.webp" alt="">选物</a>
-    <button class="primary" id="reset" type="button">开始新选购</button>
+    <a class="wordmark" href="/" aria-label="选物首页"><img src="/assets/brand-mark.webp" alt=""><span>选物</span><small>个人选购助手</small></a>
+    <div class="header-actions"><span class="header-motto">少一点纠结，多一点合适。</span><button class="secondary" id="reset" type="button"><span aria-hidden="true">＋</span> 开始新选购</button></div>
   </header>
   <main>
     <section class="welcome" id="welcome" aria-labelledby="welcome-title">
       <div class="welcome-heading">
-        <div class="wordmark" aria-hidden="true"><img src="/assets/brand-mark.webp" alt="">选物</div>
+        <span class="eyebrow">为每一次选择，多想一步</span>
         <h1 id="welcome-title">你想买什么？</h1>
-        <p>说说预算、用途和你在意的地方。</p>
+        <p>说说预算、用途和你在意的地方，<br class="welcome-break">一起找到更合适的那一件。</p>
       </div>
       <form class="start-form" id="start-form">
         <label class="sr-only" for="start-input">购物需求</label>
-        <textarea id="start-input" name="message" maxlength="1200" required placeholder="例如：100 元以内，想买个两三人用的电热水壶"></textarea>
-        <button class="primary" type="submit">开始选购 <span aria-hidden="true">→</span></button>
+        <textarea id="start-input" name="message" maxlength="1200" required placeholder="例如：100 元以内，想买个两三人用的电热水壶，优先考虑防烫。"></textarea>
+        <div class="start-form-footer"><span class="input-hint">预算、场景、偏好，都可以直接说。</span><button class="primary" type="submit">开始选购 <span aria-hidden="true">→</span></button></div>
       </form>
       <div class="examples" aria-label="历史样例">
-        <button class="secondary" type="button" data-demo="kettle">看看电热水壶样例</button>
-        <button class="secondary" type="button" data-demo="mouse">看看鼠标样例</button>
+        <span class="examples-label">也可以，先看看怎么选</span>
+        <div class="example-options"><button class="example-button" type="button" data-demo="kettle"><span class="example-number" aria-hidden="true">01</span><span><strong>日常的一壶热水</strong><small>电热水壶 · 历史样例</small></span><span class="example-arrow" aria-hidden="true">↗</span></button><button class="example-button" type="button" data-demo="mouse"><span class="example-number" aria-hidden="true">02</span><span><strong>顺手的办公搭子</strong><small>无线鼠标 · 历史样例</small></span><span class="example-arrow" aria-hidden="true">↗</span></button></div>
       </div>
+      <p class="welcome-footnote"><span aria-hidden="true">○</span> 信息有来源，选择有依据，未知会说明。</p>
       <p class="notice" id="setup" hidden></p>
     </section>
 
     <div class="workspace" id="workspace" hidden>
       <section class="panel conversation" aria-labelledby="conversation-title">
-        <h2 id="conversation-title">选购对话</h2>
+        <div class="conversation-heading"><span class="eyebrow">先聊清楚，再选合适</span><h2 id="conversation-title">这次，想怎么选？</h2><p>你的需求，是这次选购的起点。</p></div>
         <ol class="conversation-log" id="messages" aria-label="选购消息"></ol>
         <form class="chat-form" id="chat-form">
           <label class="sr-only" for="chat-input">继续补充或修改需求</label>
           <input id="chat-input" name="message" maxlength="1200" required placeholder="继续补充或修改需求…" autocomplete="off">
-          <button class="primary" type="submit">发送</button>
+          <button class="primary" type="submit" aria-label="发送需求"><span aria-hidden="true">↑</span></button>
         </form>
+        <p class="conversation-footnote">建议讲依据，不确定的地方会保留。</p>
       </section>
       <section class="panel results" aria-labelledby="results-title">
-        <div class="results-heading"><h1 id="results-title">选购结果</h1><span id="source"></span></div>
+        <div class="results-heading"><div class="results-heading-main"><span class="eyebrow">为这次需求而选</span><div class="results-title-line"><h1 id="results-title">选购结果</h1><span id="source"></span></div></div><div class="result-tabs" id="result-tabs" role="tablist" aria-label="结果查看方式" hidden><button id="tab-products" type="button" role="tab" aria-selected="true" aria-controls="results-content">商品与建议</button><button id="tab-comparison" type="button" role="tab" aria-selected="false" aria-controls="results-content" tabindex="-1">完整对比</button></div></div>
         <div class="result-state" id="result-state" role="status" hidden></div>
-        <div id="results-content"></div>
+        <div id="results-content" role="tabpanel" aria-labelledby="tab-products"></div>
       </section>
     </div>
     <p class="notice global-notice" id="request-error" role="alert" hidden></p>
